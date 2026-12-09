@@ -19,7 +19,7 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#030405',
+          backgroundColor: '#05070A',
           padding: '60px 80px',
           fontFamily: 'sans-serif',
           position: 'relative',
@@ -32,7 +32,7 @@ export default async function Image() {
             left: 24,
             right: 24,
             bottom: 24,
-            border: '1px solid rgba(56, 217, 255, 0.25)',
+            border: '1px solid rgba(34, 211, 238, 0.25)',
             borderRadius: '24px',
           }}
         />
@@ -40,7 +40,7 @@ export default async function Image() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span
             style={{
-              color: '#38D9FF',
+              color: '#22D3EE',
               fontSize: '15px',
               fontWeight: 600,
               letterSpacing: '2px',
@@ -52,7 +52,7 @@ export default async function Image() {
 
           <span
             style={{
-              color: '#9AA5B5',
+              color: '#9AA4B2',
               fontSize: '14px',
               letterSpacing: '1px',
               textTransform: 'uppercase',
@@ -73,12 +73,12 @@ export default async function Image() {
               letterSpacing: '-1px',
             }}
           >
-            Ankit Kumar <span style={{ color: '#38D9FF' }}>Sahu</span>
+            Ankit Kumar <span style={{ color: '#22D3EE' }}>Sahu</span>
           </h1>
 
           <p
             style={{
-              color: '#9AA5B5',
+              color: '#9AA4B2',
               fontSize: '26px',
               margin: 0,
               fontWeight: 400,
@@ -101,25 +101,25 @@ export default async function Image() {
         >
           <div style={{ display: 'flex', gap: '48px' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#9AA5B5', fontSize: '13px', textTransform: 'uppercase' }}>
+              <span style={{ color: '#9AA4B2', fontSize: '13px', textTransform: 'uppercase' }}>
                 ACADEMIC STANDING
               </span>
-              <span style={{ color: '#38D9FF', fontSize: '26px', fontWeight: 700 }}>
+              <span style={{ color: '#22D3EE', fontSize: '26px', fontWeight: 700 }}>
                 8.75 / 10 CGPA
               </span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#9AA5B5', fontSize: '13px', textTransform: 'uppercase' }}>
+              <span style={{ color: '#9AA4B2', fontSize: '13px', textTransform: 'uppercase' }}>
                 RECOGNITION
               </span>
-              <span style={{ color: '#C7FF55', fontSize: '26px', fontWeight: 700 }}>
+              <span style={{ color: '#A3E635', fontSize: '26px', fontWeight: 700 }}>
                 Prompt to Product 1st Rank
               </span>
             </div>
           </div>
 
-          <span style={{ color: '#38D9FF', fontSize: '16px', fontWeight: 600 }}>
+          <span style={{ color: '#22D3EE', fontSize: '16px', fontWeight: 600 }}>
             Ankit Kumar Sahu
           </span>
         </div>

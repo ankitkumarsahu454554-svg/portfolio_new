@@ -3,32 +3,29 @@
 @tailwind utilities;
 
 /* =========================================================================
-   FUTURE 2100 DESIGN SYSTEM TOKENS
-   Predominantly deep black (#030405) with surgical electric cyan (#38D9FF)
-   and selective lime (#C7FF55) highlights.
+   NEURAL CONSTELLATION DESIGN SYSTEM TOKENS
    ========================================================================= */
 
 :root,
 .dark {
-  --bg-primary: #030405;
-  --bg-secondary: #080B10;
-  --bg-surface: #0D1118;
-  --bg-surface-elevated: #121822;
-  --bg-glass: rgba(8, 11, 16, 0.82);
+  --bg-primary: #05070A;
+  --bg-secondary: #080C11;
+  --bg-surface: #0B0F14;
+  --bg-surface-elevated: #10161E;
+  --bg-glass: rgba(11, 15, 20, 0.78);
 
   --text-primary: #F5F7FA;
-  --text-secondary: #9AA5B5;
-  --text-muted: #6C7787;
+  --text-secondary: #9AA4B2;
+  --text-muted: #6E7887;
   --text-subtle: #475263;
 
-  --accent-cyan: #38D9FF;
-  --accent-lime: #C7FF55;
+  --accent-cyan: #22D3EE;
+  --accent-lime: #A3E635;
+  --accent-violet: #8B5CF6;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-medium: rgba(255, 255, 255, 0.14);
-  --border-highlight: rgba(56, 217, 255, 0.45);
-
-  --card-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --border-highlight: rgba(34, 211, 238, 0.45);
 }
 
 * {
@@ -36,13 +33,13 @@
 }
 
 *:focus-visible {
-  outline: 2px solid #38D9FF !important;
+  outline: 2px solid #22D3EE !important;
   outline-offset: 3px !important;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 html {
-  background-color: #030405;
+  background-color: #05070A;
   color: #F5F7FA;
   color-scheme: dark;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
@@ -53,36 +50,35 @@ html {
 
 body {
   overflow-x: hidden;
-  background-color: #030405;
+  background-color: #05070A;
   color: #F5F7FA;
   min-height: 100vh;
 }
 
 ::selection {
-  background-color: #38D9FF;
-  color: #030405;
+  background-color: #22D3EE;
+  color: #05070A;
 }
 
 ::-webkit-scrollbar {
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #030405;
+  background: #05070A;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.16);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 217, 255, 0.55);
+  background: rgba(34, 211, 238, 0.55);
 }
 
 /* =========================================================================
-   SUBTLE 2100 ATMOSPHERIC FIELD & GEOMETRIC GRID
-   Nearly invisible engineered backdrop that never overpowers content.
+   SIGNATURE BACKDROP: AURORA BLOBS + PERSPECTIVE GRID + 3.5% FILM GRAIN
    ========================================================================= */
 
-.future-ambient {
+.neural-backdrop {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -90,101 +86,129 @@ body {
   pointer-events: none;
   z-index: -10;
   overflow: hidden;
-  background-color: #030405;
+  background-color: #05070A;
 }
 
-.future-grid {
+.neural-perspective-grid {
   position: absolute;
-  inset: 0;
+  inset: -15% -10% 0 -10%;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 100%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(900px) rotateX(52deg) translateY(-10%);
+  transform-origin: top center;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, black 15%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, black 15%, transparent 100%);
 }
 
-.future-light-field {
+.aurora-blob {
   position: absolute;
   border-radius: 9999px;
   filter: blur(130px);
   will-change: transform, opacity;
-  animation: lightDrift 26s ease-in-out infinite alternate;
+  animation: auroraFloat 26s ease-in-out infinite alternate;
 }
 
-.future-light-cyan {
-  top: -15%;
-  left: 30%;
-  width: 46vw;
-  height: 46vw;
+.aurora-cyan {
+  top: -12%;
+  left: 18%;
+  width: 48vw;
+  height: 48vw;
   max-width: 680px;
   max-height: 680px;
-  background: radial-gradient(circle, rgba(56, 217, 255, 0.09) 0%, rgba(56, 217, 255, 0.02) 55%, transparent 100%);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0.02) 60%, transparent 100%);
 }
 
-.future-light-lime {
-  bottom: -10%;
-  right: 10%;
-  width: 40vw;
-  height: 40vw;
-  max-width: 560px;
-  max-height: 560px;
-  background: radial-gradient(circle, rgba(199, 255, 85, 0.045) 0%, rgba(56, 217, 255, 0.02) 60%, transparent 100%);
+.aurora-lime {
+  bottom: 5%;
+  right: 8%;
+  width: 42vw;
+  height: 42vw;
+  max-width: 580px;
+  max-height: 580px;
+  background: radial-gradient(circle, rgba(163, 230, 53, 0.08) 0%, rgba(34, 211, 238, 0.02) 60%, transparent 100%);
   animation-duration: 32s;
-  animation-delay: -10s;
+  animation-delay: -9s;
 }
 
-@keyframes lightDrift {
+.aurora-violet {
+  top: 42%;
+  left: -8%;
+  width: 38vw;
+  height: 38vw;
+  max-width: 520px;
+  max-height: 520px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.09) 0%, transparent 70%);
+  animation-duration: 36s;
+  animation-delay: -16s;
+}
+
+@keyframes auroraFloat {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.75;
+    opacity: 0.78;
   }
   50% {
-    transform: translate3d(3vw, 4vh, 0) scale(1.06);
+    transform: translate3d(4vw, 5vh, 0) scale(1.07);
     opacity: 1;
   }
   100% {
-    transform: translate3d(-3vw, -2vh, 0) scale(0.96);
+    transform: translate3d(-3vw, -3vh, 0) scale(0.95);
     opacity: 0.8;
   }
 }
 
-/* =========================================================================
-   2100 INTERFACE SURFACES & MICRO-INTERACTIONS
-   ========================================================================= */
+/* 3.5% Subtle Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-.future-surface {
-  background-color: #080B10;
+/* Rotating Conic Border for Portrait Glass Frame */
+@keyframes conicSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.portrait-conic-ring {
+  animation: conicSpin 14s linear infinite;
+}
+
+/* Subtle Scanline Shimmer */
+@keyframes scanlineSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.scanline-shimmer {
+  animation: scanlineSweep 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Surface helpers */
+.neural-surface {
+  background-color: #0B0F14;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: var(--card-shadow);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-.future-surface:hover {
-  background-color: #0D1118;
-  border-color: rgba(56, 217, 255, 0.35);
-  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.9), 0 0 36px -12px rgba(56, 217, 255, 0.16);
-}
-
-.future-elevated {
-  background-color: #0D1118;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.hairline-divider {
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.12) 20%,
-    rgba(56, 217, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0.12) 80%,
-    transparent 100%
-  );
+.neural-surface:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.9), 0 0 36px -12px rgba(34, 211, 238, 0.16);
 }
 
 /* =========================================================================
@@ -201,7 +225,9 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .future-light-field,
+  .aurora-blob,
+  .portrait-conic-ring,
+  .scanline-shimmer,
   .animate-marquee,
   .animate-marquee-reverse {
     animation: none !important;

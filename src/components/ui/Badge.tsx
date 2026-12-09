@@ -17,17 +17,17 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantClasses = {
-    lime: 'bg-[#C7FF55]/10 text-[#C7FF55] border-[#C7FF55]/30',
-    electric: 'bg-[#38D9FF]/10 text-[#38D9FF] border-[#38D9FF]/30',
-    neutral: 'bg-[#0D1118] text-[#9AA5B5] border-white/10',
-    outline: 'bg-transparent text-[#9AA5B5] border-white/15',
+    lime: 'bg-[#A3E635]/10 text-[#A3E635] border-[#A3E635]/30',
+    electric: 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/30',
+    neutral: 'bg-[#0B0F14] text-[#9AA4B2] border-white/[0.08]',
+    outline: 'bg-transparent text-[#9AA4B2] border-white/[0.12]',
   };
 
   const dotClasses = {
-    lime: 'bg-[#C7FF55]',
-    electric: 'bg-[#38D9FF]',
-    neutral: 'bg-[#9AA5B5]',
-    outline: 'bg-[#38D9FF]',
+    lime: 'bg-[#A3E635]',
+    electric: 'bg-[#22D3EE]',
+    neutral: 'bg-[#9AA4B2]',
+    outline: 'bg-[#22D3EE]',
   };
 
   return (

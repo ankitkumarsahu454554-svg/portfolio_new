@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { Lightbox, LightboxItem } from '@/components/ui/Lightbox';
 import { Container } from '@/components/ui/Container';
-import { SectionHeader } from '@/components/ui/SectionHeader';
 
 interface EventPhoto {
   src: string;
@@ -64,17 +63,17 @@ const EVENTS: EventData[] = [
     ],
     pillars: [
       {
-        icon: <Brain className="w-4 h-4 text-[#38D9FF]" />,
+        icon: <Brain className="w-4 h-4 text-[#22D3EE]" />,
         title: 'AI & Prompt Design',
         desc: 'Structured few-shot chains and adversarial evaluation.',
       },
       {
-        icon: <Users className="w-4 h-4 text-[#38D9FF]" />,
+        icon: <Users className="w-4 h-4 text-[#22D3EE]" />,
         title: 'Industry Network',
         desc: 'Collaborated with engineers and mentors across tech.',
       },
       {
-        icon: <Zap className="w-4 h-4 text-[#C7FF55]" />,
+        icon: <Zap className="w-4 h-4 text-[#A3E635]" />,
         title: 'Rapid Prototyping',
         desc: 'Ideated, built, and pitched an AI solution in one day.',
       },
@@ -120,17 +119,17 @@ const EVENTS: EventData[] = [
     ],
     pillars: [
       {
-        icon: <Trophy className="w-4 h-4 text-[#C7FF55]" />,
+        icon: <Trophy className="w-4 h-4 text-[#A3E635]" />,
         title: '1st Rank',
         desc: 'Ranked 1st place in the workshop product sprint.',
       },
       {
-        icon: <Sparkles className="w-4 h-4 text-[#38D9FF]" />,
+        icon: <Sparkles className="w-4 h-4 text-[#22D3EE]" />,
         title: 'Google AI Tooling',
         desc: 'Built a working software product from structured prompts.',
       },
       {
-        icon: <Users className="w-4 h-4 text-[#38D9FF]" />,
+        icon: <Users className="w-4 h-4 text-[#22D3EE]" />,
         title: 'Team Execution',
         desc: 'Coordinated architecture, implementation, and live demo.',
       },
@@ -206,44 +205,42 @@ function EventShowcaseCard({ event }: { event: EventData }) {
   }));
 
   return (
-    <div className="relative rounded-3xl future-surface p-6 sm:p-10">
-      {/* Header Bar */}
+    <div className="relative rounded-3xl neural-surface p-6 sm:p-10">
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/[0.08]">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-xs font-semibold text-[#38D9FF] px-3 py-1 rounded-full bg-[#38D9FF]/10 border border-[#38D9FF]/25">
+          <span className="font-mono text-xs font-semibold text-[#22D3EE] px-3 py-1 rounded-full bg-[#22D3EE]/10 border border-[#22D3EE]/25">
             {event.eventNumber}
           </span>
           <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-[#F5F7FA]">
             {event.title}
-            <span className="text-[#38D9FF]">{event.highlightWord}</span>
+            <span className="text-[#22D3EE]">{event.highlightWord}</span>
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#C7FF55]/30 bg-[#C7FF55]/10 font-mono text-xs text-[#C7FF55] font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#A3E635]/30 bg-[#A3E635]/10 font-mono text-xs text-[#A3E635] font-semibold">
             <Award className="w-3.5 h-3.5" />
             <span>{event.achievement}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1118] border border-white/10 font-mono text-xs text-[#9AA5B5]">
-            <Building className="w-3.5 h-3.5 text-[#38D9FF]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#05070A] border border-white/10 font-mono text-xs text-[#9AA4B2]">
+            <Building className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>{event.venue}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1118] border border-white/10 font-mono text-xs text-[#9AA5B5]">
-            <Calendar className="w-3.5 h-3.5 text-[#38D9FF]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#05070A] border border-white/10 font-mono text-xs text-[#9AA4B2]">
+            <Calendar className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>{event.timeline}</span>
           </span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Carousel */}
         <div
           className="lg:col-span-6 relative"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="relative rounded-2xl border border-white/10 bg-[#030405] p-2.5 overflow-hidden">
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#0D1118]">
+          <div className="relative rounded-2xl border border-white/10 bg-[#05070A] p-2.5 overflow-hidden">
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#0B0F14]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentPhoto.src}
@@ -253,6 +250,7 @@ function EventShowcaseCard({ event }: { event: EventData }) {
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className="relative w-full h-full cursor-pointer"
                   onClick={() => setLightboxOpen(true)}
+                  data-cursor="view"
                 >
                   <Image
                     src={currentPhoto.src}
@@ -262,10 +260,10 @@ function EventShowcaseCard({ event }: { event: EventData }) {
                     className="object-cover object-center"
                   />
 
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030405]/90 via-transparent to-[#030405]/45" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070A]/90 via-transparent to-[#05070A]/45" />
 
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
-                    <span className="font-mono text-[10px] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#030405]/75 text-[#38D9FF] backdrop-blur-md border border-white/15">
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#05070A]/75 text-[#22D3EE] backdrop-blur-md border border-white/15">
                       {currentPhoto.tag}
                     </span>
 
@@ -274,7 +272,7 @@ function EventShowcaseCard({ event }: { event: EventData }) {
                         e.stopPropagation();
                         setLightboxOpen(true);
                       }}
-                      className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#030405]/75 text-[#F5F7FA] hover:text-[#38D9FF] backdrop-blur-md border border-white/15 font-mono text-[10px] transition-colors cursor-pointer"
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#05070A]/75 text-[#F5F7FA] hover:text-[#22D3EE] backdrop-blur-md border border-white/15 font-mono text-[10px] transition-colors cursor-pointer"
                       aria-label="View Fullscreen"
                     >
                       <Maximize2 className="w-3 h-3" />
@@ -286,7 +284,7 @@ function EventShowcaseCard({ event }: { event: EventData }) {
                     <p className="font-heading text-base sm:text-lg font-semibold leading-tight">
                       {currentPhoto.title}
                     </p>
-                    <p className="font-sans text-xs text-[#9AA5B5] mt-1 leading-snug">
+                    <p className="font-sans text-xs text-[#9AA4B2] mt-1 leading-snug">
                       {currentPhoto.caption}
                     </p>
                   </div>
@@ -298,7 +296,7 @@ function EventShowcaseCard({ event }: { event: EventData }) {
                   e.stopPropagation();
                   handlePrevPhoto();
                 }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#030405]/70 hover:bg-[#030405] text-[#F5F7FA] hover:text-[#38D9FF] backdrop-blur-md border border-white/15 transition-colors cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#05070A]/70 hover:bg-[#05070A] text-[#F5F7FA] hover:text-[#22D3EE] backdrop-blur-md border border-white/15 transition-colors cursor-pointer"
                 aria-label="Previous Photo"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -309,7 +307,7 @@ function EventShowcaseCard({ event }: { event: EventData }) {
                   e.stopPropagation();
                   handleNextPhoto();
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#030405]/70 hover:bg-[#030405] text-[#F5F7FA] hover:text-[#38D9FF] backdrop-blur-md border border-white/15 transition-colors cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#05070A]/70 hover:bg-[#05070A] text-[#F5F7FA] hover:text-[#22D3EE] backdrop-blur-md border border-white/15 transition-colors cursor-pointer"
                 aria-label="Next Photo"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -332,7 +330,7 @@ function EventShowcaseCard({ event }: { event: EventData }) {
                         initial={{ width: '0%' }}
                         animate={{ width: '100%' }}
                         transition={{ duration: 2.4, ease: 'linear' }}
-                        className="h-full bg-[#38D9FF]"
+                        className="h-full bg-[#22D3EE]"
                       />
                     )}
                   </button>
@@ -342,13 +340,12 @@ function EventShowcaseCard({ event }: { event: EventData }) {
           </div>
         </div>
 
-        {/* Narrative & Pillars */}
         <div className="lg:col-span-6 space-y-5">
           <p className="text-sm sm:text-base text-[#F5F7FA] font-medium leading-relaxed">
             {event.subtitle}
           </p>
 
-          <div className="space-y-3 font-sans text-sm text-[#9AA5B5] leading-relaxed">
+          <div className="space-y-3 font-sans text-sm text-[#9AA4B2] leading-relaxed">
             {event.paragraphs.map((p, pIdx) => (
               <p key={pIdx}>{p}</p>
             ))}
@@ -358,15 +355,15 @@ function EventShowcaseCard({ event }: { event: EventData }) {
             {event.pillars.map((pillar, pilIdx) => (
               <div
                 key={pilIdx}
-                className="p-4 rounded-2xl border border-white/[0.08] bg-[#0D1118]"
+                className="p-4 rounded-2xl border border-white/[0.08] bg-[#05070A]"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#030405] border border-white/10 mb-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B0F14] border border-white/10 mb-2.5">
                   {pillar.icon}
                 </div>
                 <h4 className="font-heading text-xs font-semibold text-[#F5F7FA] uppercase tracking-wide">
                   {pillar.title}
                 </h4>
-                <p className="font-sans text-[11px] text-[#9AA5B5] mt-1 leading-snug">
+                <p className="font-sans text-[11px] text-[#9AA4B2] mt-1 leading-snug">
                   {pillar.desc}
                 </p>
               </div>
@@ -387,22 +384,18 @@ function EventShowcaseCard({ event }: { event: EventData }) {
 
 export function PromptWarsEventSection() {
   return (
-    <section id="events" className="relative py-24 md:py-32 border-t border-white/[0.08] overflow-hidden">
-      <div
-        className="pointer-events-none absolute top-1/3 -right-40 w-96 h-96 bg-[#38D9FF]/[0.05] rounded-full blur-[140px] -z-10"
-        aria-hidden="true"
-      />
-
+    <section id="events" className="relative pb-24 md:pb-32 overflow-hidden">
       <Container size="wide">
-        <SectionHeader
-          index="05"
-          tag="Hackathons & Milestones"
-          title="Events & Recognition"
-          subtitle="Verified Highlights"
-          description="Applied generative AI competitions, team product sprints, and campus-to-industry collaboration."
-        />
+        <div className="mb-10 flex items-center justify-between border-b border-white/[0.08] pb-4">
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#22D3EE]">
+            Event Highlights
+          </span>
+          <span className="font-mono text-xs text-[#9AA4B2]">
+            Bengaluru &amp; Visakhapatnam
+          </span>
+        </div>
 
-        <div className="space-y-12">
+        <div className="space-y-10">
           {EVENTS.map((event) => (
             <EventShowcaseCard key={event.id} event={event} />
           ))}

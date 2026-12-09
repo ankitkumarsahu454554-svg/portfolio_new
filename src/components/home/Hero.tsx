@@ -1,321 +1,371 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Magnetic } from '@/components/ui/Magnetic';
+import { TextScramble } from '@/components/ui/TextScramble';
 import { SITE_CONFIG, SOCIAL_LINKS } from '@/lib/constants';
-import { NeuralFlowCanvas } from './NeuralFlowCanvas';
 import { useIsTouchDevice, useMediaQuery } from '@/hooks/useMediaQuery';
 
-const SOCIAL_ICON_MAP: Record<string, React.ReactNode> = {
+const ROLES = [
+  'Data Science Student',
+  'AI & ML Enthusiast',
+  'Software Developer',
+];
+
+const ORBIT_CHIPS = [
+  { label: 'Python', pos: '-top-3 -left-4 sm:-left-7', delay: 0.45, depth: 1.2 },
+  { label: 'ML', pos: 'top-10 -right-5 sm:-right-8', delay: 0.55, depth: -1.1 },
+  { label: 'SQL', pos: 'bottom-16 -left-5 sm:-left-8', delay: 0.65, depth: 0.9 },
+  { label: 'Data Science', pos: '-bottom-3 right-2 sm:-right-6', delay: 0.75, depth: -1.3 },
+];
+
+const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   GitHub: <Github className="h-4 w-4" />,
   LinkedIn: <Linkedin className="h-4 w-4" />,
   Email: <Mail className="h-4 w-4" />,
 };
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const frameRef = useRef<HTMLDivElement>(null);
   const isTouch = useIsTouchDevice();
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { damping: 24, stiffness: 180, mass: 0.35 });
+  const smoothY = useSpring(mouseY, { damping: 24, stiffness: 180, mass: 0.35 });
 
-  const springConfig = { damping: 30, stiffness: 160, mass: 0.4 };
-  const smoothX = useSpring(pointerX, springConfig);
-  const smoothY = useSpring(pointerY, springConfig);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [9, -9]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-9, 9]);
+  const chipShiftX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
+  const chipShiftY = useTransform(smoothY, [-0.5, 0.5], [-14, 14]);
 
-  const portraitX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const portraitY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
-  const glowX = useTransform(smoothX, [-0.5, 0.5], [18, -18]);
-  const glowY = useTransform(smoothY, [-0.5, 0.5], [18, -18]);
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [prefersReducedMotion]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (isTouch || prefersReducedMotion || !sectionRef.current) return;
-    const rect = sectionRef.current.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    pointerX.set(nx);
-    pointerY.set(ny);
+  const handleFrameMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isTouch || prefersReducedMotion || !frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const handleMouseLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
+  const handleFrameLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
   };
 
-  const revealEase = [0.16, 1, 0.3, 1] as const;
+  const ease = [0.16, 1, 0.3, 1] as const;
+  const nameWords = ['Ankit', 'Kumar', 'Sahu'];
 
   return (
     <section
       id="hero"
-      ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen w-full overflow-hidden pt-20 sm:pt-24 pb-10 sm:pb-14 flex flex-col justify-between bg-[#030405]"
+      className="relative min-h-screen w-full overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-16 flex flex-col justify-center"
     >
-      {/* Nearly Invisible Neural Network Canvas */}
-      <div className="pointer-events-none absolute inset-0 z-0 opacity-75">
-        <NeuralFlowCanvas />
-      </div>
-
-      {/* Soft Atmospheric Lighting */}
-      <div
-        className="pointer-events-none absolute top-[18%] left-1/2 -translate-x-1/2 h-[520px] w-[520px] rounded-full bg-[#38D9FF]/[0.07] blur-[140px] z-0"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-[8%] right-[12%] h-[340px] w-[340px] rounded-full bg-[#C7FF55]/[0.035] blur-[130px] z-0"
-        aria-hidden="true"
-      />
-
-      <Container size="wide" className="relative z-10 flex-1 flex flex-col justify-between gap-8 lg:gap-6">
-        {/* Top / Main 3-Zone Editorial Composition */}
-        <div className="my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center pt-4 lg:pt-6">
-          {/* LEFT RAIL: Vertical Social Navigation (Desktop) */}
-          <aside
-            aria-label="Social profiles"
-            className="hidden lg:flex lg:col-span-2 flex-col items-start justify-center"
-          >
-            <motion.div
-              initial={{ opacity: 0, scaleY: 0 }}
-              animate={{ opacity: 1, scaleY: 1 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: revealEase }}
-              className="origin-top h-12 w-[1px] bg-gradient-to-b from-transparent to-white/20 mb-5 ml-5"
-              aria-hidden="true"
-            />
-
-            <ul className="space-y-4">
-              {SOCIAL_LINKS.map((social, idx) => (
-                <motion.li
-                  key={social.label}
-                  initial={{ opacity: 0, x: -18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: 0.25 + idx * 0.1,
-                    ease: revealEase,
-                  }}
-                >
-                  <a
-                    href={social.href}
-                    target={social.href.startsWith('http') ? '_blank' : undefined}
-                    rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    aria-label={social.label}
-                    className="group flex items-center gap-3.5 text-[#9AA5B5] hover:text-[#F5F7FA] transition-colors"
-                    data-cursor="open"
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.12] bg-[#080B10]/90 text-[#9AA5B5] transition-all duration-300 group-hover:border-[#38D9FF]/60 group-hover:text-[#38D9FF] group-hover:shadow-[0_0_20px_-4px_rgba(56,217,255,0.45)] group-hover:-translate-y-0.5">
-                      {SOCIAL_ICON_MAP[social.label]}
-                    </span>
-                    <span className="font-mono text-[11px] tracking-[0.2em] uppercase transition-transform duration-300 group-hover:translate-x-1">
-                      {social.label}
-                    </span>
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-
-            <motion.div
-              initial={{ opacity: 0, scaleY: 0 }}
-              animate={{ opacity: 1, scaleY: 1 }}
-              transition={{ duration: 0.7, delay: 0.55, ease: revealEase }}
-              className="origin-top h-12 w-[1px] bg-gradient-to-b from-white/20 to-transparent mt-5 ml-5"
-              aria-hidden="true"
-            />
-          </aside>
-
-          {/* CENTER: Prominent Original Portrait */}
-          <div className="lg:col-span-5 flex justify-center items-center relative">
-            {/* Soft Atmospheric Backlight */}
-            <motion.div
-              style={
-                !isTouch && !prefersReducedMotion
-                  ? { x: glowX, y: glowY }
-                  : undefined
-              }
-              initial={{ opacity: 0, scale: 0.88 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, delay: 0.1, ease: revealEase }}
-              className="pointer-events-none absolute h-[320px] w-[260px] sm:h-[400px] sm:w-[320px] rounded-full bg-gradient-to-b from-[#38D9FF]/20 via-[#38D9FF]/8 to-transparent blur-[70px]"
-              aria-hidden="true"
-            />
-
-            <motion.div
-              style={
-                !isTouch && !prefersReducedMotion
-                  ? { x: portraitX, y: portraitY }
-                  : undefined
-              }
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.95, delay: 0.15, ease: revealEase }}
-              className="relative w-[240px] sm:w-[290px] md:w-[320px] lg:w-[340px] xl:w-[370px]"
-            >
-              {/* Clean Architectural Frame */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/[0.14] bg-[#080B10] shadow-[0_32px_90px_-18px_rgba(0,0,0,0.95),0_0_40px_-14px_rgba(56,217,255,0.2)]">
-                <Image
-                  src={SITE_CONFIG.profileImagePath}
-                  alt="Ankit Kumar Sahu"
-                  fill
-                  sizes="(max-width: 640px) 240px, (max-width: 1024px) 320px, 370px"
-                  priority
-                  className="object-cover object-top"
-                />
-
-                {/* Subtle Deep-Black Bottom & Edge Integration */}
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#030405] via-[#030405]/40 to-transparent"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.08] rounded-2xl"
-                  aria-hidden="true"
-                />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* MOBILE SOCIAL ROW (Compact horizontal row on < lg) */}
+      {/* Sticky Vertical Social Rail (Desktop) */}
+      <aside
+        aria-label="Social links"
+        className="hidden xl:flex fixed left-4 2xl:left-7 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3"
+      >
+        <div className="h-10 w-[1px] bg-gradient-to-b from-transparent to-white/20" aria-hidden="true" />
+        {SOCIAL_LINKS.map((social, idx) => (
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: revealEase }}
-            className="flex lg:hidden items-center justify-center gap-3 flex-wrap"
+            key={social.label}
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 + idx * 0.08, ease }}
           >
-            {SOCIAL_LINKS.map((social) => (
+            <Magnetic strength={0.3}>
               <a
-                key={social.label}
                 href={social.href}
                 target={social.href.startsWith('http') ? '_blank' : undefined}
                 rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 aria-label={social.label}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#080B10] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA5B5] hover:border-[#38D9FF]/60 hover:text-[#38D9FF] transition-colors"
+                className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-[#0B0F14]/85 text-[#9AA4B2] backdrop-blur-md transition-all duration-300 hover:border-[#22D3EE]/60 hover:text-[#22D3EE] hover:shadow-[0_0_20px_-4px_rgba(34,211,238,0.5)]"
+                data-cursor="open"
               >
-                {SOCIAL_ICON_MAP[social.label]}
-                <span>{social.label}</span>
+                {SOCIAL_ICONS[social.label]}
+                {/* Hover Tooltip */}
+                <span className="pointer-events-none absolute left-12 whitespace-nowrap rounded-lg border border-white/10 bg-[#0B0F14] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#F5F7FA] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shadow-xl">
+                  {social.label}
+                </span>
               </a>
-            ))}
+            </Magnetic>
           </motion.div>
+        ))}
+        <div className="h-10 w-[1px] bg-gradient-to-b from-white/20 to-transparent" aria-hidden="true" />
+      </aside>
 
-          {/* RIGHT PANEL: Editorial Introduction */}
-          <div className="lg:col-span-5 flex flex-col items-start text-left space-y-4 sm:space-y-5 max-w-xl mx-auto lg:mx-0">
-            <div className="overflow-hidden">
-              <motion.p
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.2, ease: revealEase }}
-                className="font-mono text-[11px] sm:text-xs tracking-[0.24em] uppercase text-[#38D9FF]"
-              >
-                COMPUTER SCIENCE &amp; ENGINEERING
-              </motion.p>
+      <Container size="wide" className="relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* LEFT / MAIN TYPOGRAPHIC COLUMN (7 cols) */}
+          <div className="lg:col-span-7 space-y-6 sm:space-y-7 order-2 lg:order-1">
+            {/* Mono Scramble Label */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/30 bg-[#0B0F14]/90 px-3.5 py-1.5 backdrop-blur-md"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#A3E635] shrink-0" />
+              <TextScramble
+                text="COMPUTER SCIENCE & ENGINEERING • DATA SCIENCE"
+                className="font-mono text-[10px] sm:text-xs tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#22D3EE]"
+              />
+            </motion.div>
+
+            {/* Staggered Split-Text Reveal of Name */}
+            <div className="space-y-3">
+              <h1 className="font-heading text-[clamp(2.85rem,6.5vw,5.75rem)] font-bold tracking-[-0.04em] leading-[0.98] text-[#F5F7FA]">
+                <span className="flex flex-wrap gap-x-4 sm:gap-x-5">
+                  {nameWords.map((word, idx) => (
+                    <span key={word} className="inline-block overflow-hidden py-1">
+                      <motion.span
+                        initial={{ y: '105%', opacity: 0 }}
+                        animate={{ y: '0%', opacity: 1 }}
+                        transition={{
+                          duration: 0.85,
+                          delay: 0.14 + idx * 0.07,
+                          ease,
+                        }}
+                        className={`inline-block ${
+                          idx === 2
+                            ? 'bg-gradient-to-r from-[#22D3EE] to-[#A3E635] bg-clip-text text-transparent'
+                            : ''
+                        }`}
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>
+              </h1>
+
+              {/* Self-Drawing Gradient Underline */}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.9, delay: 0.38, ease }}
+                className="origin-left h-[2px] w-44 sm:w-64 rounded-full bg-gradient-to-r from-[#22D3EE] via-[#22D3EE] to-[#A3E635]"
+                aria-hidden="true"
+              />
             </div>
 
-            <div className="overflow-hidden">
-              <motion.h1
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.7, delay: 0.28, ease: revealEase }}
-                className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F5F7FA] leading-[1.08]"
-              >
-                Ankit Kumar Sahu
-              </motion.h1>
+            {/* Rotating Role Line */}
+            <div className="h-9 sm:h-11 flex items-center overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={roleIndex}
+                  initial={{ y: 22, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -22, opacity: 0 }}
+                  transition={{ duration: 0.45, ease }}
+                  className="flex items-center gap-3 font-mono text-base sm:text-xl text-[#A3E635] font-medium"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
+                  <span>{ROLES[roleIndex]}</span>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.7, delay: 0.35, ease: revealEase }}
-              className="origin-left h-[1px] w-20 bg-gradient-to-r from-[#38D9FF] to-[#C7FF55]/60"
-              aria-hidden="true"
-            />
-
+            {/* Intro Copy */}
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.38, ease: revealEase }}
-              className="font-sans text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#F5F7FA]/90"
+              transition={{ duration: 0.75, delay: 0.34, ease }}
+              className="max-w-xl font-sans text-base sm:text-lg leading-relaxed text-[#9AA4B2]"
             >
-              Computer Science &amp; Engineering student specializing in Data Science, with interests in Artificial Intelligence, Machine Learning, and Software Development.
+              Undergraduate at <span className="text-[#F5F7FA] font-medium">NIST University</span> specializing in{' '}
+              <span className="text-[#F5F7FA] font-medium">Data Science, AI &amp; Machine Learning</span>, and building
+              practical software systems from clinical healthcare pipelines to enterprise security tools.
             </motion.p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.46, ease: revealEase }}
-              className="font-sans text-sm leading-relaxed text-[#9AA5B5]"
-            >
-              I enjoy building practical technology solutions, exploring intelligent systems, and solving real-world problems through computing.
-            </motion.p>
-
+            {/* Primary & Ghost CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.54, ease: revealEase }}
-              className="pt-2"
+              transition={{ duration: 0.75, delay: 0.44, ease }}
+              className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <Magnetic strength={0.22}>
+              <Magnetic strength={0.25}>
                 <Link
                   href="/#contact"
-                  className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#38D9FF]/50 bg-[#0D1118] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[#F5F7FA] transition-all duration-300 hover:border-[#38D9FF] hover:text-[#030405] hover:shadow-[0_0_32px_-4px_rgba(56,217,255,0.5)]"
+                  className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#22D3EE] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#05070A] shadow-[0_0_32px_-6px_rgba(34,211,238,0.65)] transition-transform duration-300 hover:scale-[1.03]"
                   data-cursor="pointer"
                 >
+                  {/* Shimmer Sweep */}
                   <span
-                    className="absolute inset-0 -translate-x-full bg-gradient-to-r from-[#38D9FF] to-[#C7FF55] transition-transform duration-300 ease-out group-hover:translate-x-0"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/55 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                     aria-hidden="true"
                   />
-                  <span className="relative z-10">LET&apos;S CONNECT</span>
-                  <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span className="relative z-10">Let&apos;s Connect</span>
+                  <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </Magnetic>
+
+              <Magnetic strength={0.25}>
+                <Link
+                  href="/#projects"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0B0F14]/80 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#F5F7FA] backdrop-blur-md transition-all duration-300 hover:border-[#22D3EE]/60 hover:text-[#22D3EE]"
+                  data-cursor="pointer"
+                >
+                  <span>View Projects</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Magnetic>
+            </motion.div>
+
+            {/* Compact Social Pills on < xl viewports */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.52, ease }}
+              className="flex xl:hidden flex-wrap items-center gap-3 pt-2"
+            >
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
+                  rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0B0F14] px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider text-[#9AA4B2] hover:border-[#22D3EE]/50 hover:text-[#22D3EE] transition-colors"
+                >
+                  {SOCIAL_ICONS[social.label]}
+                  <span>{social.label}</span>
+                </a>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* RIGHT COLUMN: 3D-Tilting Glass Portrait Frame + Rotating Border + Orbiting Chips (5 cols) */}
+          <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2">
+            <motion.div
+              ref={frameRef}
+              onMouseMove={handleFrameMove}
+              onMouseLeave={handleFrameLeave}
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.2, ease }}
+              style={
+                !isTouch && !prefersReducedMotion
+                  ? {
+                      rotateX,
+                      rotateY,
+                      transformPerspective: 1000,
+                    }
+                  : undefined
+              }
+              className="relative w-[240px] sm:w-[290px] md:w-[320px] xl:w-[350px] will-change-transform"
+            >
+              {/* Ambient Violet + Cyan Back Glow */}
+              <div
+                className="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-tr from-[#22D3EE]/25 via-[#8B5CF6]/20 to-[#A3E635]/20 blur-[55px] opacity-80"
+                aria-hidden="true"
+              />
+
+              {/* Rotating Cyan-to-Lime Gradient Glass Frame */}
+              <div className="relative rounded-3xl p-[2px] overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)]">
+                <div
+                  className="portrait-conic-ring pointer-events-none absolute -inset-[50%] bg-[conic-gradient(from_0deg,#22D3EE,transparent_35%,#A3E635_65%,transparent_88%,#22D3EE)]"
+                  aria-hidden="true"
+                />
+
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[22px] bg-[#0B0F14]">
+                  {/* Photo with Radial Mask + Edge Blend to eliminate flat cream backdrop clash */}
+                  <div
+                    className="relative h-full w-full"
+                    style={{
+                      WebkitMaskImage:
+                        'radial-gradient(ellipse 84% 88% at 50% 44%, black 52%, rgba(0,0,0,0.65) 74%, transparent 98%)',
+                      maskImage:
+                        'radial-gradient(ellipse 84% 88% at 50% 44%, black 52%, rgba(0,0,0,0.65) 74%, transparent 98%)',
+                    }}
+                  >
+                    <Image
+                      src={SITE_CONFIG.profileImagePath}
+                      alt="Ankit Kumar Sahu"
+                      fill
+                      sizes="(max-width: 640px) 240px, (max-width: 1024px) 320px, 350px"
+                      priority
+                      className="object-cover object-top contrast-[1.06] saturate-[0.94]"
+                    />
+                  </div>
+
+                  {/* Subtle Duotone Ambient Edge, Top & Bottom Integration */}
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05070A]/75 via-transparent to-[#05070A]"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 shadow-[inset_0_0_52px_18px_#05070A]"
+                    aria-hidden="true"
+                  />
+
+                  {/* Subtle Scanline Shimmer */}
+                  <div
+                    className="scanline-shimmer pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-[#22D3EE]/[0.12] to-transparent"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              {/* Orbiting Tech Chips with Parallax */}
+              {ORBIT_CHIPS.map((chip) => (
+                <motion.div
+                  key={chip.label}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, delay: chip.delay, ease }}
+                  style={
+                    !isTouch && !prefersReducedMotion
+                      ? {
+                          x: chipShiftX,
+                          y: chipShiftY,
+                        }
+                      : undefined
+                  }
+                  className={`hidden sm:flex absolute ${chip.pos} z-20 items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#0B0F14]/90 px-3 py-1.5 font-mono text-[11px] font-medium text-[#F5F7FA] backdrop-blur-xl shadow-xl`}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
+                  <span>{chip.label}</span>
+                </motion.div>
+              ))}
             </motion.div>
           </div>
         </div>
 
-        {/* BOTTOM OVERSIZED EDITORIAL TYPOGRAPHY */}
-        <div className="pt-5 sm:pt-6 border-t border-white/[0.08] flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-0 overflow-hidden">
-            <div className="overflow-hidden">
-              <motion.p
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.45, ease: revealEase }}
-                className="font-display text-[clamp(2.6rem,8.5vw,6.8rem)] leading-[0.88] tracking-[0.02em] text-[#F5F7FA] uppercase"
-              >
-                I BUILD <span className="text-white/95">SOFTWARE</span>
-                <span className="text-[#C7FF55]">.</span>
-              </motion.p>
-            </div>
-            <div className="overflow-hidden">
-              <motion.p
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.56, ease: revealEase }}
-                className="font-display text-[clamp(2.6rem,8.5vw,6.8rem)] leading-[0.88] tracking-[0.02em] text-[#F5F7FA] uppercase"
-              >
-                I EXPLORE <span className="text-[#38D9FF]">INTELLIGENCE</span>
-                <span className="text-[#C7FF55]">.</span>
-              </motion.p>
-            </div>
-          </div>
+        {/* Animated Scroll Indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="mt-12 sm:mt-16 flex items-center justify-between border-t border-white/[0.08] pt-6"
+        >
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA4B2]">
+            NIST University • 2024 — 2028
+          </span>
 
-          {/* Subtle Scroll Cue */}
-          <motion.a
+          <a
             href="#about"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="hidden md:inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] uppercase text-[#9AA5B5] hover:text-[#38D9FF] transition-colors pb-2 shrink-0"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#22D3EE] hover:text-[#A3E635] transition-colors"
             data-cursor="pointer"
           >
-            <span>Scroll</span>
+            <span>Scroll to Explore</span>
             <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
-          </motion.a>
-        </div>
+          </a>
+        </motion.div>
       </Container>
     </section>
   );

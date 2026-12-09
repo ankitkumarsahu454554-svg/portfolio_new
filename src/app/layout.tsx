@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bebas_Neue, Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { FloatingNavbar } from '@/components/layout/FloatingNavbar';
 import { Footer } from '@/components/layout/Footer';
@@ -8,13 +8,7 @@ import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider';
 import { ThemeProvider } from '@/components/layout/ThemeContext';
 import { ToastProvider } from '@/components/ui/Toast';
 import { Preloader } from '@/components/ui/Preloader';
-
-const bebasNeue = Bebas_Neue({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
+import { NeuralFlowCanvas } from '@/components/home/NeuralFlowCanvas';
 
 const spaceGrotesk = Space_Grotesk({
   weight: ['400', '500', '600', '700'],
@@ -38,7 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#030405',
+  themeColor: '#05070A',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -46,11 +40,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Ankit Kumar Sahu | Computer Science & Engineering (Data Science)',
+    default: 'Ankit Kumar Sahu | Data Science, AI/ML & Software Engineering',
     template: '%s | Ankit Kumar Sahu',
   },
   description:
-    'Portfolio of Ankit Kumar Sahu, B-Tech Computer Science & Engineering (Data Science) undergraduate at NIST University specializing in Artificial Intelligence, Machine Learning, and Software Development.',
+    'Portfolio of Ankit Kumar Sahu, B-Tech Computer Science & Engineering (Data Science) student at NIST University specializing in Artificial Intelligence, Machine Learning, and Software Development.',
   keywords: [
     'Ankit Kumar Sahu',
     'Computer Science',
@@ -58,7 +52,7 @@ export const metadata: Metadata = {
     'Artificial Intelligence',
     'Machine Learning',
     'NIST University',
-    'Software Engineering',
+    'Software Development',
     'PyTorch',
     'FastAPI',
     'React',
@@ -72,7 +66,7 @@ export const metadata: Metadata = {
     apple: '/icon.svg',
   },
   openGraph: {
-    title: 'Ankit Kumar Sahu | Computer Science & Engineering (Data Science)',
+    title: 'Ankit Kumar Sahu | Data Science, AI/ML & Software Engineering',
     description:
       'Computer Science & Engineering student at NIST University (8.75 CGPA) specializing in Data Science, AI/ML, and Software Development.',
     url: 'https://portfolio-new.vercel.app',
@@ -90,7 +84,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ankit Kumar Sahu | Computer Science & Engineering (Data Science)',
+    title: 'Ankit Kumar Sahu | Data Science, AI/ML & Software Engineering',
     description:
       'Computer Science & Engineering student at NIST University (8.75 CGPA) specializing in Data Science, AI/ML, and Software Development.',
     images: ['/images/profile.png'],
@@ -105,27 +99,32 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${bebasNeue.variable} ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#030405] text-[#F5F7FA] font-sans antialiased selection:bg-[#38D9FF] selection:text-[#030405] relative">
+      <body className="bg-[#05070A] text-[#F5F7FA] font-sans antialiased selection:bg-[#22D3EE] selection:text-[#05070A] relative">
         <ThemeProvider>
           <ToastProvider>
             <SmoothScrollProvider>
-              {/* Subtle 2100 Atmospheric Grid & Moving Light Fields */}
-              <div className="future-ambient" aria-hidden="true">
-                <div className="future-grid" />
-                <div className="future-light-field future-light-cyan" />
-                <div className="future-light-field future-light-lime" />
+              {/* Signature Neural Constellation Backdrop */}
+              <div className="neural-backdrop" aria-hidden="true">
+                <div className="neural-perspective-grid" />
+                <div className="aurora-blob aurora-cyan" />
+                <div className="aurora-blob aurora-lime" />
+                <div className="aurora-blob aurora-violet" />
+                <NeuralFlowCanvas className="opacity-85" />
               </div>
 
-              {/* Refined Entrance Preloader (Session-cached) */}
+              {/* 3.5% Subtle Film Grain */}
+              <div className="film-grain" aria-hidden="true" />
+
+              {/* Boot Sequence Preloader (<= 1.2s) */}
               <Preloader />
 
-              {/* Interactive Desktop Cursor */}
+              {/* Desktop Magnetic & Morphing Cursor */}
               <CustomCursor />
 
-              {/* Minimal 2100 Header & Full-Screen Overlay Navigation */}
+              {/* Hide-on-Scroll-Down Floating Pill Nav + Fullscreen Overlay */}
               <FloatingNavbar />
 
               <div className="relative min-h-screen">{children}</div>

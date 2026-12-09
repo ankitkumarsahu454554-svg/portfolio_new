@@ -10,14 +10,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        future: {
-          bg: '#030405',
-          secondary: '#080B10',
-          elevated: '#0D1118',
+        neural: {
+          bg: '#05070A',
+          surface: '#0B0F14',
+          elevated: '#10161E',
+          cyan: '#22D3EE',
+          lime: '#A3E635',
+          violet: '#8B5CF6',
           text: '#F5F7FA',
-          muted: '#9AA5B5',
-          cyan: '#38D9FF',
-          lime: '#C7FF55',
+          muted: '#9AA4B2',
         },
         mc: {
           bg: 'var(--bg-primary)',
@@ -38,16 +39,15 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Impact', 'sans-serif'],
         heading: ['var(--font-space-grotesk)', 'sans-serif'],
         sans: ['var(--font-inter)', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
       },
       animation: {
-        'spin-slow': 'spin 24s linear infinite',
+        'spin-slow': 'spin 18s linear infinite',
         'pulse-subtle': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        marquee: 'marquee 36s linear infinite',
-        'marquee-reverse': 'marqueeReverse 36s linear infinite',
+        marquee: 'marquee 34s linear infinite',
+        'marquee-reverse': 'marqueeReverse 34s linear infinite',
       },
       keyframes: {
         marquee: {
@@ -60,8 +60,9 @@ const config: Config = {
         },
       },
       boxShadow: {
-        'glow-cyan': '0 0 32px -4px rgba(56, 217, 255, 0.28)',
-        'glow-lime': '0 0 32px -4px rgba(199, 255, 85, 0.22)',
+        'glow-cyan': '0 0 32px -4px rgba(34, 211, 238, 0.3)',
+        'glow-lime': '0 0 32px -4px rgba(163, 230, 53, 0.25)',
+        'glow-violet': '0 0 40px -8px rgba(139, 92, 246, 0.25)',
       },
     },
   },

@@ -13,7 +13,7 @@ export function CustomCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const springConfig = { damping: 28, stiffness: 360, mass: 0.22 };
+  const springConfig = { damping: 26, stiffness: 360, mass: 0.22 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
@@ -74,30 +74,30 @@ export function CustomCursor() {
           y: smoothY,
           translateX: '-50%',
           translateY: '-50%',
-          boxShadow: isExpanded ? '0 0 20px rgba(56, 217, 255, 0.25)' : 'none',
+          boxShadow: isExpanded ? '0 0 22px rgba(34, 211, 238, 0.35)' : 'none',
         }}
         animate={{
-          width: labelText ? 54 : isExpanded ? 38 : 22,
-          height: labelText ? 54 : isExpanded ? 38 : 22,
-          borderColor: isExpanded ? '#38D9FF' : 'rgba(245, 247, 250, 0.24)',
+          width: labelText ? 58 : isExpanded ? 42 : 24,
+          height: labelText ? 58 : isExpanded ? 42 : 24,
+          borderColor: isExpanded ? '#22D3EE' : 'rgba(245, 247, 250, 0.25)',
           backgroundColor: labelText
-            ? 'rgba(56, 217, 255, 0.14)'
+            ? 'rgba(34, 211, 238, 0.16)'
             : isExpanded
-            ? 'rgba(56, 217, 255, 0.06)'
+            ? 'rgba(34, 211, 238, 0.07)'
             : 'transparent',
           opacity: isVisible ? 1 : 0,
         }}
         transition={{ type: 'spring', damping: 24, stiffness: 340 }}
       >
         {labelText && (
-          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] text-[#38D9FF] uppercase">
+          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] text-[#22D3EE] uppercase">
             {labelText}
           </span>
         )}
       </motion.div>
 
       <motion.div
-        className="fixed top-0 left-0 h-1 w-1 rounded-full bg-[#38D9FF] shadow-[0_0_8px_#38D9FF]"
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]"
         style={{
           x: mouseX,
           y: mouseY,

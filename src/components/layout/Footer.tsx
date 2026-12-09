@@ -2,127 +2,73 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { SITE_CONFIG, SOCIAL_LINKS, NAV_ITEMS } from '@/lib/constants';
-import { ArrowUpRight, Mail, Phone, MapPin, ChevronUp } from 'lucide-react';
+import { ArrowUpRight, ChevronUp } from 'lucide-react';
+import { Magnetic } from '@/components/ui/Magnetic';
 
 export function Footer() {
-  const pathname = usePathname();
-
-  if (pathname === '/' || pathname === '/contact') {
-    return null;
-  }
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="relative border-t border-white/[0.08] bg-[#030405] pt-16 pb-12 text-[#9AA5B5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 pb-12 border-b border-white/[0.08]">
-          {/* Identity */}
-          <div className="space-y-4 lg:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <span className="font-heading text-xl font-semibold tracking-tight text-[#F5F7FA]">
-                Ankit Kumar Sahu
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C7FF55]" />
-            </div>
-
-            <p className="max-w-md font-sans text-sm leading-relaxed text-[#9AA5B5]">
-              Computer Science & Engineering (Data Science) undergraduate at{' '}
-              <span className="text-[#F5F7FA] font-medium">NIST University</span>, focusing on
-              Artificial Intelligence, Machine Learning, and practical Software Development.
+    <footer className="relative border-t border-white/[0.08] bg-[#05070A] py-12 text-[#9AA4B2]">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/[0.08]">
+          <div>
+            <Link
+              href="/"
+              className="font-heading text-lg font-bold tracking-tight text-[#F5F7FA] hover:text-[#22D3EE] transition-colors"
+            >
+              Ankit Kumar Sahu
+            </Link>
+            <p className="mt-1 font-mono text-xs text-[#9AA4B2]">
+              {SITE_CONFIG.degree} • {SITE_CONFIG.university}
             </p>
-
-            <div className="pt-2 font-mono text-xs text-[#9AA5B5] space-y-2">
-              <p className="flex items-center gap-2.5">
-                <MapPin className="h-3.5 w-3.5 text-[#38D9FF]" />
-                <span>{SITE_CONFIG.location}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Mail className="h-3.5 w-3.5 text-[#38D9FF]" />
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="text-[#F5F7FA] hover:text-[#38D9FF] transition-colors"
-                >
-                  {SITE_CONFIG.email}
-                </a>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Phone className="h-3.5 w-3.5 text-[#38D9FF]" />
-                <span>{SITE_CONFIG.phone}</span>
-              </p>
-            </div>
           </div>
 
-          {/* Navigation */}
-          <div className="space-y-3 lg:col-span-3 lg:col-start-7">
-            <h4 className="font-mono text-[11px] tracking-[0.2em] text-[#F5F7FA] uppercase font-semibold">
-              Navigation
-            </h4>
-            <ul className="space-y-2.5 font-mono text-xs">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-[#9AA5B5] transition-colors hover:text-[#38D9FF]"
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Profiles */}
-          <div className="space-y-3 lg:col-span-3">
-            <h4 className="font-mono text-[11px] tracking-[0.2em] text-[#F5F7FA] uppercase font-semibold">
-              Profiles
-            </h4>
-            <ul className="space-y-2.5 font-mono text-xs">
-              {SOCIAL_LINKS.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target={social.href.startsWith('http') ? '_blank' : undefined}
-                    rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="group inline-flex items-center gap-1.5 text-[#9AA5B5] transition-colors hover:text-[#38D9FF]"
-                  >
-                    <span>{social.label}</span>
-                    <ArrowUpRight className="h-3 w-3 text-[#6C7787] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#38D9FF]" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-3">
-              <a
-                href={SITE_CONFIG.resumePath}
-                download="Ankit_Kumar_Sahu_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0D1118] px-4 py-2 font-mono text-xs text-[#F5F7FA] hover:border-[#38D9FF] hover:text-[#38D9FF] transition-all"
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 font-mono text-xs">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[#9AA4B2] hover:text-[#22D3EE] transition-colors"
               >
-                <span>Download Resume PDF</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                {item.title}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith('http') ? '_blank' : undefined}
+                rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="inline-flex items-center gap-1 text-[#9AA4B2] hover:text-[#A3E635] transition-colors"
+              >
+                <span>{s.label}</span>
+                <ArrowUpRight className="h-3 w-3" />
               </a>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono text-xs text-[#6C7787] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Ankit Kumar Sahu. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <span>NIST University • B-Tech CSE (Data Science)</span>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#6E7887]">
+          <p>© {new Date().getFullYear()} Ankit Kumar Sahu. Built with Next.js &amp; TypeScript.</p>
+
+          <Magnetic strength={0.2}>
             <button
+              type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1 text-[#38D9FF] hover:text-[#C7FF55] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#0B0F14] px-4 py-2 text-[#22D3EE] hover:border-[#22D3EE]/50 hover:text-[#A3E635] transition-colors cursor-pointer"
+              data-cursor="pointer"
             >
-              <span>Top</span>
+              <span>Back to Top</span>
               <ChevronUp className="w-3.5 h-3.5" />
             </button>
-          </div>
+          </Magnetic>
         </div>
       </div>
     </footer>
