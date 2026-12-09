@@ -5,24 +5,23 @@ import { motion, AnimatePresence, useScroll, useTransform, MotionValue } from 'f
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Counter } from '@/components/ui/Counter';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { EDUCATION_DATA, PROJECTS, ACHIEVEMENTS } from '@/lib/constants';
 import { User, Cpu, Compass, ArrowRight, GraduationCap } from 'lucide-react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 const BIO_STATEMENT =
-  'I am a Computer Science & Engineering undergraduate at NIST University specializing in Data Science. My work focuses on empirical machine learning, clinical healthcare AI pipelines, and dependable software systems engineered from first principles.';
+  'I am a Computer Science & Engineering undergraduate at NIST University specializing in Data Science. My work focuses on empirical machine learning, clinical healthcare AI pipelines, and practical software systems built from strong algorithmic fundamentals.';
 
 const CHAPTERS = [
   {
     id: '01',
     title: 'Who I Am',
-    subtitle: 'Foundation & Academic Rigor',
+    subtitle: 'Academic Background',
     icon: <User className="h-4 w-4" />,
     lead: 'Computer Science & Engineering student at NIST University maintaining an 8.75 / 10 CGPA.',
     paragraphs: [
-      'My academic focus centers on understanding algorithms from first principles, translating mathematical models into clean code, and validating systems against real datasets.',
-      'Rather than treating machine learning as a black box, I prioritize preprocessing integrity, statistical rigor, and reproducible evaluation.',
+      'My academic training centers on understanding data structures, algorithms, and statistical foundations from first principles, turning mathematical ideas into clean software.',
+      'Rather than treating machine learning models as opaque black boxes, I focus on preprocessing integrity, feature behavior, and reproducible evaluation.',
     ],
     highlight: '8.75 / 10 CGPA • NIST University • B-Tech CSE (Data Science)',
   },
@@ -31,22 +30,22 @@ const CHAPTERS = [
     title: 'What I Build',
     subtitle: 'Applied AI & Software Systems',
     icon: <Cpu className="h-4 w-4" />,
-    lead: 'Phenotype-driven rare disease ranking, clinical OCR triage platforms, and NIST-compliant storage utilities.',
+    lead: 'Phenotype-driven rare disease ranking, clinical OCR intake platforms, and NIST-compliant storage sanitization.',
     paragraphs: [
-      'Built an end-to-end rare disease prediction network in PyTorch using Human Phenotype Ontology (HPO) embeddings, evaluated with Top-K accuracy and Mean Reciprocal Rank (MRR).',
-      'Engineered MediKiosk for automated patient case intake and medical document OCR, and SecureWipe Enterprise v2.0 for NIST SP 800-88 compliant media sanitization.',
+      'Built an end-to-end rare disease prediction architecture in PyTorch using Human Phenotype Ontology (HPO) embeddings, evaluated with Top-K accuracy and Mean Reciprocal Rank (MRR).',
+      'Developed MediKiosk for automated patient case taking and medical document OCR, alongside SecureWipe Enterprise v2.0 aligned with NIST SP 800-88 standards.',
     ],
     highlight: 'PyTorch • FastAPI • React • Go / Rust • NIST SP 800-88',
   },
   {
     id: '03',
     title: 'What I Seek',
-    subtitle: 'Research & Engineering Impact',
+    subtitle: 'Internships & Research Goals',
     icon: <Compass className="h-4 w-4" />,
-    lead: 'Contributing to impactful AI/ML research, intelligent products, and software engineering teams.',
+    lead: 'Contributing to impactful AI/ML research, intelligent software products, and engineering teams.',
     paragraphs: [
-      'I enjoy building practical technology solutions that address real-world bottlenecks—from healthcare diagnostics to low-level systems engineering.',
-      'Actively seeking internships, research collaborations, and software/ML engineering opportunities.',
+      'I enjoy solving practical real-world problems through computing—from healthcare decision support to dependable backend systems.',
+      'Actively seeking software engineering and AI/ML internship and research opportunities.',
     ],
     highlight: 'Internships • AI/ML Research • Software Engineering',
   },
@@ -61,9 +60,9 @@ function ScrollWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.24, 1]);
+  const opacity = useTransform(progress, range, [0.28, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.28em] text-[#F5F7FA]">
+    <motion.span style={{ opacity }} className="inline-block mr-[0.28em] text-[#35261F]">
       {word}
     </motion.span>
   );
@@ -82,22 +81,25 @@ export function PinnedAboutSection() {
   const words = BIO_STATEMENT.split(' ');
 
   return (
-    <section id="about" className="relative py-24 md:py-32 border-t border-white/[0.08] overflow-hidden">
+    <section id="about" className="relative py-24 md:py-32 border-t border-[#E9DCCF] bg-[#FFFFFF] overflow-hidden">
       <Container size="wide">
         <SectionHeader
           index="01"
-          tag="ABOUT"
-          title="Background & Engineering Philosophy"
-          subtitle="Academic & Technical Profile"
-          description="An overview of my Data Science coursework at NIST University, empirical engineering approach, and goals."
+          tag="ABOUT ME"
+          title="Background & Problem-Solving Approach"
+          subtitle="NIST University"
+          description="Computer Science & Engineering (Data Science) studies, technical interests, and software development goals."
         />
 
-        {/* Word-by-Word Scroll Highlight Statement */}
-        <div ref={bioRef} className="mb-14 rounded-3xl border border-white/[0.08] bg-[#0B0F14]/80 p-7 sm:p-10 md:p-12 backdrop-blur-md">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#22D3EE] block mb-4">
+        {/* Word-by-Word Scroll Highlight Statement on Peach Card */}
+        <div
+          ref={bioRef}
+          className="mb-12 rounded-3xl border border-[#F36C55]/25 bg-gradient-to-br from-[#FFF8EC] via-[#FFE1C6]/45 to-[#FFF0B3]/50 p-7 sm:p-10 md:p-12"
+        >
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF642D] block mb-4">
             Overview
           </span>
-          <p className="font-heading text-xl sm:text-2xl md:text-3xl font-medium leading-[1.4] tracking-tight">
+          <p className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold leading-[1.4] tracking-tight text-[#35261F]">
             {prefersReducedMotion
               ? BIO_STATEMENT
               : words.map((word, idx) => {
@@ -115,56 +117,56 @@ export function PinnedAboutSection() {
           </p>
         </div>
 
-        {/* Real Verified Counters */}
+        {/* Colour-Blocked Verified Stats Row */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14">
-          <SpotlightCard className="p-6" spotlightColor="rgba(34, 211, 238, 0.16)">
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9AA4B2] block">
+          <div className="rounded-2xl border border-[#FF642D]/30 bg-[#FFF8EC] p-6">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
               Academic CGPA
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#22D3EE]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#FF642D]">
               <Counter value={8.75} decimals={2} />
-              <span className="text-sm text-[#9AA4B2] font-normal ml-1.5">/ 10</span>
+              <span className="text-sm text-[#69554C] font-normal ml-1.5">/ 10</span>
             </div>
-            <span className="font-mono text-[11px] text-[#9AA4B2] block mt-1.5">
+            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
               NIST University
             </span>
-          </SpotlightCard>
+          </div>
 
-          <SpotlightCard className="p-6" spotlightColor="rgba(163, 230, 53, 0.14)">
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9AA4B2] block">
-              Graduation Cohort
+          <div className="rounded-2xl border border-[#FFB800]/50 bg-[#FFF0B3]/65 p-6">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
+              Graduation Year
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#A3E635]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#35261F]">
               <Counter value={2028} />
             </div>
-            <span className="font-mono text-[11px] text-[#9AA4B2] block mt-1.5">
-              2024 — 2028 B-Tech
+            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
+              2024 — 2028 Cohort
             </span>
-          </SpotlightCard>
+          </div>
 
-          <SpotlightCard className="p-6" spotlightColor="rgba(34, 211, 238, 0.16)">
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9AA4B2] block">
-              Engineered Systems
+          <div className="rounded-2xl border border-[#F36C55]/35 bg-[#FFE1C6]/65 p-6">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
+              Completed Projects
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#F5F7FA]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#35261F]">
               <Counter value={PROJECTS.length} prefix="0" />
             </div>
-            <span className="font-mono text-[11px] text-[#9AA4B2] block mt-1.5">
-              AI, Healthcare &amp; Security
+            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
+              AI, Data &amp; Systems
             </span>
-          </SpotlightCard>
+          </div>
 
-          <SpotlightCard className="p-6" spotlightColor="rgba(163, 230, 53, 0.14)">
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9AA4B2] block">
+          <div className="rounded-2xl border border-[#1E8E5A]/30 bg-[#FFF8EC] p-6">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
               Honors &amp; Certs
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#F5F7FA]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#1E8E5A]">
               <Counter value={ACHIEVEMENTS.length} prefix="0" />
             </div>
-            <span className="font-mono text-[11px] text-[#9AA4B2] block mt-1.5">
+            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
               Verified Credentials
             </span>
-          </SpotlightCard>
+          </div>
         </div>
 
         {/* Interactive Chapter Selector */}
@@ -178,8 +180,8 @@ export function PinnedAboutSection() {
                   onClick={() => setActiveTab(idx)}
                   className={`w-full text-left p-4 rounded-2xl border transition-all duration-300 flex items-center justify-between group cursor-pointer ${
                     isSelected
-                      ? 'border-[#22D3EE]/50 bg-[#0B0F14] shadow-[0_0_28px_-8px_rgba(34,211,238,0.22)]'
-                      : 'border-white/[0.08] bg-[#0B0F14]/60 hover:border-white/20 hover:bg-[#0B0F14]'
+                      ? 'border-[#FF642D] bg-[#FFF8EC] shadow-glow-orange'
+                      : 'border-[#E9DCCF] bg-white hover:border-[#FFB800] hover:bg-[#FFF8EC]/60'
                   }`}
                   data-cursor="pointer"
                 >
@@ -187,21 +189,21 @@ export function PinnedAboutSection() {
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                         isSelected
-                          ? 'border-[#22D3EE]/50 bg-[#22D3EE]/10 text-[#22D3EE]'
-                          : 'border-white/10 bg-[#05070A] text-[#9AA4B2] group-hover:text-[#F5F7FA]'
+                          ? 'border-[#FF642D] bg-[#FF642D] text-white'
+                          : 'border-[#E9DCCF] bg-[#FFF8EC] text-[#69554C] group-hover:text-[#FF642D]'
                       }`}
                     >
                       {ch.icon}
                     </div>
                     <div>
                       <span
-                        className={`font-mono text-[10px] tracking-[0.16em] uppercase block ${
-                          isSelected ? 'text-[#22D3EE]' : 'text-[#6E7887]'
+                        className={`font-mono text-[10px] font-bold tracking-[0.16em] uppercase block ${
+                          isSelected ? 'text-[#FF642D]' : 'text-[#8A7469]'
                         }`}
                       >
                         {ch.id} — Chapter
                       </span>
-                      <h3 className="font-heading text-base font-semibold text-[#F5F7FA]">
+                      <h3 className="font-heading text-base font-bold text-[#35261F]">
                         {ch.title}
                       </h3>
                     </div>
@@ -209,22 +211,22 @@ export function PinnedAboutSection() {
 
                   <ArrowRight
                     className={`h-4 w-4 transition-transform ${
-                      isSelected ? 'translate-x-1 text-[#22D3EE]' : 'text-[#6E7887] group-hover:translate-x-0.5'
+                      isSelected ? 'translate-x-1 text-[#FF642D]' : 'text-[#8A7469] group-hover:translate-x-0.5'
                     }`}
                   />
                 </button>
               );
             })}
 
-            <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#0B0F14] p-5 space-y-2">
-              <div className="flex items-center gap-2 text-[#22D3EE] border-b border-white/[0.08] pb-2.5 font-mono text-[11px] tracking-[0.16em] uppercase font-semibold">
+            <div className="mt-4 rounded-2xl border border-[#FFB800]/50 bg-[#FFF0B3]/50 p-5 space-y-2">
+              <div className="flex items-center gap-2 text-[#FF642D] border-b border-[#E9DCCF] pb-2.5 font-mono text-[11px] tracking-[0.16em] uppercase font-bold">
                 <GraduationCap className="h-4 w-4" />
                 <span>Degree Track</span>
               </div>
-              <p className="font-heading text-sm text-[#F5F7FA] font-semibold">
+              <p className="font-heading text-sm text-[#35261F] font-bold">
                 {EDUCATION_DATA[0].degree}
               </p>
-              <p className="font-mono text-xs text-[#9AA4B2]">
+              <p className="font-mono text-xs text-[#69554C]">
                 {EDUCATION_DATA[0].institution} • {EDUCATION_DATA[0].duration}
               </p>
             </div>
@@ -237,32 +239,39 @@ export function PinnedAboutSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-3xl border border-white/[0.08] bg-[#0B0F14] p-7 sm:p-10 relative overflow-hidden"
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-3xl border-[1.5px] border-[#E9DCCF] bg-[#FFF8EC] p-7 sm:p-10 relative overflow-hidden shadow-warm-sm"
               >
+                <span
+                  className="pointer-events-none absolute top-3 right-6 font-display text-8xl text-[#FF642D]/10 select-none"
+                  aria-hidden="true"
+                >
+                  {CHAPTERS[activeTab].id}
+                </span>
+
                 <div className="space-y-5 relative z-10">
                   <div>
-                    <span className="font-mono text-[11px] text-[#22D3EE] font-semibold tracking-[0.18em] uppercase block">
+                    <span className="font-mono text-[11px] text-[#FF642D] font-bold tracking-[0.18em] uppercase block">
                       {CHAPTERS[activeTab].subtitle}
                     </span>
-                    <h3 className="font-heading text-2xl sm:text-4xl font-bold text-[#F5F7FA] mt-1.5">
+                    <h3 className="font-heading text-2xl sm:text-4xl font-bold text-[#35261F] mt-1.5">
                       {CHAPTERS[activeTab].title}
                     </h3>
                   </div>
 
-                  <div className="border-l-2 border-[#22D3EE] pl-4 py-1.5 bg-gradient-to-r from-[#22D3EE]/[0.07] to-transparent">
-                    <p className="font-sans text-lg sm:text-xl font-medium text-[#F5F7FA] leading-snug">
+                  <div className="border-l-4 border-[#FFB800] pl-4 py-2 bg-white/80 rounded-r-xl">
+                    <p className="font-sans text-lg sm:text-xl font-semibold text-[#35261F] leading-snug">
                       &ldquo;{CHAPTERS[activeTab].lead}&rdquo;
                     </p>
                   </div>
 
-                  <div className="space-y-4 font-sans text-sm sm:text-base text-[#9AA4B2] leading-relaxed">
+                  <div className="space-y-4 font-sans text-sm sm:text-base text-[#69554C] leading-relaxed">
                     {CHAPTERS[activeTab].paragraphs.map((p, i) => (
                       <p key={i}>{p}</p>
                     ))}
                   </div>
 
-                  <div className="rounded-xl border border-white/[0.08] bg-[#05070A] px-4 py-3 font-mono text-xs text-[#A3E635]">
+                  <div className="rounded-xl border border-[#FFB800]/50 bg-[#FFE15A]/45 px-4 py-3 font-mono text-xs font-bold text-[#35261F]">
                     {CHAPTERS[activeTab].highlight}
                   </div>
                 </div>

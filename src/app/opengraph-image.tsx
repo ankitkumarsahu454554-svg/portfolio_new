@@ -19,7 +19,7 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#05070A',
+          backgroundColor: '#FFF8EC',
           padding: '60px 80px',
           fontFamily: 'sans-serif',
           position: 'relative',
@@ -32,17 +32,17 @@ export default async function Image() {
             left: 24,
             right: 24,
             bottom: 24,
-            border: '1px solid rgba(34, 211, 238, 0.25)',
-            borderRadius: '24px',
+            border: '2px solid #FF642D',
+            borderRadius: '28px',
           }}
         />
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span
             style={{
-              color: '#22D3EE',
-              fontSize: '15px',
-              fontWeight: 600,
+              color: '#FF642D',
+              fontSize: '16px',
+              fontWeight: 700,
               letterSpacing: '2px',
               textTransform: 'uppercase',
             }}
@@ -52,8 +52,9 @@ export default async function Image() {
 
           <span
             style={{
-              color: '#9AA4B2',
-              fontSize: '14px',
+              color: '#69554C',
+              fontSize: '15px',
+              fontWeight: 600,
               letterSpacing: '1px',
               textTransform: 'uppercase',
             }}
@@ -65,28 +66,28 @@ export default async function Image() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h1
             style={{
-              color: '#F5F7FA',
-              fontSize: '64px',
-              fontWeight: 700,
+              color: '#35261F',
+              fontSize: '68px',
+              fontWeight: 800,
               margin: 0,
-              lineHeight: 1.1,
+              lineHeight: 1.05,
               letterSpacing: '-1px',
             }}
           >
-            Ankit Kumar <span style={{ color: '#22D3EE' }}>Sahu</span>
+            Ankit Kumar <span style={{ color: '#FF642D' }}>Sahu</span>
           </h1>
 
           <p
             style={{
-              color: '#9AA4B2',
+              color: '#69554C',
               fontSize: '26px',
               margin: 0,
-              fontWeight: 400,
+              fontWeight: 500,
               maxWidth: '900px',
               lineHeight: 1.4,
             }}
           >
-            Artificial Intelligence, Machine Learning &amp; Software Development
+            Data Science | Artificial Intelligence &amp; Machine Learning | Software Development
           </p>
         </div>
 
@@ -95,31 +96,40 @@ export default async function Image() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
-            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+            borderTop: '2px solid #E9DCCF',
             paddingTop: '28px',
           }}
         >
           <div style={{ display: 'flex', gap: '48px' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#9AA4B2', fontSize: '13px', textTransform: 'uppercase' }}>
-                ACADEMIC STANDING
+              <span style={{ color: '#69554C', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase' }}>
+                ACADEMIC CGPA
               </span>
-              <span style={{ color: '#22D3EE', fontSize: '26px', fontWeight: 700 }}>
-                8.75 / 10 CGPA
+              <span style={{ color: '#FF642D', fontSize: '28px', fontWeight: 800 }}>
+                8.75 / 10
               </span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#9AA4B2', fontSize: '13px', textTransform: 'uppercase' }}>
+              <span style={{ color: '#69554C', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase' }}>
                 RECOGNITION
               </span>
-              <span style={{ color: '#A3E635', fontSize: '26px', fontWeight: 700 }}>
+              <span style={{ color: '#35261F', fontSize: '28px', fontWeight: 800 }}>
                 Prompt to Product 1st Rank
               </span>
             </div>
           </div>
 
-          <span style={{ color: '#22D3EE', fontSize: '16px', fontWeight: 600 }}>
+          <span
+            style={{
+              backgroundColor: '#FFE15A',
+              color: '#35261F',
+              padding: '8px 18px',
+              borderRadius: '999px',
+              fontSize: '16px',
+              fontWeight: 700,
+            }}
+          >
             Ankit Kumar Sahu
           </span>
         </div>

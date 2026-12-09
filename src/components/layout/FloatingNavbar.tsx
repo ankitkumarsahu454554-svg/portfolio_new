@@ -4,59 +4,29 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { ArrowUpRight, FileText, X } from 'lucide-react';
-import { SOCIAL_LINKS } from '@/lib/constants';
+import { ArrowUpRight, X } from 'lucide-react';
+import { NAV_ITEMS, SOCIAL_LINKS } from '@/lib/constants';
 import { Magnetic } from '@/components/ui/Magnetic';
 
-interface OverlayLink {
-  num: string;
-  title: string;
-  href: string;
-  subtitle: string;
-}
-
-const QUICK_LINKS = [
-  { title: 'About', href: '/#about' },
-  { title: 'Skills', href: '/#skills' },
-  { title: 'Projects', href: '/#projects' },
-  { title: 'Experience', href: '/#experience' },
+const HEADER_LINKS = [
+  { title: 'About', href: '/about' },
+  { title: 'Projects', href: '/projects' },
+  { title: 'Experience', href: '/experience' },
   { title: 'Resume', href: '/resume' },
-  { title: 'Contact', href: '/#contact' },
-];
-
-const OVERLAY_LINKS: OverlayLink[] = [
-  { num: '01', title: 'About', href: '/#about', subtitle: 'Background & Academic Focus' },
-  { num: '02', title: 'Skills', href: '/#skills', subtitle: 'Languages, ML & Engineering Stack' },
-  { num: '03', title: 'Projects', href: '/#projects', subtitle: 'AI, Clinical Data & Systems' },
-  { num: '04', title: 'Experience', href: '/#experience', subtitle: 'Internships & University Track' },
-  { num: '05', title: 'Certifications', href: '/#achievements', subtitle: 'Honors & Verified Milestones' },
-  { num: '06', title: 'Resume', href: '/resume', subtitle: 'Curriculum Vitae PDF' },
-  { num: '07', title: 'Contact', href: '/#contact', subtitle: 'Collaborations & Inquiries' },
+  { title: 'Contact', href: '/contact' },
 ];
 
 export function FloatingNavbar() {
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [overlayCursor, setOverlayCursor] = useState({ x: 50, y: 50 });
   const pathname = usePathname();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const { scrollY, scrollYProgress } = useScroll();
 
-  // Hide on scroll-down, return on scroll-up
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    if (isMenuOpen) {
-      setIsVisible(true);
-      return;
-    }
-    if (latest > 110 && latest > lastScrollY) {
-      setIsVisible(false);
-    } else {
-      setIsVisible(true);
-    }
-    setLastScrollY(latest);
+    setIsScrolled(latest > 20);
   });
 
   useEffect(() => {
@@ -71,7 +41,7 @@ export function FloatingNavbar() {
 
     const focusTimer = setTimeout(() => {
       closeButtonRef.current?.focus();
-    }, 80);
+    }, 60);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -93,164 +63,179 @@ export function FloatingNavbar() {
     triggerRef.current?.focus();
   };
 
-  const handleOverlayMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setOverlayCursor({ x, y });
-  };
-
   return (
     <>
-      {/* Gradient Scroll-Progress Bar */}
+      {/* Top Orange-to-Yellow Reading Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] z-[100] origin-left bg-gradient-to-r from-[#22D3EE] via-[#22D3EE] to-[#A3E635]"
+        className="fixed top-0 left-0 right-0 h-[3px] z-[100] origin-left bg-gradient-to-r from-[#FF642D] via-[#F36C55] to-[#FFB800]"
         style={{ scaleX: scrollYProgress }}
         aria-hidden="true"
       />
 
-      {/* Floating Glass Pill Header */}
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{
-          y: isVisible ? 0 : -100,
-          opacity: isVisible ? 1 : 0,
-        }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-4 sm:top-5 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none"
+      {/* Minimal Translucent Warm-White Header */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-[#FFF8EC]/90 backdrop-blur-xl border-b border-[#E9DCCF] shadow-[0_8px_30px_-14px_rgba(53,38,31,0.1)]'
+            : 'bg-[#FFF8EC]/70 backdrop-blur-md border-b border-[#E9DCCF]/60'
+        }`}
       >
-        <div className="pointer-events-auto flex items-center justify-between gap-2 sm:gap-5 rounded-full border border-white/[0.08] bg-[#0B0F14]/80 px-4 sm:px-5 py-2 backdrop-blur-xl shadow-[0_16px_40px_-14px_rgba(0,0,0,0.85)] max-w-4xl w-full sm:w-auto">
-          {/* Brand Wordmark */}
-          <Link
-            href="/"
-            className="group flex items-center gap-2.5 pr-2 lg:pr-4 lg:border-r border-white/[0.08]"
-            data-cursor="pointer"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#22D3EE] shadow-[0_0_10px_#22D3EE] group-hover:bg-[#A3E635] transition-colors" />
-            <span className="font-heading text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#F5F7FA] whitespace-nowrap">
-              Ankit Kumar Sahu
-            </span>
-          </Link>
-
-          {/* Quick Pill Nav Links (Desktop lg+) */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
-            {QUICK_LINKS.map((item) => {
-              const isActive =
-                pathname === item.href ||
-                (item.href === '/#projects' && pathname === '/projects');
-              return (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  className={`px-3 py-1.5 rounded-full font-mono text-[11px] tracking-[0.08em] uppercase transition-colors ${
-                    isActive
-                      ? 'text-[#22D3EE] bg-[#22D3EE]/10'
-                      : 'text-[#9AA4B2] hover:text-[#F5F7FA] hover:bg-white/[0.04]'
-                  }`}
-                  data-cursor="pointer"
-                >
-                  {item.title}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right: Resume quick icon + Menu trigger */}
-          <div className="flex items-center gap-2">
-            <Link
-              href="/resume"
-              className="hidden sm:inline-flex lg:hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#10161E] px-3 py-1.5 font-mono text-[11px] text-[#9AA4B2] hover:text-[#22D3EE] hover:border-[#22D3EE]/40 transition-colors"
-            >
-              <FileText className="h-3 w-3" />
-              <span>Resume</span>
-            </Link>
-
-            <Magnetic strength={0.2}>
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4">
+          {/* Left: Hamburger Menu Button */}
+          <div className="flex items-center">
+            <Magnetic strength={0.18}>
               <button
                 ref={triggerRef}
                 type="button"
                 onClick={() => setIsMenuOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={isMenuOpen}
-                aria-controls="neural-nav-overlay"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#22D3EE] hover:bg-[#22D3EE] hover:text-[#05070A] transition-all cursor-pointer"
+                aria-controls="fullscreen-nav-overlay"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#E9DCCF] bg-[#FFFFFF] px-3.5 py-2 text-[#35261F] hover:border-[#FF642D] hover:text-[#FF642D] transition-all cursor-pointer shadow-xs"
                 data-cursor="pointer"
               >
-                <span className="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
-                  <span className="h-[1.5px] w-full bg-current transition-all group-hover:w-2.5" />
-                  <span className="h-[1.5px] w-2.5 bg-current transition-all group-hover:w-full" />
+                <span className="flex flex-col justify-center gap-[4px] w-4" aria-hidden="true">
+                  <span className="block h-[2px] w-4 rounded-full bg-current transition-all duration-300 group-hover:w-3 group-hover:bg-[#FF642D]" />
+                  <span className="block h-[2px] w-3 rounded-full bg-current transition-all duration-300 group-hover:w-4 group-hover:bg-[#FF642D]" />
                 </span>
-                <span>Menu</span>
+                <span className="hidden sm:inline font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">
+                  Menu
+                </span>
               </button>
             </Magnetic>
           </div>
-        </div>
-      </motion.header>
 
-      {/* Full-Screen Clip-Path Overlay Menu */}
+          {/* Centre: ANKIT KUMAR SAHU Wordmark */}
+          <Link
+            href="/"
+            className="group relative inline-flex items-center gap-2 py-1 font-heading text-xs sm:text-sm md:text-base font-bold tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#35261F] hover:text-[#FF642D] transition-colors whitespace-nowrap"
+            data-cursor="pointer"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#FF642D]" />
+            <span>ANKIT KUMAR SAHU</span>
+          </Link>
+
+          {/* Right: About, Projects, Experience, Resume, Contact */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-6"
+          >
+            {HEADER_LINKS.map((link) => {
+              const isActive =
+                pathname === link.href ||
+                (link.href === '/projects' && pathname === '/work');
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`group relative py-1.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
+                    isActive
+                      ? 'text-[#FF642D] font-bold'
+                      : 'text-[#69554C] hover:text-[#35261F] font-medium'
+                  }`}
+                  data-cursor="pointer"
+                >
+                  <span>{link.title}</span>
+                  <span
+                    className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#FF642D] to-[#FFB800] transition-all duration-300 ${
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Compact Right Links on Tablet/Mobile */}
+          <div className="flex lg:hidden items-center gap-2 sm:gap-3">
+            <Link
+              href="/resume"
+              className={`font-mono text-[11px] tracking-[0.1em] uppercase px-2.5 py-1.5 rounded-full border transition-colors ${
+                pathname === '/resume'
+                  ? 'border-[#FF642D] bg-[#FF642D] text-white font-semibold'
+                  : 'border-[#E9DCCF] bg-white text-[#35261F] hover:border-[#FF642D]'
+              }`}
+            >
+              Resume
+            </Link>
+            <Link
+              href="/contact"
+              className="hidden sm:inline-flex font-mono text-[11px] tracking-[0.1em] uppercase px-3 py-1.5 rounded-full bg-[#FF642D] text-white font-semibold hover:bg-[#F36C55] transition-colors"
+            >
+              Contact
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Full-Screen Warm Futuristic Navigation Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            id="neural-nav-overlay"
+            id="fullscreen-nav-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label="Full screen navigation"
-            onMouseMove={handleOverlayMouseMove}
-            initial={{ clipPath: 'circle(0% at 92% 4%)', opacity: 0.6 }}
-            animate={{ clipPath: 'circle(150% at 92% 4%)', opacity: 1 }}
-            exit={{ clipPath: 'circle(0% at 92% 4%)', opacity: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[90] bg-[#05070A]/98 backdrop-blur-2xl flex flex-col justify-between overflow-y-auto"
+            aria-label="Site navigation"
+            initial={{ clipPath: 'circle(0% at 6% 4%)', opacity: 0.7 }}
+            animate={{ clipPath: 'circle(150% at 6% 4%)', opacity: 1 }}
+            exit={{ clipPath: 'circle(0% at 6% 4%)', opacity: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[90] bg-[#FFF8EC] flex flex-col justify-between overflow-y-auto"
           >
-            {/* Cursor-Reactive Radial Glow Backdrop */}
-            <div
-              className="pointer-events-none fixed inset-0 transition-opacity duration-300"
-              style={{
-                background: `radial-gradient(620px circle at ${overlayCursor.x}% ${overlayCursor.y}%, rgba(34, 211, 238, 0.12), rgba(139, 92, 246, 0.05) 45%, transparent 72%)`,
-              }}
-              aria-hidden="true"
-            />
+            {/* Geometric Orange & Yellow Decorative Shapes */}
+            <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+              <div className="absolute -top-24 -right-24 h-[420px] w-[420px] rounded-full bg-[#FFE1C6]/75 blur-[80px]" />
+              <div className="absolute bottom-10 -left-24 h-[380px] w-[380px] rounded-full bg-[#FFF0B3]/80 blur-[80px]" />
+              <div className="absolute top-1/4 right-12 hidden md:block h-44 w-44 rounded-3xl border-2 border-[#FFB800]/35 rotate-12" />
+            </div>
 
             {/* Overlay Top Bar */}
-            <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10 h-20 flex items-center justify-between border-b border-white/[0.08]">
-              <Link
-                href="/"
-                onClick={handleClose}
-                className="font-heading text-sm font-semibold tracking-[0.16em] uppercase text-[#F5F7FA]"
-              >
-                Ankit Kumar Sahu
-              </Link>
-
+            <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between border-b border-[#E9DCCF]">
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B0F14] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F7FA] hover:border-[#22D3EE] hover:text-[#22D3EE] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E9DCCF] bg-white px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#35261F] hover:border-[#FF642D] hover:text-[#FF642D] transition-colors cursor-pointer"
                 data-cursor="pointer"
               >
                 <X className="h-4 w-4" />
                 <span>Close</span>
               </button>
+
+              <span className="font-heading text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#35261F]">
+                ANKIT KUMAR SAHU
+              </span>
+
+              <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.16em] text-[#FF642D] font-semibold">
+                Menu
+              </span>
             </div>
 
-            {/* Numbered Links */}
+            {/* 01 — HOME ... 06 — CONTACT */}
             <nav
-              aria-label="Section directory"
+              aria-label="Full screen menu"
               className="relative z-10 mx-auto w-full max-w-5xl px-6 sm:px-10 py-8 flex-1 flex flex-col justify-center"
             >
-              <ul className="divide-y divide-white/[0.07]">
-                {OVERLAY_LINKS.map((item, idx) => {
-                  const isActive = pathname === item.href;
+              <ul className="divide-y divide-[#E9DCCF]">
+                {NAV_ITEMS.map((item, idx) => {
+                  const num = String(idx + 1).padStart(2, '0');
+                  const isActive =
+                    item.href === '/'
+                      ? pathname === '/'
+                      : pathname === item.href ||
+                        (item.href === '/projects' && pathname === '/work');
+
                   return (
                     <motion.li
-                      key={item.num}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 12 }}
+                      key={item.href}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -12 }}
                       transition={{
-                        duration: 0.45,
-                        delay: 0.1 + idx * 0.055,
+                        duration: 0.4,
+                        delay: 0.08 + idx * 0.055,
                         ease: [0.16, 1, 0.3, 1],
                       }}
                     >
@@ -260,25 +245,44 @@ export function FloatingNavbar() {
                         className="group flex items-center justify-between py-4 sm:py-5"
                         data-cursor="pointer"
                       >
-                        <div className="flex items-baseline gap-4 sm:gap-8">
+                        <div className="flex items-baseline gap-4 sm:gap-7">
                           <span
-                            className={`font-mono text-xs sm:text-sm tracking-[0.16em] ${
-                              isActive ? 'text-[#A3E635]' : 'text-[#22D3EE]'
+                            className={`font-mono text-xs sm:text-sm font-bold tracking-[0.16em] ${
+                              isActive ? 'text-[#FF642D]' : 'text-[#FFB800] group-hover:text-[#FF642D]'
                             }`}
                           >
-                            {item.num}
+                            {num}
                           </span>
-                          <div>
-                            <span className="font-heading text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#F5F7FA] group-hover:text-[#22D3EE] transition-colors block">
-                              {item.title}
-                            </span>
-                            <span className="font-mono text-[11px] text-[#9AA4B2] hidden sm:block mt-0.5">
-                              {item.subtitle}
-                            </span>
-                          </div>
+                          <span className="font-mono text-sm text-[#69554C]" aria-hidden="true">
+                            —
+                          </span>
+                          <span
+                            className={`font-display text-4xl sm:text-6xl md:text-7xl tracking-[0.04em] uppercase transition-all duration-300 group-hover:translate-x-2 ${
+                              isActive
+                                ? 'text-[#FF642D]'
+                                : 'text-[#35261F] group-hover:text-[#FF642D]'
+                            }`}
+                          >
+                            {item.title}
+                          </span>
                         </div>
 
-                        <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6 text-white/30 group-hover:text-[#A3E635] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                        <div className="flex items-center gap-3">
+                          {isActive && (
+                            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#35261F]">
+                              Active
+                            </span>
+                          )}
+                          <span
+                            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 group-hover:bg-[#FF642D] group-hover:border-[#FF642D] group-hover:text-white ${
+                              isActive
+                                ? 'border-[#FF642D] bg-[#FF642D] text-white'
+                                : 'border-[#E9DCCF] bg-white text-[#35261F]'
+                            }`}
+                          >
+                            <ArrowUpRight className="h-5 w-5" />
+                          </span>
+                        </div>
                       </Link>
                     </motion.li>
                   );
@@ -286,23 +290,23 @@ export function FloatingNavbar() {
               </ul>
             </nav>
 
-            {/* Bottom Social Strip */}
-            <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10 py-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <span className="font-mono text-xs text-[#9AA4B2]">
-                B-Tech CSE (Data Science) • NIST University
-              </span>
+            {/* Bottom Verified Profiles Strip */}
+            <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 py-6 border-t border-[#E9DCCF] bg-white/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="font-mono text-xs text-[#69554C]">
+                Computer Science &amp; Engineering (Data Science) • NIST University
+              </p>
 
-              <div className="flex flex-wrap items-center gap-6">
-                {SOCIAL_LINKS.map((s) => (
+              <div className="flex flex-wrap items-center gap-5">
+                {SOCIAL_LINKS.map((social) => (
                   <a
-                    key={s.label}
-                    href={s.href}
-                    target={s.href.startsWith('http') ? '_blank' : undefined}
-                    rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#9AA4B2] hover:text-[#22D3EE] transition-colors"
+                    key={social.label}
+                    href={social.href}
+                    target={social.href.startsWith('http') ? '_blank' : undefined}
+                    rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#35261F] hover:text-[#FF642D] transition-colors"
                     data-cursor="open"
                   >
-                    <span>{s.label}</span>
+                    <span>{social.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 ))}

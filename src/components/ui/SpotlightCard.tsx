@@ -12,7 +12,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function SpotlightCard({
   children,
-  spotlightColor = 'rgba(34, 211, 238, 0.14)',
+  spotlightColor = 'rgba(255, 184, 0, 0.16)',
   enableTilt = false,
   className = '',
   ...props
@@ -35,8 +35,8 @@ export function SpotlightCard({
       const nx = x / rect.width - 0.5;
       const ny = y / rect.height - 0.5;
       setTilt({
-        rx: -ny * 6,
-        ry: nx * 6,
+        rx: -ny * 5,
+        ry: nx * 5,
       });
     }
   };
@@ -59,16 +59,16 @@ export function SpotlightCard({
       style={{
         transform:
           enableTilt && isHovered
-            ? `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-3px)`
+            ? `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-4px)`
             : undefined,
-        transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease',
+        transition:
+          'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease',
       }}
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0F14] ${className}`}
+      className={`relative overflow-hidden rounded-3xl border-[1.5px] border-[#E9DCCF] bg-[#FFFFFF] shadow-[0_14px_36px_-14px_rgba(53,38,31,0.08)] hover:border-[#FF642D]/60 hover:shadow-[0_22px_48px_-16px_rgba(255,100,45,0.18)] ${className}`}
       {...props}
     >
-      {/* Mouse-following spotlight glow */}
       <div
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
+        className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300"
         style={{
           opacity: isHovered ? 1 : 0,
           background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 65%)`,

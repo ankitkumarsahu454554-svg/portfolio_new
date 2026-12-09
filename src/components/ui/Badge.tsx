@@ -17,23 +17,23 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantClasses = {
-    lime: 'bg-[#A3E635]/10 text-[#A3E635] border-[#A3E635]/30',
-    electric: 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/30',
-    neutral: 'bg-[#0B0F14] text-[#9AA4B2] border-white/[0.08]',
-    outline: 'bg-transparent text-[#9AA4B2] border-white/[0.12]',
+    lime: 'bg-[#FFF0B3] text-[#35261F] border-[#FFB800]/50',
+    electric: 'bg-[#FFE1C6] text-[#35261F] border-[#FF642D]/40',
+    neutral: 'bg-white text-[#69554C] border-[#E9DCCF]',
+    outline: 'bg-white/80 text-[#69554C] border-[#E9DCCF]',
   };
 
   const dotClasses = {
-    lime: 'bg-[#A3E635]',
-    electric: 'bg-[#22D3EE]',
-    neutral: 'bg-[#9AA4B2]',
-    outline: 'bg-[#22D3EE]',
+    lime: 'bg-[#FFB800]',
+    electric: 'bg-[#FF642D]',
+    neutral: 'bg-[#FF642D]',
+    outline: 'bg-[#FF642D]',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium tracking-[0.14em] uppercase backdrop-blur-sm',
+        'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase',
         variantClasses[variant],
         className
       )}

@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect } from 'react';
 
-type Theme = 'dark';
+type Theme = 'light';
 
 interface ThemeContextType {
   theme: Theme;
@@ -11,20 +11,20 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('dark');
   }, []);
 
   return (
     <ThemeContext.Provider
       value={{
-        theme: 'dark',
+        theme: 'light',
         toggleTheme: () => {},
         setTheme: () => {},
       }}

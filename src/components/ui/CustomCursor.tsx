@@ -68,36 +68,36 @@ export function CustomCursor() {
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" aria-hidden="true">
       <motion.div
-        className="fixed top-0 left-0 flex items-center justify-center rounded-full border select-none backdrop-blur-[1px]"
+        className="fixed top-0 left-0 flex items-center justify-center rounded-full border-2 select-none"
         style={{
           x: smoothX,
           y: smoothY,
           translateX: '-50%',
           translateY: '-50%',
-          boxShadow: isExpanded ? '0 0 22px rgba(34, 211, 238, 0.35)' : 'none',
+          boxShadow: isExpanded ? '0 8px 24px -4px rgba(255, 100, 45, 0.35)' : 'none',
         }}
         animate={{
-          width: labelText ? 58 : isExpanded ? 42 : 24,
-          height: labelText ? 58 : isExpanded ? 42 : 24,
-          borderColor: isExpanded ? '#22D3EE' : 'rgba(245, 247, 250, 0.25)',
+          width: labelText ? 58 : isExpanded ? 40 : 24,
+          height: labelText ? 58 : isExpanded ? 40 : 24,
+          borderColor: isExpanded ? '#FF642D' : 'rgba(53, 38, 31, 0.25)',
           backgroundColor: labelText
-            ? 'rgba(34, 211, 238, 0.16)'
+            ? '#FF642D'
             : isExpanded
-            ? 'rgba(34, 211, 238, 0.07)'
+            ? 'rgba(255, 100, 45, 0.1)'
             : 'transparent',
           opacity: isVisible ? 1 : 0,
         }}
         transition={{ type: 'spring', damping: 24, stiffness: 340 }}
       >
         {labelText && (
-          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] text-[#22D3EE] uppercase">
+          <span className="font-mono text-[9px] font-bold tracking-[0.16em] text-white uppercase">
             {labelText}
           </span>
         )}
       </motion.div>
 
       <motion.div
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]"
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF642D]"
         style={{
           x: mouseX,
           y: mouseY,
