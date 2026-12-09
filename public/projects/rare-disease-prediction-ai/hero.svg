@@ -1,58 +1,58 @@
 <svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,100,45,0.08)" stroke-width="1"/>
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(241,45,54,0.08)" stroke-width="1"/>
     </pattern>
     <radialGradient id="glow" cx="85%" cy="20%" r="55%">
-      <stop offset="0%" stop-color="#FFF0B3"/>
-      <stop offset="100%" stop-color="#FFF8EC"/>
+      <stop offset="0%" stop-color="#FFD43B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFF9F5"/>
     </radialGradient>
   </defs>
   <rect width="800" height="450" fill="url(#glow)"/>
   <rect width="800" height="450" fill="url(#grid)"/>
-  <rect x="20" y="20" width="760" height="410" rx="22" fill="none" stroke="#E9DCCF" stroke-width="1.5"/>
+  <rect x="20" y="20" width="760" height="410" rx="22" fill="none" stroke="#F0DFD3" stroke-width="1.5"/>
 
-  <rect x="48" y="46" width="180" height="26" rx="13" fill="#FFE1C6"/>
-  <text x="138" y="63" font-family="monospace" font-size="11" font-weight="bold" fill="#FF642D" text-anchor="middle">AI / MACHINE LEARNING</text>
-  <text x="48" y="106" font-family="sans-serif" font-size="25" font-weight="bold" fill="#35261F">Rare Disease Prediction AI</text>
-  <text x="48" y="130" font-family="sans-serif" font-size="13" fill="#69554C">Phenotype-driven candidate disease ranking with HPO embeddings</text>
+  <rect x="48" y="46" width="180" height="26" rx="13" fill="#FFE1D2"/>
+  <text x="138" y="63" font-family="monospace" font-size="11" font-weight="bold" fill="#F12D36" text-anchor="middle">AI / MACHINE LEARNING</text>
+  <text x="48" y="106" font-family="sans-serif" font-size="25" font-weight="bold" fill="#342923">Rare Disease Prediction AI</text>
+  <text x="48" y="130" font-family="sans-serif" font-size="13" fill="#74645C">Phenotype-driven candidate disease ranking with HPO embeddings</text>
 
   <g transform="translate(48, 175)">
-    <rect x="0" y="0" width="152" height="114" rx="16" fill="#FFFFFF" stroke="#E9DCCF" stroke-width="1.5"/>
-    <text x="18" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#FF642D">01 INPUT</text>
-    <text x="18" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">Patient</text>
-    <text x="18" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">Phenotypes</text>
+    <rect x="0" y="0" width="152" height="114" rx="16" fill="#FFFFFF" stroke="#F0DFD3" stroke-width="1.5"/>
+    <text x="18" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#F12D36">01 INPUT</text>
+    <text x="18" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">Patient</text>
+    <text x="18" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">Phenotypes</text>
 
-    <line x1="152" y1="57" x2="184" y2="57" stroke="#FF642D" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="152" y1="57" x2="184" y2="57" stroke="#F12D36" stroke-width="2" stroke-dasharray="4 4"/>
 
-    <rect x="184" y="0" width="152" height="114" rx="16" fill="#FFFFFF" stroke="#FFB800" stroke-width="1.5"/>
-    <text x="202" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#FFB800">02 ONTOLOGY</text>
-    <text x="202" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">HPO Graph</text>
-    <text x="202" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">Embeddings</text>
+    <rect x="184" y="0" width="152" height="114" rx="16" fill="#FFFFFF" stroke="#FF8A00" stroke-width="1.5"/>
+    <text x="202" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#FF6500">02 ONTOLOGY</text>
+    <text x="202" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">HPO Graph</text>
+    <text x="202" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">Embeddings</text>
 
-    <line x1="336" y1="57" x2="368" y2="57" stroke="#FF642D" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="336" y1="57" x2="368" y2="57" stroke="#FF6500" stroke-width="2" stroke-dasharray="4 4"/>
 
-    <rect x="368" y="0" width="152" height="114" rx="16" fill="#FFFFFF" stroke="#FF642D" stroke-width="1.5"/>
-    <text x="386" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#FF642D">03 MODEL</text>
-    <text x="386" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">PyTorch</text>
-    <text x="386" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">Neural Ranker</text>
+    <rect x="368" y="0" width="152" height="114" rx="16" fill="#FFE1D2" stroke="#F12D36" stroke-width="1.5"/>
+    <text x="386" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#F12D36">03 MODEL</text>
+    <text x="386" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">PyTorch</text>
+    <text x="386" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">Neural Ranker</text>
 
-    <line x1="520" y1="57" x2="552" y2="57" stroke="#1E8E5A" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="520" y1="57" x2="552" y2="57" stroke="#FF6500" stroke-width="2" stroke-dasharray="4 4"/>
 
-    <rect x="552" y="0" width="152" height="114" rx="16" fill="#FFF0B3" stroke="#FFB800" stroke-width="1.5"/>
-    <text x="570" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#35261F">04 OUTPUT</text>
-    <text x="570" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">Top-K &amp;</text>
-    <text x="570" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#35261F">MRR Rank</text>
+    <rect x="552" y="0" width="152" height="114" rx="16" fill="#FFD43B" stroke="#FF8A00" stroke-width="1.5"/>
+    <text x="570" y="34" font-family="monospace" font-size="10" font-weight="bold" fill="#342923">04 OUTPUT</text>
+    <text x="570" y="62" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">Top-K &amp;</text>
+    <text x="570" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#342923">MRR Rank</text>
   </g>
 
   <g transform="translate(48, 345)">
-    <rect x="0" y="0" width="88" height="30" rx="15" fill="#FFFFFF" stroke="#E9DCCF"/>
-    <text x="44" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#35261F" text-anchor="middle">Python</text>
-    <rect x="100" y="0" width="96" height="30" rx="15" fill="#FFFFFF" stroke="#E9DCCF"/>
-    <text x="148" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#35261F" text-anchor="middle">PyTorch</text>
-    <rect x="208" y="0" width="140" height="30" rx="15" fill="#FFFFFF" stroke="#E9DCCF"/>
-    <text x="278" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#35261F" text-anchor="middle">HPO Ontology</text>
-    <rect x="360" y="0" width="124" height="30" rx="15" fill="#FFFFFF" stroke="#E9DCCF"/>
-    <text x="422" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#35261F" text-anchor="middle">Scikit-learn</text>
+    <rect x="0" y="0" width="88" height="30" rx="15" fill="#FFFFFF" stroke="#F0DFD3"/>
+    <text x="44" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#342923" text-anchor="middle">Python</text>
+    <rect x="100" y="0" width="96" height="30" rx="15" fill="#FFFFFF" stroke="#F0DFD3"/>
+    <text x="148" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#342923" text-anchor="middle">PyTorch</text>
+    <rect x="208" y="0" width="140" height="30" rx="15" fill="#FFFFFF" stroke="#F0DFD3"/>
+    <text x="278" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#342923" text-anchor="middle">HPO Ontology</text>
+    <rect x="360" y="0" width="124" height="30" rx="15" fill="#FFFFFF" stroke="#F0DFD3"/>
+    <text x="422" y="19" font-family="monospace" font-size="11" font-weight="bold" fill="#342923" text-anchor="middle">Scikit-learn</text>
   </g>
 </svg>

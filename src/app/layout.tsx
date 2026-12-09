@@ -39,7 +39,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#FFF8EC',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     template: '%s | Ankit Kumar Sahu',
   },
   description:
-    'Personal portfolio of Ankit Kumar Sahu, Computer Science & Engineering student at NIST University specializing in Data Science, Artificial Intelligence, Machine Learning, and Software Development.',
+    'Portfolio of Ankit Kumar Sahu, Computer Science & Engineering student at NIST University specializing in Data Science, Artificial Intelligence, Machine Learning, and Software Development.',
   keywords: [
     'Ankit Kumar Sahu',
     'Computer Science',
@@ -109,27 +109,26 @@ export default function RootLayout({
       className={`${bebasNeue.variable} ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#FFF8EC] text-[#35261F] font-sans antialiased selection:bg-[#FF642D] selection:text-white relative">
+      <body className="bg-[#FFFFFF] text-[#342923] font-sans antialiased selection:bg-[#F12D36] selection:text-white relative">
         <ThemeProvider>
           <ToastProvider>
             <SmoothScrollProvider>
-              {/* Warm Ivory Futuristic Backdrop + Perspective Geometric Planes */}
-              <div className="future-warm-backdrop" aria-hidden="true">
-                <div className="warm-perspective-grid" />
-                <div className="warm-dot-matrix" />
-                <div className="warm-light-field warm-field-orange" />
-                <div className="warm-light-field warm-field-yellow" />
-                <div className="warm-light-field warm-field-peach" />
+              {/* Pure White Futuristic Animated Background */}
+              <div className="bright-future-backdrop" aria-hidden="true">
+                <div className="bright-grid-lines" />
+                <div className="bright-light-field bright-field-orange" />
+                <div className="bright-light-field bright-field-red" />
+                <div className="bright-light-field bright-field-yellow" />
                 <NeuralFlowCanvas />
               </div>
 
-              {/* Quick Warm Entrance Curtain */}
+              {/* Bright Entrance Curtain */}
               <Preloader />
 
               {/* Desktop Interactive Cursor */}
               <CustomCursor />
 
-              {/* Translucent Warm-White Header & Full-Screen Overlay Menu */}
+              {/* Translucent Warm-White Header & Full-Screen Menu */}
               <FloatingNavbar />
 
               <div className="relative min-h-screen">{children}</div>

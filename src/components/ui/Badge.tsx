@@ -1,5 +1,4 @@
 import React from 'react';
-import { cn } from '@/lib/utils';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
@@ -8,49 +7,45 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   pulse?: boolean;
 }
 
+const variantClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
+  lime: 'bg-[#FFD43B] text-[#342923] border-[#FF8A00]/45 shadow-sm',
+  electric: 'bg-[#FFE1D2] text-[#F12D36] border-[#F12D36]/30',
+  neutral: 'bg-[#FFF9F5] text-[#74645C] border-[#F0DFD3]',
+  outline: 'bg-white text-[#FF6500] border-[#FF6500]/35',
+};
+
+const dotClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
+  lime: 'bg-[#F12D36]',
+  electric: 'bg-[#F12D36]',
+  neutral: 'bg-[#FF6500]',
+  outline: 'bg-[#FF6500]',
+};
+
+/**
+ * High-contrast pill badge styled for the Bright Colour Edition system.
+ */
 export function Badge({
   children,
   variant = 'neutral',
   dot = false,
   pulse = false,
-  className,
+  className = '',
   ...props
 }: BadgeProps) {
-  const variantClasses = {
-    lime: 'bg-[#FFF0B3] text-[#35261F] border-[#FFB800]/50',
-    electric: 'bg-[#FFE1C6] text-[#35261F] border-[#FF642D]/40',
-    neutral: 'bg-white text-[#69554C] border-[#E9DCCF]',
-    outline: 'bg-white/80 text-[#69554C] border-[#E9DCCF]',
-  };
-
-  const dotClasses = {
-    lime: 'bg-[#FFB800]',
-    electric: 'bg-[#FF642D]',
-    neutral: 'bg-[#FF642D]',
-    outline: 'bg-[#FF642D]',
-  };
-
   return (
     <span
-      className={cn(
-        'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase',
-        variantClasses[variant],
-        className
-      )}
+      className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[11px] font-semibold tracking-wider uppercase select-none transition-colors duration-200 ${variantClasses[variant]} ${className}`}
       {...props}
     >
       {dot && (
-        <span className="relative flex h-1.5 w-1.5">
+        <span className="relative flex h-2 w-2 shrink-0">
           {pulse && (
             <span
-              className={cn(
-                'absolute inline-flex h-full w-full animate-ping rounded-full opacity-75',
-                dotClasses[variant]
-              )}
+              className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${dotClasses[variant]}`}
             />
           )}
           <span
-            className={cn('relative inline-flex h-1.5 w-1.5 rounded-full', dotClasses[variant])}
+            className={`relative inline-flex rounded-full h-2 w-2 ${dotClasses[variant]}`}
           />
         </span>
       )}

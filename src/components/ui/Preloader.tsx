@@ -10,7 +10,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   useEffect(() => {
-    const seen = sessionStorage.getItem('vf_2100_preloader_seen');
+    const seen = sessionStorage.getItem('bf_2100_preloader_seen');
     if (prefersReducedMotion || seen) {
       setLoading(false);
       onComplete?.();
@@ -23,7 +23,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
           clearInterval(interval);
           setTimeout(() => {
             setLoading(false);
-            sessionStorage.setItem('vf_2100_preloader_seen', 'true');
+            sessionStorage.setItem('bf_2100_preloader_seen', 'true');
             onComplete?.();
           }, 140);
           return 100;
@@ -47,21 +47,21 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
             y: -18,
             transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
           }}
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#FFF8EC] text-[#35261F] select-none overflow-hidden"
+          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#FFFFFF] text-[#342923] select-none overflow-hidden"
         >
           <div className="relative z-10 flex flex-col items-center space-y-5 px-6 max-w-xs w-full">
-            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-[#FF642D]">
+            <span className="font-mono text-xs font-bold tracking-[0.22em] uppercase text-[#F12D36]">
               Ankit Kumar Sahu
             </span>
 
-            <div className="font-display text-7xl tracking-wider text-[#35261F] flex items-baseline">
+            <div className="font-display text-7xl tracking-wider text-[#342923] flex items-baseline">
               <span>{String(progress).padStart(2, '0')}</span>
-              <span className="font-mono text-lg text-[#FF642D] ml-1.5">%</span>
+              <span className="font-mono text-lg text-[#FF6500] ml-1.5">%</span>
             </div>
 
-            <div className="w-full h-1 bg-[#E9DCCF] rounded-full overflow-hidden relative">
+            <div className="w-full h-1.5 bg-[#FFF2E8] rounded-full overflow-hidden relative border border-[#F0DFD3]">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#FF642D] via-[#F36C55] to-[#FFB800]"
+                className="h-full bg-gradient-to-r from-[#F12D36] via-[#FF6500] to-[#FFD43B]"
                 style={{ width: `${progress}%` }}
                 transition={{ ease: 'easeOut', duration: 0.08 }}
               />

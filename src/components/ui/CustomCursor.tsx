@@ -74,16 +74,16 @@ export function CustomCursor() {
           y: smoothY,
           translateX: '-50%',
           translateY: '-50%',
-          boxShadow: isExpanded ? '0 8px 24px -4px rgba(255, 100, 45, 0.35)' : 'none',
+          boxShadow: isExpanded ? '0 8px 24px -4px rgba(241, 45, 54, 0.35)' : 'none',
         }}
         animate={{
           width: labelText ? 58 : isExpanded ? 40 : 24,
           height: labelText ? 58 : isExpanded ? 40 : 24,
-          borderColor: isExpanded ? '#FF642D' : 'rgba(53, 38, 31, 0.25)',
+          borderColor: isExpanded ? '#F12D36' : 'rgba(255, 101, 0, 0.38)',
           backgroundColor: labelText
-            ? '#FF642D'
+            ? '#F12D36'
             : isExpanded
-            ? 'rgba(255, 100, 45, 0.1)'
+            ? 'rgba(255, 101, 0, 0.12)'
             : 'transparent',
           opacity: isVisible ? 1 : 0,
         }}
@@ -97,7 +97,7 @@ export function CustomCursor() {
       </motion.div>
 
       <motion.div
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF642D]"
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#F12D36]"
         style={{
           x: mouseX,
           y: mouseY,

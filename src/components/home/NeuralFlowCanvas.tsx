@@ -3,19 +3,20 @@
 import React, { useEffect, useRef } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
-interface FloatingTile {
+interface GeoShape {
   x: number;
   y: number;
-  w: number;
-  h: number;
+  size: number;
   vx: number;
   vy: number;
-  skew: number;
+  rot: number;
+  vrot: number;
+  kind: 'square' | 'ring' | 'diamond';
   color: string;
   alpha: number;
 }
 
-interface LightDot {
+interface BrightNode {
   x: number;
   y: number;
   vx: number;
@@ -24,13 +25,7 @@ interface LightDot {
   color: string;
 }
 
-const TILE_PALETTE = [
-  'rgba(255, 184, 0, ',   // Golden yellow
-  'rgba(255, 225, 90, ',  // Bright lemon
-  'rgba(255, 100, 45, ',  // Vibrant orange
-  'rgba(243, 108, 85, ',  // Coral
-  'rgba(255, 225, 198, ', // Peach
-];
+const BRIGHT_COLORS = ['#F12D36', '#FF6500', '#FF8A00', '#FFD43B', '#FF7669'];
 
 export function NeuralFlowCanvas({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -50,48 +45,49 @@ export function NeuralFlowCanvas({ className }: { className?: string }) {
     let mouseX = width * 0.5;
     let mouseY = height * 0.4;
 
-    const createScene = (w: number, h: number) => {
+    const buildScene = (w: number, h: number) => {
       const isMobile = w < 768;
-      const tileCount = isMobile ? 10 : 20;
-      const dotCount = isMobile ? 16 : 34;
+      const shapeCount = isMobile ? 10 : 18;
+      const nodeCount = isMobile ? 18 : 38;
 
-      const tiles: FloatingTile[] = [];
-      for (let i = 0; i < tileCount; i++) {
-        const size = isMobile ? 38 + Math.random() * 64 : 56 + Math.random() * 110;
-        tiles.push({
+      const shapes: GeoShape[] = [];
+      const kinds: GeoShape['kind'][] = ['square', 'ring', 'diamond'];
+      for (let i = 0; i < shapeCount; i++) {
+        shapes.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          w: size * (1.1 + Math.random() * 0.5),
-          h: size * (0.45 + Math.random() * 0.35),
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.16,
-          skew: -0.45 + (Math.random() - 0.5) * 0.15,
-          color: TILE_PALETTE[i % TILE_PALETTE.length],
-          alpha: 0.08 + Math.random() * 0.12,
+          size: isMobile ? 18 + Math.random() * 28 : 26 + Math.random() * 48,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.25,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.008,
+          kind: kinds[i % kinds.length],
+          color: BRIGHT_COLORS[i % BRIGHT_COLORS.length],
+          alpha: 0.14 + Math.random() * 0.12,
         });
       }
 
-      const dots: LightDot[] = [];
-      for (let i = 0; i < dotCount; i++) {
-        dots.push({
+      const nodes: BrightNode[] = [];
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.32,
-          vy: (Math.random() - 0.5) * 0.28,
-          r: 1.4 + Math.random() * 1.8,
-          color: i % 2 === 0 ? '#FF642D' : '#FFB800',
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.38,
+          r: 2 + Math.random() * 2,
+          color: BRIGHT_COLORS[i % BRIGHT_COLORS.length],
         });
       }
 
-      return { tiles, dots };
+      return { shapes, nodes };
     };
 
-    let { tiles, dots } = createScene(width, height);
+    let { shapes, nodes } = buildScene(width, height);
 
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      ({ tiles, dots } = createScene(width, height));
+      ({ shapes, nodes } = buildScene(width, height));
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -103,61 +99,87 @@ export function NeuralFlowCanvas({ className }: { className?: string }) {
       if (!isRunning) return;
       ctx.clearRect(0, 0, width, height);
 
-      const offsetX = (mouseX / Math.max(width, 1) - 0.5) * 18;
-      const offsetY = (mouseY / Math.max(height, 1) - 0.5) * 12;
+      const px = (mouseX / Math.max(width, 1) - 0.5) * 24;
+      const py = (mouseY / Math.max(height, 1) - 0.5) * 16;
 
-      // Draw translucent perspective-skewed geometric tiles (inspired by reference 2)
-      for (let i = 0; i < tiles.length; i++) {
-        const t = tiles[i];
+      // Floating geometric outlines & translucent shapes
+      for (let i = 0; i < shapes.length; i++) {
+        const s = shapes[i];
         if (!prefersReducedMotion) {
-          t.x += t.vx;
-          t.y += t.vy;
-          if (t.x < -t.w) t.x = width + 20;
-          if (t.x > width + t.w) t.x = -t.w;
-          if (t.y < -t.h) t.y = height + 20;
-          if (t.y > height + t.h) t.y = -t.h;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.rot += s.vrot;
+          if (s.x < -s.size) s.x = width + s.size;
+          if (s.x > width + s.size) s.x = -s.size;
+          if (s.y < -s.size) s.y = height + s.size;
+          if (s.y > height + s.size) s.y = -s.size;
         }
 
         ctx.save();
-        ctx.translate(t.x + offsetX * 0.4, t.y + offsetY * 0.4);
-        ctx.transform(1, 0, t.skew, 0.72, 0, 0);
-        ctx.fillStyle = `${t.color}${t.alpha})`;
-        ctx.strokeStyle = `${t.color}${Math.min(t.alpha + 0.16, 0.35)})`;
-        ctx.lineWidth = 1;
-        ctx.fillRect(0, 0, t.w, t.h);
-        ctx.strokeRect(0, 0, t.w, t.h);
+        ctx.translate(s.x + px * 0.5, s.y + py * 0.5);
+        ctx.rotate(s.rot);
+        ctx.globalAlpha = s.alpha;
+        ctx.strokeStyle = s.color;
+        ctx.fillStyle = s.color;
+        ctx.lineWidth = 1.6;
+
+        if (s.kind === 'ring') {
+          ctx.beginPath();
+          ctx.arc(0, 0, s.size * 0.5, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (s.kind === 'diamond') {
+          ctx.rotate(Math.PI / 4);
+          ctx.globalAlpha = s.alpha * 0.45;
+          ctx.fillRect(-s.size * 0.38, -s.size * 0.38, s.size * 0.76, s.size * 0.76);
+          ctx.globalAlpha = s.alpha;
+          ctx.strokeRect(-s.size * 0.38, -s.size * 0.38, s.size * 0.76, s.size * 0.76);
+        } else {
+          ctx.globalAlpha = s.alpha * 0.35;
+          ctx.fillRect(-s.size * 0.4, -s.size * 0.4, s.size * 0.8, s.size * 0.8);
+          ctx.globalAlpha = s.alpha;
+          ctx.strokeRect(-s.size * 0.4, -s.size * 0.4, s.size * 0.8, s.size * 0.8);
+        }
         ctx.restore();
       }
 
-      // Draw gentle floating light motes & short geometric connectors
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
+      // Bright network connectors & nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
         if (!prefersReducedMotion) {
-          d.x += d.vx;
-          d.y += d.vy;
-          if (d.x < 0 || d.x > width) d.vx *= -1;
-          if (d.y < 0 || d.y > height) d.vy *= -1;
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          const dx = mouseX - n.x;
+          const dy = mouseY - n.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150 && dist > 1) {
+            const push = (1 - dist / 150) * 1.1;
+            n.x -= (dx / dist) * push;
+            n.y -= (dy / dist) * push;
+          }
         }
 
-        for (let j = i + 1; j < dots.length; j++) {
-          const d2 = dots[j];
-          const dx = d.x - d2.x;
-          const dy = d.y - d2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 130) {
-            ctx.strokeStyle = `rgba(255, 140, 25, ${(1 - dist / 130) * 0.14})`;
-            ctx.lineWidth = 0.8;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const n2 = nodes[j];
+          const cdx = n.x - n2.x;
+          const cdy = n.y - n2.y;
+          const cdist = Math.sqrt(cdx * cdx + cdy * cdy);
+          if (cdist < 140) {
+            ctx.strokeStyle = `rgba(255, 101, 0, ${(1 - cdist / 140) * 0.16})`;
+            ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(d.x, d.y);
-            ctx.lineTo(d2.x, d2.y);
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(n2.x, n2.y);
             ctx.stroke();
           }
         }
 
-        ctx.fillStyle = d.color;
-        ctx.globalAlpha = 0.48;
+        ctx.fillStyle = n.color;
+        ctx.globalAlpha = 0.55;
         ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
       }

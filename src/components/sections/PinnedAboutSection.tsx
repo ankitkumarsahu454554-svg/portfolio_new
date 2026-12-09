@@ -1,12 +1,31 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, MotionValue } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  MotionValue,
+} from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Counter } from '@/components/ui/Counter';
-import { EDUCATION_DATA, PROJECTS, ACHIEVEMENTS } from '@/lib/constants';
-import { User, Cpu, Compass, ArrowRight, GraduationCap } from 'lucide-react';
+import {
+  EDUCATION_DATA,
+  PROJECTS,
+  ACHIEVEMENTS,
+  SITE_CONFIG,
+} from '@/lib/constants';
+import {
+  User,
+  Cpu,
+  Compass,
+  ArrowRight,
+  GraduationCap,
+} from 'lucide-react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 const BIO_STATEMENT =
@@ -60,14 +79,17 @@ function ScrollWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.28, 1]);
+  const opacity = useTransform(progress, range, [0.3, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.28em] text-[#35261F]">
+    <motion.span style={{ opacity }} className="inline-block mr-[0.28em] text-[#342923]">
       {word}
     </motion.span>
   );
 }
 
+/**
+ * Bright editorial About section on warm-white canvas with peach and bright yellow panels.
+ */
 export function PinnedAboutSection() {
   const [activeTab, setActiveTab] = useState(0);
   const bioRef = useRef<HTMLDivElement>(null);
@@ -79,91 +101,116 @@ export function PinnedAboutSection() {
   });
 
   const words = BIO_STATEMENT.split(' ');
+  const activeChapter = CHAPTERS[activeTab];
 
   return (
-    <section id="about" className="relative py-24 md:py-32 border-t border-[#E9DCCF] bg-[#FFFFFF] overflow-hidden">
+    <section
+      id="about"
+      className="relative py-20 sm:py-24 md:py-32 border-t border-[#F0DFD3] bg-[#FFF9F5] overflow-hidden"
+    >
       <Container size="wide">
         <SectionHeader
           index="01"
           tag="ABOUT ME"
-          title="Background & Problem-Solving Approach"
+          title="Background & Problem-Solving"
           subtitle="NIST University"
-          description="Computer Science & Engineering (Data Science) studies, technical interests, and software development goals."
+          description="Computer Science & Engineering (Data Science) studies, technical interests, and practical software development goals."
         />
 
-        {/* Word-by-Word Scroll Highlight Statement on Peach Card */}
+        {/* Editorial Overview Statement + Embedded Portrait Thumbnail */}
         <div
           ref={bioRef}
-          className="mb-12 rounded-3xl border border-[#F36C55]/25 bg-gradient-to-br from-[#FFF8EC] via-[#FFE1C6]/45 to-[#FFF0B3]/50 p-7 sm:p-10 md:p-12"
+          className="mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-[#FF6500]/25 bg-gradient-to-br from-[#FFFFFF] via-[#FFE1D2]/55 to-[#FFD43B]/30 p-6 sm:p-10 md:p-12 shadow-[0_14px_38px_rgba(241,45,54,0.06)]"
         >
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF642D] block mb-4">
-            Overview
-          </span>
-          <p className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold leading-[1.4] tracking-tight text-[#35261F]">
-            {prefersReducedMotion
-              ? BIO_STATEMENT
-              : words.map((word, idx) => {
-                  const start = idx / words.length;
-                  const end = Math.min(start + 1.5 / words.length, 1);
-                  return (
-                    <ScrollWord
-                      key={`${word}-${idx}`}
-                      word={word}
-                      progress={scrollYProgress}
-                      range={[start, end]}
-                    />
-                  );
-                })}
-          </p>
+          <div className="lg:col-span-9">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#FFD43B] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#342923] mb-5">
+              Academic Overview
+            </span>
+            <p className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold leading-[1.38] tracking-tight text-[#342923]">
+              {prefersReducedMotion
+                ? BIO_STATEMENT
+                : words.map((word, idx) => {
+                    const start = idx / words.length;
+                    const end = Math.min(start + 1.5 / words.length, 1);
+                    return (
+                      <ScrollWord
+                        key={`${word}-${idx}`}
+                        word={word}
+                        progress={scrollYProgress}
+                        range={[start, end]}
+                      />
+                    );
+                  })}
+            </p>
+          </div>
+
+          <div className="lg:col-span-3 flex flex-col items-center lg:items-end gap-3">
+            <div className="relative w-32 sm:w-36 aspect-[4/5] rounded-2xl border-2 border-[#FF6500] bg-white overflow-hidden shadow-[0_12px_28px_rgba(241,45,54,0.16)]">
+              <Image
+                src={SITE_CONFIG.profileImagePath}
+                alt="Ankit Kumar Sahu portrait"
+                fill
+                sizes="144px"
+                className="object-cover object-top"
+              />
+            </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#F12D36] hover:text-[#FF6500] transition-colors"
+            >
+              <span>Full Profile</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Colour-Blocked Verified Stats Row */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14">
-          <div className="rounded-2xl border border-[#FF642D]/30 bg-[#FFF8EC] p-6">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
+          <div className="rounded-2xl border border-[#F12D36]/30 bg-white p-5 sm:p-6 shadow-sm">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#74645C] block">
               Academic CGPA
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#FF642D]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#F12D36]">
               <Counter value={8.75} decimals={2} />
-              <span className="text-sm text-[#69554C] font-normal ml-1.5">/ 10</span>
+              <span className="text-sm text-[#74645C] font-normal ml-1.5">/ 10</span>
             </div>
-            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
+            <span className="font-mono text-[11px] text-[#74645C] block mt-1.5">
               NIST University
             </span>
           </div>
 
-          <div className="rounded-2xl border border-[#FFB800]/50 bg-[#FFF0B3]/65 p-6">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
-              Graduation Year
+          <div className="rounded-2xl border border-[#FF8A00]/45 bg-[#FFD43B]/80 p-5 sm:p-6 shadow-sm">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#342923] block">
+              Graduation Cohort
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#35261F]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#342923]">
               <Counter value={2028} />
             </div>
-            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
+            <span className="font-mono text-[11px] text-[#74645C] block mt-1.5">
               2024 — 2028 Cohort
             </span>
           </div>
 
-          <div className="rounded-2xl border border-[#F36C55]/35 bg-[#FFE1C6]/65 p-6">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
+          <div className="rounded-2xl border border-[#FF6500]/35 bg-[#FFE1D2] p-5 sm:p-6 shadow-sm">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#74645C] block">
               Completed Projects
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#35261F]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#342923]">
               <Counter value={PROJECTS.length} prefix="0" />
             </div>
-            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
+            <span className="font-mono text-[11px] text-[#74645C] block mt-1.5">
               AI, Data &amp; Systems
             </span>
           </div>
 
-          <div className="rounded-2xl border border-[#1E8E5A]/30 bg-[#FFF8EC] p-6">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#69554C] block">
+          <div className="rounded-2xl border border-[#F12D36]/25 bg-gradient-to-br from-[#F12D36] to-[#FF6500] p-5 sm:p-6 text-white shadow-[0_12px_28px_rgba(241,45,54,0.18)]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/85 block">
               Honors &amp; Certs
             </span>
-            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#1E8E5A]">
+            <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white">
               <Counter value={ACHIEVEMENTS.length} prefix="0" />
             </div>
-            <span className="font-mono text-[11px] text-[#69554C] block mt-1.5">
+            <span className="font-mono text-[11px] text-white/85 block mt-1.5">
               Verified Credentials
             </span>
           </div>
@@ -180,8 +227,8 @@ export function PinnedAboutSection() {
                   onClick={() => setActiveTab(idx)}
                   className={`w-full text-left p-4 rounded-2xl border transition-all duration-300 flex items-center justify-between group cursor-pointer ${
                     isSelected
-                      ? 'border-[#FF642D] bg-[#FFF8EC] shadow-glow-orange'
-                      : 'border-[#E9DCCF] bg-white hover:border-[#FFB800] hover:bg-[#FFF8EC]/60'
+                      ? 'border-[#F12D36] bg-white shadow-[0_12px_30px_rgba(241,45,54,0.12)]'
+                      : 'border-[#F0DFD3] bg-[#FFF2E8]/60 hover:border-[#FF6500] hover:bg-white'
                   }`}
                   data-cursor="pointer"
                 >
@@ -189,8 +236,8 @@ export function PinnedAboutSection() {
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                         isSelected
-                          ? 'border-[#FF642D] bg-[#FF642D] text-white'
-                          : 'border-[#E9DCCF] bg-[#FFF8EC] text-[#69554C] group-hover:text-[#FF642D]'
+                          ? 'border-[#F12D36] bg-gradient-to-br from-[#F12D36] to-[#FF6500] text-white'
+                          : 'border-[#F0DFD3] bg-white text-[#74645C] group-hover:text-[#F12D36]'
                       }`}
                     >
                       {ch.icon}
@@ -198,82 +245,99 @@ export function PinnedAboutSection() {
                     <div>
                       <span
                         className={`font-mono text-[10px] font-bold tracking-[0.16em] uppercase block ${
-                          isSelected ? 'text-[#FF642D]' : 'text-[#8A7469]'
+                          isSelected ? 'text-[#F12D36]' : 'text-[#74645C]'
                         }`}
                       >
-                        {ch.id} — Chapter
+                        {ch.id} — {ch.subtitle}
                       </span>
-                      <h3 className="font-heading text-base font-bold text-[#35261F]">
+                      <h3 className="font-heading text-base font-bold text-[#342923]">
                         {ch.title}
                       </h3>
                     </div>
                   </div>
-
                   <ArrowRight
-                    className={`h-4 w-4 transition-transform ${
-                      isSelected ? 'translate-x-1 text-[#FF642D]' : 'text-[#8A7469] group-hover:translate-x-0.5'
+                    className={`h-4 w-4 transition-transform duration-300 ${
+                      isSelected
+                        ? 'text-[#F12D36] translate-x-1'
+                        : 'text-[#74645C] group-hover:text-[#FF6500]'
                     }`}
                   />
                 </button>
               );
             })}
 
-            <div className="mt-4 rounded-2xl border border-[#FFB800]/50 bg-[#FFF0B3]/50 p-5 space-y-2">
-              <div className="flex items-center gap-2 text-[#FF642D] border-b border-[#E9DCCF] pb-2.5 font-mono text-[11px] tracking-[0.16em] uppercase font-bold">
+            {/* Academic Degree Card */}
+            <div className="rounded-2xl border border-[#F0DFD3] bg-white p-5 space-y-2.5 shadow-sm">
+              <div className="flex items-center gap-2 text-[#F12D36]">
                 <GraduationCap className="h-4 w-4" />
-                <span>Degree Track</span>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
+                  Undergraduate Degree
+                </span>
               </div>
-              <p className="font-heading text-sm text-[#35261F] font-bold">
-                {EDUCATION_DATA[0].degree}
+              <p className="font-heading text-sm font-bold text-[#342923]">
+                {EDUCATION_DATA[0]?.degree}
               </p>
-              <p className="font-mono text-xs text-[#69554C]">
-                {EDUCATION_DATA[0].institution} • {EDUCATION_DATA[0].duration}
+              <p className="font-mono text-xs text-[#74645C]">
+                {EDUCATION_DATA[0]?.institution} • {EDUCATION_DATA[0]?.duration}
               </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {[EDUCATION_DATA[0]?.grade, EDUCATION_DATA[0]?.location, 'Data Science Track']
+                  .filter(Boolean)
+                  .map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full bg-[#FFF2E8] border border-[#F0DFD3] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#342923]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+              </div>
             </div>
           </div>
 
           <div className="lg:col-span-8">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, y: 16 }}
+                key={activeChapter.id}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-3xl border-[1.5px] border-[#E9DCCF] bg-[#FFF8EC] p-7 sm:p-10 relative overflow-hidden shadow-warm-sm"
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-3xl border border-[#F0DFD3] bg-white p-7 sm:p-10 shadow-[0_18px_44px_rgba(241,45,54,0.08)] space-y-6"
               >
-                <span
-                  className="pointer-events-none absolute top-3 right-6 font-display text-8xl text-[#FF642D]/10 select-none"
-                  aria-hidden="true"
-                >
-                  {CHAPTERS[activeTab].id}
-                </span>
-
-                <div className="space-y-5 relative z-10">
-                  <div>
-                    <span className="font-mono text-[11px] text-[#FF642D] font-bold tracking-[0.18em] uppercase block">
-                      {CHAPTERS[activeTab].subtitle}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0DFD3] pb-5">
+                  <div className="flex items-center gap-3">
+                    <span className="rounded-xl bg-gradient-to-br from-[#F12D36] to-[#FF6500] px-3 py-1 font-mono text-xs font-bold text-white">
+                      {activeChapter.id}
                     </span>
-                    <h3 className="font-heading text-2xl sm:text-4xl font-bold text-[#35261F] mt-1.5">
-                      {CHAPTERS[activeTab].title}
-                    </h3>
+                    <div>
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6500] block">
+                        {activeChapter.subtitle}
+                      </span>
+                      <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#342923]">
+                        {activeChapter.title}
+                      </h3>
+                    </div>
                   </div>
 
-                  <div className="border-l-4 border-[#FFB800] pl-4 py-2 bg-white/80 rounded-r-xl">
-                    <p className="font-sans text-lg sm:text-xl font-semibold text-[#35261F] leading-snug">
-                      &ldquo;{CHAPTERS[activeTab].lead}&rdquo;
+                  <span className="rounded-full border border-[#FF8A00]/45 bg-[#FFD43B] px-3.5 py-1 font-mono text-[11px] font-bold text-[#342923]">
+                    {activeChapter.highlight}
+                  </span>
+                </div>
+
+                <p className="font-heading text-lg sm:text-xl font-semibold text-[#342923] leading-snug">
+                  {activeChapter.lead}
+                </p>
+
+                <div className="space-y-4">
+                  {activeChapter.paragraphs.map((para, idx) => (
+                    <p
+                      key={idx}
+                      className="font-sans text-sm sm:text-base text-[#74645C] leading-relaxed"
+                    >
+                      {para}
                     </p>
-                  </div>
-
-                  <div className="space-y-4 font-sans text-sm sm:text-base text-[#69554C] leading-relaxed">
-                    {CHAPTERS[activeTab].paragraphs.map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
-                  </div>
-
-                  <div className="rounded-xl border border-[#FFB800]/50 bg-[#FFE15A]/45 px-4 py-3 font-mono text-xs font-bold text-[#35261F]">
-                    {CHAPTERS[activeTab].highlight}
-                  </div>
+                  ))}
                 </div>
               </motion.div>
             </AnimatePresence>

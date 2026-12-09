@@ -3,148 +3,115 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Camera, Maximize2 } from 'lucide-react';
-import { Lightbox, LightboxItem } from '@/components/ui/Lightbox';
+import { Calendar, Maximize2 } from 'lucide-react';
+import { PUBLIC_FLIGHT_LOG_EVENTS, FlightLogEvent } from '@/data/events';
+import { FlightLogModal } from './FlightLogModal';
 
-interface ReelCard {
-  id: string;
-  title: string;
-  category: string;
-  tag: string;
-  image: string;
+interface GalleryFrame {
+  photoSrc: string;
+  photoAlt: string;
   caption: string;
+  eventTitle: string;
+  eventRole: string;
+  eventDate: string;
+  event: FlightLogEvent;
 }
 
-const REEL_ITEMS: ReelCard[] = [
-  {
-    id: 'reel-1',
-    title: 'Rare Disease Prediction AI',
-    category: 'AI / Machine Learning',
-    tag: 'PyTorch & HPO',
-    image: '/projects/rare-disease-prediction-ai/architecture.svg',
-    caption: 'Hierarchical symptom-to-disease vector mapping using Human Phenotype Ontology embeddings.',
-  },
-  {
-    id: 'reel-2',
-    title: 'MediKiosk Clinical Intake',
-    category: 'Data Science & Full-Stack',
-    tag: 'FastAPI & OCR',
-    image: '/projects/medikiosk-patient-case-taking/hero.svg',
-    caption: 'Automated patient symptom collection, prescription OCR, and triage queue dashboard.',
-  },
-  {
-    id: 'reel-3',
-    title: 'SecureWipe Enterprise v2.0',
-    category: 'Systems & Security',
-    tag: 'NIST SP 800-88',
-    image: '/projects/securewipe-enterprise/sanitization-engine.svg',
-    caption: 'Low-level block overwrite patterns with cryptographic hash verification.',
-  },
-  {
-    id: 'reel-4',
-    title: 'Prompt Wars — Google Bengaluru',
-    category: 'National Finalist',
-    tag: 'Google for Developers',
-    image: '/events/google-prompt-wars/google-office-reception.jpg',
-    caption: 'Google RMZ Infinity campus during the Prompt Wars Build with AI competition.',
-  },
-  {
-    id: 'reel-5',
-    title: 'Prompt to Product — 1st Rank',
-    category: 'GDG Vizag & RTIH',
-    tag: '1st Place',
-    image: '/events/gdg-vizag-prompt-to-product/team-winners-stage.jpg',
-    caption: 'Team receiving 1st Place certificates at Ratan Tata Innovation Hub, Visakhapatnam.',
-  },
-];
-
 export function PhotoReelStrip() {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [selectedEvent, setSelectedEvent] = useState<FlightLogEvent | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const lightboxItems: LightboxItem[] = REEL_ITEMS.map((item) => ({
-    src: item.image,
-    alt: item.title,
-    title: item.title,
-    caption: `${item.title} — ${item.caption}`,
-  }));
+  const galleryFrames: GalleryFrame[] = [];
+  PUBLIC_FLIGHT_LOG_EVENTS.forEach((ev) => {
+    if (ev.images && ev.images.length > 0) {
+      ev.images.forEach((img) => {
+        galleryFrames.push({
+          photoSrc: img.src,
+          photoAlt: img.alt,
+          caption: img.caption,
+          eventTitle: ev.title,
+          eventRole: ev.myRole,
+          eventDate: ev.date,
+          event: ev,
+        });
+      });
+    }
+  });
 
-  const handleCardClick = (index: number) => {
-    setActivePhotoIndex(index);
-    setLightboxOpen(true);
-  };
+  if (galleryFrames.length === 0) return null;
+
+  const trackFrames = [...galleryFrames, ...galleryFrames];
 
   return (
-    <div className="relative py-12 overflow-hidden border-t border-white/[0.08]">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-[#0D1118] text-[#38D9FF]">
-            <Camera className="w-3.5 h-3.5" />
-          </div>
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#F5F7FA] font-semibold">
-            Visual Index &amp; Project Schematics
+    <section
+      id="gallery-strip"
+      className="relative py-16 sm:py-20 border-t border-[#F0DFD3] bg-white overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F12D36] block">
+            Event Gallery
           </span>
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#342923] mt-1">
+            Verified Moments &amp; Awards
+          </h2>
         </div>
 
-        <span className="font-mono text-[11px] text-[#6C7787] hidden sm:inline">
-          Click any card to inspect
+        <span className="rounded-full bg-[#FFD43B] px-3.5 py-1 font-mono text-xs font-bold text-[#342923]">
+          {galleryFrames.length} Photographs
         </span>
       </div>
 
-      <div className="flex gap-5 overflow-x-auto pb-6 px-4 sm:px-6 md:px-8 lg:px-12 scrollbar-thin">
-        {REEL_ITEMS.map((item, idx) => (
-          <motion.div
-            key={item.id}
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => handleCardClick(idx)}
-            className="group shrink-0 w-[280px] sm:w-[320px] rounded-2xl future-surface p-3 cursor-pointer"
-          >
-            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#030405] mb-3 border border-white/[0.08]">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="320px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-
-              <div className="absolute inset-0 bg-[#030405]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D1118] border border-[#38D9FF]/50 text-[#38D9FF] font-mono text-[10px] font-semibold uppercase tracking-wider">
-                  <Maximize2 className="w-3 h-3" />
-                  Inspect
+      <div
+        className="relative w-full overflow-hidden"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <motion.div
+          animate={isPaused ? undefined : { x: ['0%', '-50%'] }}
+          transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
+          className="flex gap-5 w-max px-4"
+        >
+          {trackFrames.map((frame, i) => (
+            <div
+              key={`${frame.photoSrc}-${i}`}
+              onClick={() => setSelectedEvent(frame.event)}
+              className="group relative w-[290px] sm:w-[340px] rounded-2xl border border-[#F0DFD3] bg-[#FFF9F5] p-2.5 cursor-pointer hover:border-[#F12D36] transition-colors shrink-0"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white">
+                <Image
+                  src={frame.photoSrc}
+                  alt={frame.photoAlt}
+                  fill
+                  sizes="340px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-[#342923] shadow-xs">
+                  <Maximize2 className="w-3.5 h-3.5" />
                 </span>
               </div>
 
-              <div className="absolute top-2.5 left-2.5">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#030405]/85 border border-white/10 font-mono text-[9px] font-medium text-[#38D9FF] backdrop-blur-sm">
-                  {item.category}
-                </span>
+              <div className="pt-3 px-1 space-y-1">
+                <p className="font-heading text-sm font-bold text-[#342923] line-clamp-1">
+                  {frame.eventTitle}
+                </p>
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#74645C]">
+                  <span>{frame.eventRole}</span>
+                  <span className="inline-flex items-center gap-1 text-[#F12D36]">
+                    <Calendar className="w-3 h-3" />
+                    {frame.eventDate}
+                  </span>
+                </div>
               </div>
             </div>
-
-            <div className="flex items-start justify-between gap-2 px-1">
-              <h4 className="font-heading text-sm font-semibold text-[#F5F7FA] group-hover:text-[#38D9FF] transition-colors line-clamp-1">
-                {item.title}
-              </h4>
-              <span className="font-mono text-[10px] text-[#C7FF55] shrink-0">
-                {item.tag}
-              </span>
-            </div>
-
-            <p className="mt-1 px-1 text-xs text-[#9AA5B5] line-clamp-2 leading-relaxed">
-              {item.caption}
-            </p>
-          </motion.div>
-        ))}
+          ))}
+        </motion.div>
       </div>
 
-      <Lightbox
-        items={lightboxItems}
-        initialIndex={activePhotoIndex}
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
+      <FlightLogModal
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
       />
-    </div>
+    </section>
   );
 }

@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#FFF8EC"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#FF642D" stroke-width="2.5"/>
-  <circle cx="32" cy="32" r="21" fill="url(#warmGrad)"/>
+  <rect width="64" height="64" rx="16" fill="#FFFFFF"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#F12D36" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="21" fill="url(#brightFireGrad)"/>
   <text x="32" y="39" font-family="sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">A</text>
-  <circle cx="48" cy="16" r="4.5" fill="#FFE15A" stroke="#FFF8EC" stroke-width="1.5"/>
+  <circle cx="48" cy="16" r="4.5" fill="#FFD43B" stroke="#FFFFFF" stroke-width="1.5"/>
   <defs>
-    <linearGradient id="warmGrad" x1="11" y1="11" x2="53" y2="53" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF642D"/>
-      <stop offset="100%" stop-color="#FFB800"/>
+    <linearGradient id="brightFireGrad" x1="11" y1="11" x2="53" y2="53" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F12D36"/>
+      <stop offset="55%" stop-color="#FF6500"/>
+      <stop offset="100%" stop-color="#FF8A00"/>
     </linearGradient>
   </defs>
 </svg>

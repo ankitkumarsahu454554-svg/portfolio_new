@@ -19,7 +19,7 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#FFF8EC',
+          backgroundColor: '#FFFFFF',
           padding: '60px 80px',
           fontFamily: 'sans-serif',
           position: 'relative',
@@ -32,7 +32,7 @@ export default async function Image() {
             left: 24,
             right: 24,
             bottom: 24,
-            border: '2px solid #FF642D',
+            border: '2px solid #F12D36',
             borderRadius: '28px',
           }}
         />
@@ -40,7 +40,7 @@ export default async function Image() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span
             style={{
-              color: '#FF642D',
+              color: '#F12D36',
               fontSize: '16px',
               fontWeight: 700,
               letterSpacing: '2px',
@@ -52,7 +52,7 @@ export default async function Image() {
 
           <span
             style={{
-              color: '#69554C',
+              color: '#74645C',
               fontSize: '15px',
               fontWeight: 600,
               letterSpacing: '1px',
@@ -66,7 +66,7 @@ export default async function Image() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h1
             style={{
-              color: '#35261F',
+              color: '#342923',
               fontSize: '68px',
               fontWeight: 800,
               margin: 0,
@@ -74,12 +74,12 @@ export default async function Image() {
               letterSpacing: '-1px',
             }}
           >
-            Ankit Kumar <span style={{ color: '#FF642D' }}>Sahu</span>
+            Ankit Kumar <span style={{ color: '#F12D36' }}>Sahu</span>
           </h1>
 
           <p
             style={{
-              color: '#69554C',
+              color: '#74645C',
               fontSize: '26px',
               margin: 0,
               fontWeight: 500,
@@ -96,25 +96,25 @@ export default async function Image() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
-            borderTop: '2px solid #E9DCCF',
+            borderTop: '2px solid #F0DFD3',
             paddingTop: '28px',
           }}
         >
           <div style={{ display: 'flex', gap: '48px' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#69554C', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase' }}>
+              <span style={{ color: '#74645C', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase' }}>
                 ACADEMIC CGPA
               </span>
-              <span style={{ color: '#FF642D', fontSize: '28px', fontWeight: 800 }}>
+              <span style={{ color: '#F12D36', fontSize: '28px', fontWeight: 800 }}>
                 8.75 / 10
               </span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#69554C', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase' }}>
+              <span style={{ color: '#74645C', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase' }}>
                 RECOGNITION
               </span>
-              <span style={{ color: '#35261F', fontSize: '28px', fontWeight: 800 }}>
+              <span style={{ color: '#342923', fontSize: '28px', fontWeight: 800 }}>
                 Prompt to Product 1st Rank
               </span>
             </div>
@@ -122,8 +122,8 @@ export default async function Image() {
 
           <span
             style={{
-              backgroundColor: '#FFE15A',
-              color: '#35261F',
+              backgroundColor: '#FFD43B',
+              color: '#342923',
               padding: '8px 18px',
               borderRadius: '999px',
               fontSize: '16px',

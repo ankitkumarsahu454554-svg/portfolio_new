@@ -19,6 +19,9 @@ interface LightboxProps {
   onClose: () => void;
 }
 
+/**
+ * Full-screen bright media lightbox with keyboard and touch swipe controls.
+ */
 export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
@@ -89,7 +92,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#FFF8EC]/95 backdrop-blur-2xl"
+          className="fixed inset-0 bg-[#FFF9F5]/95 backdrop-blur-2xl"
         />
 
         <motion.div
@@ -101,13 +104,13 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="w-full flex items-center justify-between pb-3 text-xs font-mono text-[#69554C]">
+          <div className="w-full flex items-center justify-between pb-3 text-xs font-mono text-[#74645C]">
             <div className="flex items-center gap-3">
-              <span className="text-[#FF642D] font-bold tracking-wider">
+              <span className="rounded-full bg-[#FFD43B] px-2.5 py-0.5 text-[#342923] font-bold tracking-wider">
                 {String(currentIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
               </span>
               {currentItem.title && (
-                <span className="hidden sm:inline text-[#35261F] font-semibold">
+                <span className="hidden sm:inline text-[#342923] font-semibold">
                   — {currentItem.title}
                 </span>
               )}
@@ -115,14 +118,14 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
 
             <button
               onClick={onClose}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E9DCCF] bg-white text-[#35261F] hover:border-[#FF642D] hover:text-[#FF642D] transition-colors cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F0DFD3] bg-white text-[#342923] hover:border-[#F12D36] hover:text-[#F12D36] transition-colors cursor-pointer shadow-sm"
               aria-label="Close Lightbox"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[72vh] rounded-3xl border border-[#E9DCCF] bg-white overflow-hidden shadow-warm-md flex items-center justify-center">
+          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[72vh] rounded-3xl border border-[#F0DFD3] bg-white overflow-hidden shadow-[0_24px_60px_rgba(241,45,54,0.12)] flex items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -147,7 +150,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
               <>
                 <button
                   onClick={handlePrev}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-[#E9DCCF] bg-white/90 backdrop-blur-md text-[#35261F] hover:border-[#FF642D] hover:text-[#FF642D] transition-colors cursor-pointer shadow-sm"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-[#F0DFD3] bg-white/95 backdrop-blur-md text-[#342923] hover:border-[#F12D36] hover:text-[#F12D36] transition-colors cursor-pointer shadow-sm"
                   aria-label="Previous Image"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -155,7 +158,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
 
                 <button
                   onClick={handleNext}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-[#E9DCCF] bg-white/90 backdrop-blur-md text-[#35261F] hover:border-[#FF642D] hover:text-[#FF642D] transition-colors cursor-pointer shadow-sm"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-[#F0DFD3] bg-white/95 backdrop-blur-md text-[#342923] hover:border-[#F12D36] hover:text-[#F12D36] transition-colors cursor-pointer shadow-sm"
                   aria-label="Next Image"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -164,7 +167,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
             )}
           </div>
 
-          <div className="w-full mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#69554C]">
+          <div className="w-full mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#74645C]">
             <p className="text-center sm:text-left">
               {currentItem.caption || currentItem.alt}
             </p>
@@ -174,7 +177,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
                   key={i}
                   onClick={() => setCurrentIndex(i)}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
-                    i === currentIndex ? 'w-6 bg-[#FF642D]' : 'w-2 bg-[#E9DCCF] hover:bg-[#FFB800]'
+                    i === currentIndex ? 'w-6 bg-[#F12D36]' : 'w-2 bg-[#F0DFD3] hover:bg-[#FF6500]'
                   }`}
                   aria-label={`Jump to image ${i + 1}`}
                 />

@@ -1,26 +1,26 @@
 <svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-  <rect width="800" height="450" fill="#FFF8EC"/>
-  <rect x="20" y="20" width="760" height="410" rx="22" fill="none" stroke="#E9DCCF" stroke-width="1.5"/>
-  <text x="50" y="64" font-family="monospace" font-size="11" font-weight="bold" fill="#FF642D" letter-spacing="2">DOCUMENT EXTRACTION</text>
-  <text x="50" y="96" font-family="sans-serif" font-size="22" font-weight="bold" fill="#35261F">Medical Document OCR &amp; Entity Categorization</text>
+  <rect width="800" height="450" fill="#FFF9F5"/>
+  <rect x="20" y="20" width="760" height="410" rx="22" fill="none" stroke="#F0DFD3" stroke-width="1.5"/>
+  <text x="50" y="64" font-family="monospace" font-size="11" font-weight="bold" fill="#F12D36" letter-spacing="2">DOCUMENT EXTRACTION</text>
+  <text x="50" y="96" font-family="sans-serif" font-size="22" font-weight="bold" fill="#342923">Medical Document OCR &amp; Entity Categorization</text>
 
-  <rect x="50" y="150" width="210" height="200" rx="16" fill="#FFFFFF" stroke="#E9DCCF" stroke-width="1.5"/>
-  <text x="74" y="185" font-family="monospace" font-size="11" font-weight="bold" fill="#FF642D">PRESCRIPTION SCAN</text>
-  <line x1="74" y1="212" x2="228" y2="212" stroke="#FFE1C6" stroke-width="8" stroke-linecap="round"/>
-  <line x1="74" y1="238" x2="198" y2="238" stroke="#FFF0B3" stroke-width="8" stroke-linecap="round"/>
-  <line x1="74" y1="264" x2="218" y2="264" stroke="#E9DCCF" stroke-width="8" stroke-linecap="round"/>
+  <rect x="50" y="150" width="210" height="200" rx="16" fill="#FFFFFF" stroke="#F0DFD3" stroke-width="1.5"/>
+  <text x="74" y="185" font-family="monospace" font-size="11" font-weight="bold" fill="#F12D36">PRESCRIPTION SCAN</text>
+  <line x1="74" y1="212" x2="228" y2="212" stroke="#FFE1D2" stroke-width="8" stroke-linecap="round"/>
+  <line x1="74" y1="238" x2="198" y2="238" stroke="#FFD43B" stroke-width="8" stroke-linecap="round"/>
+  <line x1="74" y1="264" x2="218" y2="264" stroke="#F0DFD3" stroke-width="8" stroke-linecap="round"/>
 
-  <line x1="260" y1="250" x2="310" y2="250" stroke="#FF642D" stroke-width="2"/>
+  <line x1="260" y1="250" x2="310" y2="250" stroke="#F12D36" stroke-width="2"/>
 
-  <rect x="310" y="150" width="180" height="200" rx="16" fill="#FFF0B3" stroke="#FFB800" stroke-width="1.5"/>
-  <text x="400" y="242" font-family="monospace" font-size="12" font-weight="bold" fill="#35261F" text-anchor="middle">TESSERACT OCR</text>
-  <text x="400" y="268" font-family="sans-serif" font-size="13" fill="#69554C" text-anchor="middle">Text Normalization</text>
+  <rect x="310" y="150" width="180" height="200" rx="16" fill="#FFD43B" stroke="#FF8A00" stroke-width="1.5"/>
+  <text x="400" y="242" font-family="monospace" font-size="12" font-weight="bold" fill="#342923" text-anchor="middle">TESSERACT OCR</text>
+  <text x="400" y="268" font-family="sans-serif" font-size="13" fill="#74645C" text-anchor="middle">Text Normalization</text>
 
-  <line x1="490" y1="250" x2="540" y2="250" stroke="#FF642D" stroke-width="2"/>
+  <line x1="490" y1="250" x2="540" y2="250" stroke="#FF6500" stroke-width="2"/>
 
-  <rect x="540" y="150" width="210" height="200" rx="16" fill="#FFFFFF" stroke="#FF642D" stroke-width="1.5"/>
-  <text x="564" y="185" font-family="monospace" font-size="11" font-weight="bold" fill="#FF642D">STRUCTURED JSON</text>
-  <text x="564" y="224" font-family="monospace" font-size="12" fill="#35261F">symptoms: [...]</text>
-  <text x="564" y="252" font-family="monospace" font-size="12" fill="#35261F">medications: [...]</text>
-  <text x="564" y="280" font-family="monospace" font-size="12" font-weight="bold" fill="#1E8E5A">priority: flagged</text>
+  <rect x="540" y="150" width="210" height="200" rx="16" fill="#FFFFFF" stroke="#F12D36" stroke-width="1.5"/>
+  <text x="564" y="185" font-family="monospace" font-size="11" font-weight="bold" fill="#F12D36">STRUCTURED JSON</text>
+  <text x="564" y="224" font-family="monospace" font-size="12" fill="#342923">symptoms: [...]</text>
+  <text x="564" y="252" font-family="monospace" font-size="12" fill="#342923">medications: [...]</text>
+  <text x="564" y="280" font-family="monospace" font-size="12" font-weight="bold" fill="#FF6500">priority: flagged</text>
 </svg>

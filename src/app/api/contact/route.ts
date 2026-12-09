@@ -5,7 +5,6 @@ interface ContactPayload {
   email?: string;
   subject?: string;
   message?: string;
-  // Honeypot field (must remain empty)
   fax_number?: string;
 }
 
@@ -16,16 +15,10 @@ export async function POST(req: NextRequest) {
     const body: ContactPayload = await req.json();
     const { name, email, subject, message, fax_number } = body;
 
-    // 1. Honeypot Spam Protection
     if (fax_number && fax_number.trim() !== '') {
-      // Silently return success to misdirect automated spam bots
-      return NextResponse.json(
-        { ok: true, message: 'Dispatch received.' },
-        { status: 200 }
-      );
+      return NextResponse.json({ ok: true, message: 'Dispatch received.' }, { status: 200 });
     }
 
-    // 2. Strict Input Validation
     if (!name || typeof name !== 'string' || name.trim().length < 2) {
       return NextResponse.json(
         { ok: false, error: 'Please enter a valid name (at least 2 characters).' },
@@ -56,7 +49,6 @@ export async function POST(req: NextRequest) {
     const resendApiKey = process.env.RESEND_API_KEY;
     const formspreeId = process.env.FORMSPREE_FORM_ID || process.env.NEXT_PUBLIC_FORMSPREE_KEY;
 
-    // 3. Resend Delivery
     if (resendApiKey) {
       const fromEmail = process.env.CONTACT_FROM_EMAIL || 'Portfolio Dispatch <onboarding@resend.dev>';
       const resendRes = await fetch('https://api.resend.com/emails', {
@@ -69,31 +61,27 @@ export async function POST(req: NextRequest) {
           from: fromEmail,
           to: [recipientEmail],
           reply_to: cleanEmail,
-          subject: `[Portfolio Dispatch] ${cleanSubject} — from ${cleanName}`,
+          subject: `[Portfolio] ${cleanSubject} — from ${cleanName}`,
           html: `
-            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-              <div style="border-bottom: 2px solid #FF3D81; padding-bottom: 12px; margin-bottom: 20px;">
-                <h2 style="margin: 0; color: #1B1A2E; font-size: 20px;">Portfolio // New Contact Dispatch</h2>
-                <p style="margin: 4px 0 0; color: #6E6A8A; font-size: 13px;">Received via ankit-kumar-sahu portfolio inquiry channel.</p>
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #F0DFD3; border-radius: 16px; background-color: #FFFFFF;">
+              <div style="border-bottom: 2px solid #F12D36; padding-bottom: 12px; margin-bottom: 20px;">
+                <h2 style="margin: 0; color: #342923; font-size: 20px;">New Portfolio Inquiry</h2>
+                <p style="margin: 4px 0 0; color: #74645C; font-size: 13px;">Received via Ankit Kumar Sahu portfolio.</p>
               </div>
-
               <div style="margin-bottom: 16px;">
-                <strong style="color: #334155; font-size: 13px; text-transform: uppercase;">From:</strong>
-                <p style="margin: 4px 0; color: #0f172a; font-size: 15px;">${cleanName} &lt;<a href="mailto:${cleanEmail}" style="color: #FF3D81;">${cleanEmail}</a>&gt;</p>
+                <strong style="color: #74645C; font-size: 12px; text-transform: uppercase;">From:</strong>
+                <p style="margin: 4px 0; color: #342923; font-size: 15px;">${cleanName} &lt;<a href="mailto:${cleanEmail}" style="color: #F12D36;">${cleanEmail}</a>&gt;</p>
               </div>
-
               <div style="margin-bottom: 16px;">
-                <strong style="color: #334155; font-size: 13px; text-transform: uppercase;">Subject:</strong>
-                <p style="margin: 4px 0; color: #0f172a; font-size: 15px;">${cleanSubject}</p>
+                <strong style="color: #74645C; font-size: 12px; text-transform: uppercase;">Subject:</strong>
+                <p style="margin: 4px 0; color: #342923; font-size: 15px;">${cleanSubject}</p>
               </div>
-
-              <div style="margin-bottom: 24px; padding: 16px; background-color: #FFFDF8; border-radius: 8px; border: 1px solid #cbd5e1;">
-                <strong style="color: #334155; font-size: 13px; text-transform: uppercase; display: block; margin-bottom: 8px;">Message Content:</strong>
-                <p style="margin: 0; color: #1e293b; font-size: 14px; white-space: pre-wrap; line-height: 1.6;">${cleanMessage}</p>
+              <div style="margin-bottom: 24px; padding: 16px; background-color: #FFF9F5; border-radius: 12px; border: 1px solid #F0DFD3;">
+                <strong style="color: #74645C; font-size: 12px; text-transform: uppercase; display: block; margin-bottom: 8px;">Message:</strong>
+                <p style="margin: 0; color: #342923; font-size: 14px; white-space: pre-wrap; line-height: 1.6;">${cleanMessage}</p>
               </div>
-
-              <div style="font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: 12px;">
-                Candidate: Ankit Kumar Sahu • NIST University • B.Tech CSE (Data Science)
+              <div style="font-size: 12px; color: #74645C; border-top: 1px solid #F0DFD3; padding-top: 12px;">
+                Ankit Kumar Sahu • NIST University • B.Tech CSE (Data Science)
               </div>
             </div>
           `,
@@ -104,7 +92,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           {
             ok: false,
-            error: `Email transmission service failed. Please reach out to ${recipientEmail} directly.`,
+            error: `Email transmission failed. Please reach out to ${recipientEmail} directly.`,
             fallbackMailto: `mailto:${recipientEmail}?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(`Hi Ankit,\n\n${cleanMessage}\n\nFrom,\n${cleanName} (${cleanEmail})`)}`,
           },
           { status: 502 }
@@ -114,11 +102,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         ok: true,
         provider: 'resend',
-        message: 'Your dispatch was delivered directly to Ankit Kumar Sahu.',
+        message: 'Your message was delivered directly to Ankit Kumar Sahu.',
       });
     }
 
-    // 4. Formspree Delivery (Fallback)
     if (formspreeId) {
       const formspreeRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: 'POST',
@@ -138,7 +125,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           {
             ok: false,
-            error: `Formspree delivery encountered an issue. Please email ${recipientEmail} directly.`,
+            error: `Formspree delivery failed. Please email ${recipientEmail} directly.`,
             fallbackMailto: `mailto:${recipientEmail}?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(`Hi Ankit,\n\n${cleanMessage}\n\nFrom,\n${cleanName} (${cleanEmail})`)}`,
           },
           { status: 502 }
@@ -148,15 +135,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         ok: true,
         provider: 'formspree',
-        message: 'Your dispatch was delivered via Formspree.',
+        message: 'Your message was delivered via Formspree.',
       });
     }
 
-    // 5. Graceful Fallback Mode if env variables are not set
     return NextResponse.json(
       {
         ok: false,
-        error: `Direct dispatch service is not currently configured. Please send your message directly via email to ${recipientEmail}.`,
+        error: `Direct dispatch service is not configured. Please email ${recipientEmail} directly.`,
         fallbackMailto: `mailto:${recipientEmail}?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(`Hi Ankit,\n\n${cleanMessage}\n\nFrom,\n${cleanName} (${cleanEmail})`)}`,
       },
       { status: 503 }

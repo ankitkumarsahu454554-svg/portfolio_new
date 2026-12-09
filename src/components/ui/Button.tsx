@@ -29,7 +29,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseClasses =
-      'group relative inline-flex items-center justify-center font-mono font-semibold uppercase tracking-[0.14em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF642D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EC] disabled:opacity-50 disabled:pointer-events-none select-none rounded-full';
+      'group relative inline-flex items-center justify-center font-mono font-bold uppercase tracking-[0.14em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F12D36] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] disabled:opacity-50 disabled:pointer-events-none select-none rounded-full';
 
     const sizeClasses = {
       sm: 'text-[11px] px-4 py-2 gap-2',
@@ -39,13 +39,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantClasses = {
       primary:
-        'bg-[#FF642D] text-white hover:bg-[#F36C55] shadow-[0_12px_28px_-6px_rgba(255,100,45,0.4)] hover:-translate-y-0.5 active:translate-y-0',
+        'bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white shadow-glow-red hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0',
       secondary:
-        'bg-[#FFF0B3] text-[#35261F] border border-[#FFB800] hover:bg-[#FFE15A] hover:-translate-y-0.5 active:translate-y-0',
+        'bg-[#FFD43B] text-[#342923] border border-[#FF8A00]/40 hover:bg-[#ffdc5e] hover:-translate-y-0.5 active:translate-y-0',
       ghost:
-        'bg-white text-[#35261F] border border-[#E9DCCF] hover:border-[#FF642D] hover:text-[#FF642D]',
+        'bg-white text-[#342923] border border-[#F0DFD3] hover:border-[#F12D36] hover:text-[#F12D36]',
       terminal:
-        'bg-transparent text-[#69554C] hover:text-[#FF642D] border-b border-[#E9DCCF] hover:border-[#FF642D] rounded-none px-1 py-1',
+        'bg-transparent text-[#74645C] hover:text-[#F12D36] border-b border-[#F0DFD3] hover:border-[#F12D36] rounded-none px-1 py-1',
     };
 
     const content = (

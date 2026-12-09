@@ -7,7 +7,7 @@ import { PromptWarsEventSection } from '@/components/sections/PromptWarsEventSec
 
 export function ExperienceView() {
   return (
-    <main className="pt-20 pb-20 text-[#35261F] min-h-screen">
+    <main className="pt-20 pb-20 bg-white text-[#342923] min-h-screen">
       <TrajectorySection />
       <AchievementsSection />
       <PromptWarsEventSection />

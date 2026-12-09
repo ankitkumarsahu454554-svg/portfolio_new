@@ -9,9 +9,8 @@ import { NAV_ITEMS, SOCIAL_LINKS } from '@/lib/constants';
 import { Magnetic } from '@/components/ui/Magnetic';
 
 const HEADER_LINKS = [
-  { title: 'About', href: '/about' },
   { title: 'Projects', href: '/projects' },
-  { title: 'Experience', href: '/experience' },
+  { title: 'About', href: '/about' },
   { title: 'Resume', href: '/resume' },
   { title: 'Contact', href: '/contact' },
 ];
@@ -26,7 +25,7 @@ export function FloatingNavbar() {
   const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    setIsScrolled(latest > 20);
+    setIsScrolled(latest > 16);
   });
 
   useEffect(() => {
@@ -65,9 +64,9 @@ export function FloatingNavbar() {
 
   return (
     <>
-      {/* Top Orange-to-Yellow Reading Progress Bar */}
+      {/* Top Red-Orange-Yellow Reading Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] z-[100] origin-left bg-gradient-to-r from-[#FF642D] via-[#F36C55] to-[#FFB800]"
+        className="fixed top-0 left-0 right-0 h-[3px] z-[100] origin-left bg-gradient-to-r from-[#F12D36] via-[#FF6500] to-[#FFD43B]"
         style={{ scaleX: scrollYProgress }}
         aria-hidden="true"
       />
@@ -76,8 +75,8 @@ export function FloatingNavbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#FFF8EC]/90 backdrop-blur-xl border-b border-[#E9DCCF] shadow-[0_8px_30px_-14px_rgba(53,38,31,0.1)]'
-            : 'bg-[#FFF8EC]/70 backdrop-blur-md border-b border-[#E9DCCF]/60'
+            ? 'bg-white/95 backdrop-blur-xl border-b border-[#F0DFD3] shadow-[0_8px_28px_rgba(241,45,54,0.08)]'
+            : 'bg-[#FFF9F5]/90 backdrop-blur-md border-b border-[#F0DFD3]/70'
         }`}
       >
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4">
@@ -91,31 +90,31 @@ export function FloatingNavbar() {
                 aria-label="Open navigation menu"
                 aria-expanded={isMenuOpen}
                 aria-controls="fullscreen-nav-overlay"
-                className="group inline-flex items-center gap-2.5 rounded-full border border-[#E9DCCF] bg-[#FFFFFF] px-3.5 py-2 text-[#35261F] hover:border-[#FF642D] hover:text-[#FF642D] transition-all cursor-pointer shadow-xs"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#F0DFD3] bg-[#FFFFFF] px-3.5 py-2 text-[#342923] hover:border-[#F12D36] hover:text-[#F12D36] transition-all cursor-pointer shadow-xs"
                 data-cursor="pointer"
               >
                 <span className="flex flex-col justify-center gap-[4px] w-4" aria-hidden="true">
-                  <span className="block h-[2px] w-4 rounded-full bg-current transition-all duration-300 group-hover:w-3 group-hover:bg-[#FF642D]" />
-                  <span className="block h-[2px] w-3 rounded-full bg-current transition-all duration-300 group-hover:w-4 group-hover:bg-[#FF642D]" />
+                  <span className="block h-[2px] w-4 rounded-full bg-current transition-all duration-300 group-hover:w-3 group-hover:bg-[#F12D36]" />
+                  <span className="block h-[2px] w-3 rounded-full bg-current transition-all duration-300 group-hover:w-4 group-hover:bg-[#FF6500]" />
                 </span>
-                <span className="hidden sm:inline font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">
+                <span className="hidden sm:inline font-mono text-[11px] font-bold tracking-[0.16em] uppercase">
                   Menu
                 </span>
               </button>
             </Magnetic>
           </div>
 
-          {/* Centre: ANKIT KUMAR SAHU Wordmark */}
+          {/* Centre: ANKIT KUMAR SAHU */}
           <Link
             href="/"
-            className="group relative inline-flex items-center gap-2 py-1 font-heading text-xs sm:text-sm md:text-base font-bold tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#35261F] hover:text-[#FF642D] transition-colors whitespace-nowrap"
+            className="group relative inline-flex items-center gap-2 py-1 font-heading text-xs sm:text-sm md:text-base font-bold tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#342923] hover:text-[#F12D36] transition-colors whitespace-nowrap"
             data-cursor="pointer"
           >
-            <span className="h-2 w-2 rounded-full bg-[#FF642D]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#F12D36] to-[#FF6500]" />
             <span>ANKIT KUMAR SAHU</span>
           </Link>
 
-          {/* Right: About, Projects, Experience, Resume, Contact */}
+          {/* Right: Projects, About, Resume, Contact */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-6"
@@ -131,14 +130,14 @@ export function FloatingNavbar() {
                   href={link.href}
                   className={`group relative py-1.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
                     isActive
-                      ? 'text-[#FF642D] font-bold'
-                      : 'text-[#69554C] hover:text-[#35261F] font-medium'
+                      ? 'text-[#F12D36] font-bold'
+                      : 'text-[#74645C] hover:text-[#342923] font-semibold'
                   }`}
                   data-cursor="pointer"
                 >
                   <span>{link.title}</span>
                   <span
-                    className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#FF642D] to-[#FFB800] transition-all duration-300 ${
+                    className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#F12D36] via-[#FF6500] to-[#FFD43B] transition-all duration-300 ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     }`}
                   />
@@ -151,17 +150,17 @@ export function FloatingNavbar() {
           <div className="flex lg:hidden items-center gap-2 sm:gap-3">
             <Link
               href="/resume"
-              className={`font-mono text-[11px] tracking-[0.1em] uppercase px-2.5 py-1.5 rounded-full border transition-colors ${
+              className={`font-mono text-[11px] font-bold tracking-[0.1em] uppercase px-3 py-1.5 rounded-full border transition-colors ${
                 pathname === '/resume'
-                  ? 'border-[#FF642D] bg-[#FF642D] text-white font-semibold'
-                  : 'border-[#E9DCCF] bg-white text-[#35261F] hover:border-[#FF642D]'
+                  ? 'border-[#F12D36] bg-[#F12D36] text-white'
+                  : 'border-[#F0DFD3] bg-white text-[#342923] hover:border-[#FF6500]'
               }`}
             >
               Resume
             </Link>
             <Link
               href="/contact"
-              className="hidden sm:inline-flex font-mono text-[11px] tracking-[0.1em] uppercase px-3 py-1.5 rounded-full bg-[#FF642D] text-white font-semibold hover:bg-[#F36C55] transition-colors"
+              className="hidden sm:inline-flex font-mono text-[11px] font-bold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white hover:opacity-95 transition-opacity"
             >
               Contact
             </Link>
@@ -169,7 +168,7 @@ export function FloatingNavbar() {
         </div>
       </header>
 
-      {/* Full-Screen Warm Futuristic Navigation Overlay */}
+      {/* Full-Screen Bright Navigation Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
@@ -181,35 +180,35 @@ export function FloatingNavbar() {
             animate={{ clipPath: 'circle(150% at 6% 4%)', opacity: 1 }}
             exit={{ clipPath: 'circle(0% at 6% 4%)', opacity: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[90] bg-[#FFF8EC] flex flex-col justify-between overflow-y-auto"
+            className="fixed inset-0 z-[90] bg-[#FFFFFF] flex flex-col justify-between overflow-y-auto"
           >
-            {/* Geometric Orange & Yellow Decorative Shapes */}
+            {/* Geometric Orange, Red & Yellow Decorative Accents */}
             <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-              <div className="absolute -top-24 -right-24 h-[420px] w-[420px] rounded-full bg-[#FFE1C6]/75 blur-[80px]" />
-              <div className="absolute bottom-10 -left-24 h-[380px] w-[380px] rounded-full bg-[#FFF0B3]/80 blur-[80px]" />
-              <div className="absolute top-1/4 right-12 hidden md:block h-44 w-44 rounded-3xl border-2 border-[#FFB800]/35 rotate-12" />
+              <div className="absolute -top-24 -right-24 h-[420px] w-[420px] rounded-full bg-[#FFE1D2]/80 blur-[80px]" />
+              <div className="absolute bottom-8 -left-24 h-[380px] w-[380px] rounded-full bg-[#FFD43B]/35 blur-[80px]" />
+              <div className="absolute top-1/4 right-14 hidden md:block h-44 w-44 rounded-3xl border-2 border-[#FF6500]/30 rotate-12" />
             </div>
 
             {/* Overlay Top Bar */}
-            <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between border-b border-[#E9DCCF]">
+            <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between border-b border-[#F0DFD3]">
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center gap-2 rounded-full border border-[#E9DCCF] bg-white px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#35261F] hover:border-[#FF642D] hover:text-[#FF642D] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F0DFD3] bg-[#FFF9F5] px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#342923] hover:border-[#F12D36] hover:text-[#F12D36] transition-colors cursor-pointer"
                 data-cursor="pointer"
               >
                 <X className="h-4 w-4" />
                 <span>Close</span>
               </button>
 
-              <span className="font-heading text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#35261F]">
+              <span className="font-heading text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#342923]">
                 ANKIT KUMAR SAHU
               </span>
 
-              <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.16em] text-[#FF642D] font-semibold">
-                Menu
+              <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.16em] text-[#F12D36] font-bold">
+                Navigation
               </span>
             </div>
 
@@ -218,7 +217,7 @@ export function FloatingNavbar() {
               aria-label="Full screen menu"
               className="relative z-10 mx-auto w-full max-w-5xl px-6 sm:px-10 py-8 flex-1 flex flex-col justify-center"
             >
-              <ul className="divide-y divide-[#E9DCCF]">
+              <ul className="divide-y divide-[#F0DFD3]">
                 {NAV_ITEMS.map((item, idx) => {
                   const num = String(idx + 1).padStart(2, '0');
                   const isActive =
@@ -248,19 +247,19 @@ export function FloatingNavbar() {
                         <div className="flex items-baseline gap-4 sm:gap-7">
                           <span
                             className={`font-mono text-xs sm:text-sm font-bold tracking-[0.16em] ${
-                              isActive ? 'text-[#FF642D]' : 'text-[#FFB800] group-hover:text-[#FF642D]'
+                              isActive ? 'text-[#F12D36]' : 'text-[#FF6500] group-hover:text-[#F12D36]'
                             }`}
                           >
                             {num}
                           </span>
-                          <span className="font-mono text-sm text-[#69554C]" aria-hidden="true">
+                          <span className="font-mono text-sm text-[#74645C]" aria-hidden="true">
                             —
                           </span>
                           <span
                             className={`font-display text-4xl sm:text-6xl md:text-7xl tracking-[0.04em] uppercase transition-all duration-300 group-hover:translate-x-2 ${
                               isActive
-                                ? 'text-[#FF642D]'
-                                : 'text-[#35261F] group-hover:text-[#FF642D]'
+                                ? 'text-[#F12D36]'
+                                : 'text-[#342923] group-hover:text-[#FF6500]'
                             }`}
                           >
                             {item.title}
@@ -269,15 +268,15 @@ export function FloatingNavbar() {
 
                         <div className="flex items-center gap-3">
                           {isActive && (
-                            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#35261F]">
+                            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#FFD43B] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923]">
                               Active
                             </span>
                           )}
                           <span
-                            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 group-hover:bg-[#FF642D] group-hover:border-[#FF642D] group-hover:text-white ${
+                            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 group-hover:bg-gradient-to-tr group-hover:from-[#F12D36] group-hover:to-[#FF6500] group-hover:border-[#F12D36] group-hover:text-white ${
                               isActive
-                                ? 'border-[#FF642D] bg-[#FF642D] text-white'
-                                : 'border-[#E9DCCF] bg-white text-[#35261F]'
+                                ? 'border-[#F12D36] bg-[#F12D36] text-white'
+                                : 'border-[#F0DFD3] bg-[#FFF9F5] text-[#342923]'
                             }`}
                           >
                             <ArrowUpRight className="h-5 w-5" />
@@ -291,8 +290,8 @@ export function FloatingNavbar() {
             </nav>
 
             {/* Bottom Verified Profiles Strip */}
-            <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 py-6 border-t border-[#E9DCCF] bg-white/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <p className="font-mono text-xs text-[#69554C]">
+            <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 md:px-10 lg:px-14 py-6 border-t border-[#F0DFD3] bg-[#FFF9F5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="font-mono text-xs text-[#74645C]">
                 Computer Science &amp; Engineering (Data Science) • NIST University
               </p>
 
@@ -303,11 +302,11 @@ export function FloatingNavbar() {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#35261F] hover:text-[#FF642D] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#342923] hover:text-[#F12D36] transition-colors"
                     data-cursor="open"
                   >
                     <span>{social.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#FF6500]" />
                   </a>
                 ))}
               </div>

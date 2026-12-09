@@ -1,6 +1,8 @@
+'use client';
+
 import React from 'react';
-import { cn } from '@/lib/utils';
-import { Badge } from './Badge';
+import { motion } from 'framer-motion';
+import { Badge } from '@/components/ui/Badge';
 
 interface SectionHeaderProps {
   index: string;
@@ -11,43 +13,62 @@ interface SectionHeaderProps {
   className?: string;
 }
 
+/**
+ * Expressive editorial section header with fiery red-orange gradient highlights.
+ */
 export function SectionHeader({
   index,
   tag,
   title,
   subtitle,
   description,
-  className,
+  className = '',
 }: SectionHeaderProps) {
   return (
-    <div className={cn('relative mb-12 md:mb-16', className)}>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E9DCCF] pb-4">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs tracking-[0.2em] text-[#FF642D] font-bold">
-            {index}
-          </span>
-          <span className="h-3 w-[1.5px] bg-[#E9DCCF]" aria-hidden="true" />
-          <Badge variant="electric" className="text-[10px]">
-            {tag}
-          </Badge>
-        </div>
-        {subtitle && (
-          <span className="font-mono text-xs tracking-[0.16em] text-[#69554C] uppercase font-medium">
-            {subtitle}
-          </span>
-        )}
-      </div>
+    <div className={`mb-10 sm:mb-14 ${className}`}>
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-wrap items-center gap-3 mb-4"
+      >
+        <Badge variant="electric" dot>
+          {index} — {tag}
+        </Badge>
+        <motion.span
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="h-[2px] w-16 sm:w-24 origin-left rounded-full bg-gradient-to-r from-[#F12D36] via-[#FF6500] to-[#FFD43B]"
+        />
+      </motion.div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-end">
-        <h2 className="font-heading text-[clamp(2rem,4vw,3.35rem)] font-bold tracking-[-0.03em] text-[#35261F] lg:col-span-8 leading-[1.06]">
-          {title}
-        </h2>
-        {description && (
-          <p className="font-sans text-sm sm:text-base leading-relaxed text-[#69554C] lg:col-span-4">
-            {description}
-          </p>
+      <motion.h2
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.65, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+        className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#342923] leading-[1.03]"
+      >
+        {title}{' '}
+        {subtitle && (
+          <span className="text-gradient-fire inline-block">{subtitle}</span>
         )}
-      </div>
+      </motion.h2>
+
+      {description && (
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-4 max-w-2xl text-base sm:text-lg text-[#74645C] leading-relaxed"
+        >
+          {description}
+        </motion.p>
+      )}
     </div>
   );
 }
