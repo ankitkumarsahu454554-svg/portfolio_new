@@ -17,23 +17,23 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantClasses = {
-    lime: 'bg-emerald-50 text-emerald-700 border-emerald-200/90',
-    electric: 'bg-sky-50 text-sky-700 border-sky-200/90',
-    neutral: 'bg-slate-100 text-slate-700 border-slate-200',
-    outline: 'bg-white/80 text-slate-600 border-slate-200',
+    lime: 'bg-[#C7FF55]/10 text-[#C7FF55] border-[#C7FF55]/30',
+    electric: 'bg-[#38D9FF]/10 text-[#38D9FF] border-[#38D9FF]/30',
+    neutral: 'bg-[#0D1118] text-[#9AA5B5] border-white/10',
+    outline: 'bg-transparent text-[#9AA5B5] border-white/15',
   };
 
   const dotClasses = {
-    lime: 'bg-emerald-500',
-    electric: 'bg-sky-600',
-    neutral: 'bg-slate-500',
-    outline: 'bg-slate-400',
+    lime: 'bg-[#C7FF55]',
+    electric: 'bg-[#38D9FF]',
+    neutral: 'bg-[#9AA5B5]',
+    outline: 'bg-[#38D9FF]',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider uppercase backdrop-blur-sm',
+        'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium tracking-[0.14em] uppercase backdrop-blur-sm',
         variantClasses[variant],
         className
       )}
@@ -58,4 +58,3 @@ export function Badge({
     </span>
   );
 }
-

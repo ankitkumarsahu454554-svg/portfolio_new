@@ -2,101 +2,100 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { GraduationCap, Download, Mail, ArrowUpRight, Award, BookOpen, Sparkles } from 'lucide-react';
-import { SITE_CONFIG, EDUCATION_DATA } from '@/lib/constants';
+import { GraduationCap, Download, Mail } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/constants';
 import { PinnedAboutSection } from '@/components/sections/PinnedAboutSection';
 import { BentoSkills } from '@/components/sections/BentoSkills';
 import { PhotoReelStrip } from '@/components/sections/PhotoReelStrip';
-import Link from 'next/link';
 
 export function AboutView() {
   return (
-    <div className="pt-24 pb-20 bg-mc-bg text-mc-text min-h-screen overflow-x-hidden">
-      {/* Narrative & Cinematic Portrait Row (Portrait on Left, Information on Right) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+    <main className="pt-24 sm:pt-28 pb-20 bg-[#030405] text-[#F5F7FA] min-h-screen overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-center">
-          {/* Left Column: Authentic Portrait */}
+          {/* Portrait */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-5 flex justify-center lg:justify-start"
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-start relative"
           >
-            <div className="relative w-full max-w-[270px] sm:max-w-[290px] overflow-hidden rounded-[1.5rem] border border-mc-border bg-white dark:bg-mc-surface shadow-xl">
+            <div
+              className="pointer-events-none absolute -inset-4 rounded-full bg-[#38D9FF]/[0.1] blur-[70px]"
+              aria-hidden="true"
+            />
+            <div className="relative w-full max-w-[270px] sm:max-w-[300px] overflow-hidden rounded-2xl border border-white/[0.14] bg-[#080B10] shadow-2xl">
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
                   src={SITE_CONFIG.profileImagePath}
-                  alt="Ankit Kumar Sahu - Portrait"
+                  alt="Ankit Kumar Sahu"
                   fill
-                  sizes="(max-width: 640px) 270px, 290px"
+                  sizes="(max-width: 640px) 270px, 300px"
                   priority
                   className="object-cover object-top"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#030405] via-[#030405]/30 to-transparent"
+                  aria-hidden="true"
                 />
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Narrative Biography */}
+          {/* Editorial Bio */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-6 lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-pink-300 dark:border-pink-800 bg-pink-50 dark:bg-pink-950/40 px-3.5 py-1 font-mono text-xs text-pink-900 dark:text-pink-300 font-bold">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#38D9FF]/30 bg-[#38D9FF]/10 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.16em] uppercase text-[#38D9FF]">
               <GraduationCap className="h-3.5 w-3.5" />
-              <span>NIST UNIVERSITY • B-TECH CSE (DATA SCIENCE)</span>
+              <span>NIST University • B-Tech CSE (Data Science)</span>
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-mc-text leading-tight">
-              Engineering high-impact systems through{' '}
-              <span className="font-serif italic font-normal text-gradient-rainbow">
-                empirical machine learning
-              </span>{' '}
-              and data pipelines.
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-[#F5F7FA] leading-[1.08] tracking-tight">
+              Building practical software and{' '}
+              <span className="text-[#38D9FF]">intelligent systems</span> through computer science.
             </h1>
 
-            <p className="font-sans text-base sm:text-lg text-mc-text-secondary leading-relaxed">
-              I am an undergraduate Computer Science & Engineering student at{' '}
-              <strong className="text-mc-text font-bold">NIST University</strong> specializing in Data Science.
-              My work spans predictive healthcare AI, atmospheric telemetry processing, and cryptographic secure wiping algorithms.
+            <p className="font-sans text-base sm:text-lg text-[#F5F7FA]/90 leading-relaxed">
+              I am a Computer Science &amp; Engineering undergraduate at{' '}
+              <strong className="text-[#F5F7FA] font-semibold">NIST University</strong> (CGPA {SITE_CONFIG.cgpa}) specializing in Data Science, with strong interests in Artificial Intelligence, Machine Learning, and Software Development.
             </p>
 
-            <p className="font-sans text-sm sm:text-base text-mc-text-secondary leading-relaxed">
-              Through internships at <strong className="text-mc-text font-semibold">Unified Mentor Pvt. Ltd</strong> and aerospace systems training at <strong className="text-mc-text font-semibold">India Space Lab</strong>, I have cultivated an obsession with mathematically sound architectures, high accuracy benchmarks, and production-grade software reliability.
+            <p className="font-sans text-sm sm:text-base text-[#9AA5B5] leading-relaxed">
+              Through my projects in phenotype-driven healthcare AI, automated clinical intake platforms, and NIST-compliant data sanitization—alongside industry internship experience at{' '}
+              <strong className="text-[#F5F7FA] font-medium">Unified Mentor Pvt. Ltd</strong>—I focus on writing reliable code, validating models empirically, and solving real-world engineering challenges.
             </p>
 
-            {/* Quick action buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-[#FF3D81]/25 hover:opacity-95"
-                style={{ background: 'var(--gradient-rainbow)' }}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#38D9FF] text-[#030405] font-mono text-xs font-semibold uppercase tracking-[0.16em] transition-all hover:bg-[#5ce2ff]"
+                data-cursor="pointer"
               >
-                <Download className="w-4 h-4 text-white" />
-                <span>View Full Resume</span>
+                <Download className="w-4 h-4" />
+                <span>View Resume</span>
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-mc-surface border border-mc-border hover:border-[#FF3D81] font-mono text-xs text-mc-text hover:text-[#FF3D81] font-bold uppercase tracking-wider transition-all shadow-sm"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0D1118] border border-white/15 hover:border-[#38D9FF] font-mono text-xs text-[#F5F7FA] hover:text-[#38D9FF] font-semibold uppercase tracking-[0.16em] transition-all"
+                data-cursor="pointer"
               >
                 <Mail className="w-4 h-4" />
-                <span>Contact Dispatch</span>
+                <span>Contact</span>
               </Link>
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* 3-Chapter Pinned Storytelling Dossier */}
       <PinnedAboutSection />
-
-      {/* Visual Photo-Reel Filmstrip */}
       <PhotoReelStrip />
-
-      {/* Bento Matrix Skills Showcase */}
       <BentoSkills />
-    </div>
+    </main>
   );
 }

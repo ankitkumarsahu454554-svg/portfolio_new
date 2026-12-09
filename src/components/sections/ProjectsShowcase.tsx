@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, ExternalLink, Layers, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { PROJECTS, EngineeringProject } from '@/lib/constants';
@@ -12,104 +14,152 @@ export function ProjectsShowcase() {
   const [selectedProject, setSelectedProject] = useState<EngineeringProject | null>(null);
 
   return (
-    <section id="projects" className="relative py-24 md:py-36 border-t border-mc-border overflow-hidden">
-      {/* Cyan/Blue Background Ambient Glow */}
-      <div className="pointer-events-none absolute top-1/3 -left-32 w-96 h-96 bg-gradient-to-tr from-[#00B8D9]/15 to-[#3D5AFE]/15 rounded-full blur-3xl -z-10" />
+    <section id="projects" className="relative py-24 md:py-32 border-t border-white/[0.08] overflow-hidden">
+      <div
+        className="pointer-events-none absolute top-1/3 -left-32 w-96 h-96 bg-[#38D9FF]/[0.05] rounded-full blur-[140px] -z-10"
+        aria-hidden="true"
+      />
 
       <Container size="wide">
         <SectionHeader
           index="03"
-          tag="PROJECTS // CYAN-BLUE SECTOR"
-          title="Featured Engineering Projects"
-          subtitle="Applied Computer Science & AI"
-          description="A selection of machine learning architectures, clinical healthcare data pipelines, and enterprise storage utilities built with documented repositories."
+          tag="Selected Work"
+          title="Engineering Projects"
+          subtitle="AI, Data Science & Systems"
+          description="Selected machine learning models, clinical healthcare software, and enterprise security utilities with documented architectures."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {PROJECTS.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              layoutId={`project-card-${project.id}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setSelectedProject(project)}
-              className="group relative flex flex-col justify-between rounded-3xl border border-mc-border bg-white dark:bg-mc-surface p-7 sm:p-8 shadow-[0_12px_30px_-8px_rgba(0,184,217,0.15)] cursor-pointer hover:border-[#00B8D9] hover:shadow-[0_20px_40px_-10px_rgba(0,184,217,0.32)] transition-all duration-300"
-              data-cursor="view"
-            >
-              <div className="space-y-5">
-                {/* Top Badge Row */}
-                <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="text-cyan-800 dark:text-cyan-400 font-bold tracking-wider">PROJECT #{project.id}</span>
-                  <span className="rounded-full border border-cyan-400/40 bg-cyan-50 dark:bg-cyan-950/40 px-3 py-1 text-[10px] text-cyan-900 dark:text-cyan-300 font-bold uppercase">
-                    {project.category}
-                  </span>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          {PROJECTS.map((project, idx) => {
+            const coverImage = project.images?.[0];
 
-                {/* Title */}
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-mc-text group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
-                  {project.title}
-                </h3>
+            return (
+              <motion.article
+                key={project.id}
+                layoutId={`project-card-${project.id}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => setSelectedProject(project)}
+                className="group relative flex flex-col justify-between rounded-3xl future-surface p-6 sm:p-7 cursor-pointer overflow-hidden"
+                data-cursor="view"
+              >
+                <div className="space-y-5">
+                  {/* Visual Schematic / Preview */}
+                  {coverImage && (
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#030405]">
+                      <Image
+                        src={coverImage.src}
+                        alt={coverImage.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 440px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
 
-                {/* Summary */}
-                <p className="font-sans text-sm text-mc-text-secondary leading-relaxed line-clamp-3">
-                  {project.summary}
-                </p>
-
-                {/* Verification Metrics pill */}
-                {project.metrics && (
-                  <div className="rounded-xl border border-blue-400/30 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 p-3 font-mono text-[11px] text-blue-900 dark:text-blue-300 line-clamp-2">
-                    <span className="block text-[9px] uppercase tracking-wider text-mc-text-muted font-bold">
-                      VERIFICATION BENCHMARK:
+                  {/* Meta Row */}
+                  <div className="flex items-center justify-between font-mono text-[11px]">
+                    <span className="text-[#38D9FF] font-semibold tracking-[0.16em]">
+                      {project.id}
                     </span>
-                    {project.metrics}
+                    <span className="rounded-full border border-white/10 bg-[#0D1118] px-3 py-1 text-[10px] text-[#9AA5B5] uppercase tracking-wider">
+                      {project.category}
+                    </span>
                   </div>
-                )}
-              </div>
 
-              {/* Bottom Tech Chips & Action */}
-              <div className="pt-6 border-t border-mc-border/60 mt-6 space-y-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.technologies.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] text-mc-text font-medium"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.technologies.length > 4 && (
-                    <span className="rounded-lg border border-mc-border/60 px-2 py-1 font-mono text-[10px] text-mc-text-muted font-medium">
-                      +{project.technologies.length - 4} more
-                    </span>
+                  {/* Title */}
+                  <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#F5F7FA] group-hover:text-[#38D9FF] transition-colors leading-snug">
+                    {project.title}
+                  </h3>
+
+                  {/* Summary */}
+                  <p className="font-sans text-sm text-[#9AA5B5] leading-relaxed line-clamp-3">
+                    {project.summary}
+                  </p>
+
+                  {/* Evaluation / Compliance Note */}
+                  {project.metrics && (
+                    <div className="rounded-xl border border-white/[0.08] bg-[#0D1118] px-3.5 py-2.5 font-mono text-[11px] text-[#C7FF55]/90">
+                      {project.metrics}
+                    </div>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-cyan-900 dark:text-cyan-300 group-hover:text-[#FF3D81] transition-colors">
-                    <span>EXPLORE CASE STUDY</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 text-[#FF3D81]" />
-                  </span>
+                {/* Bottom Tech & Actions */}
+                <div className="pt-6 border-t border-white/[0.08] mt-6 space-y-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-lg border border-white/[0.08] bg-[#0D1118] px-2.5 py-1 font-mono text-[11px] text-[#9AA5B5]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 4 && (
+                      <span className="rounded-lg border border-white/[0.08] px-2 py-1 font-mono text-[10px] text-[#6C7787]">
+                        +{project.technologies.length - 4}
+                      </span>
+                    )}
+                  </div>
 
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-mc-border bg-mc-surface-elevated text-mc-text hover:border-[#00B8D9] hover:text-[#00B8D9] transition-colors shadow-xs"
-                    aria-label={`GitHub source for ${project.title}`}
-                    data-cursor="open"
-                  >
-                    <Github className="h-4 w-4" />
-                  </a>
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F5F7FA] group-hover:text-[#38D9FF] transition-colors">
+                      <span>View Case Study</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#38D9FF]" />
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0D1118] text-[#9AA5B5] hover:border-[#C7FF55] hover:text-[#C7FF55] transition-colors"
+                          aria-label={`Live demo for ${project.title}`}
+                          data-cursor="open"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      )}
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0D1118] text-[#9AA5B5] hover:border-[#38D9FF] hover:text-[#38D9FF] transition-colors"
+                        aria-label={`GitHub source for ${project.title}`}
+                        data-cursor="open"
+                      >
+                        <Github className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
 
-        {/* Modal Instance */}
+        {/* Footer link to dedicated Projects page */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
+          <p className="font-mono text-xs text-[#9AA5B5]">
+            Click any project to inspect problem statements, architecture diagrams, and technical details.
+          </p>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#38D9FF] hover:text-[#C7FF55] transition-colors"
+            data-cursor="pointer"
+          >
+            <span>Open Projects Archive</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
         <ProjectCaseStudyModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}

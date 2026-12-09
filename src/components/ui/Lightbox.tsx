@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface LightboxItem {
   src: string;
@@ -37,7 +37,6 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
     setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
   }, [items.length]);
 
-  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
 
@@ -56,7 +55,6 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
     };
   }, [isOpen, onClose, handleNext, handlePrev]);
 
-  // Touch swipe support
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
   };
@@ -67,9 +65,9 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
     const diff = touchStartX - touchEndX;
 
     if (diff > 50) {
-      handleNext(); // Swiped left -> next
+      handleNext();
     } else if (diff < -50) {
-      handlePrev(); // Swiped right -> prev
+      handlePrev();
     }
     setTouchStartX(null);
   };
@@ -80,17 +78,20 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[10002] flex items-center justify-center p-3 sm:p-6 select-none">
-        {/* Backdrop */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={currentItem.title || currentItem.alt}
+        className="fixed inset-0 z-[10002] flex items-center justify-center p-3 sm:p-6 select-none"
+      >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#040711]/92 backdrop-blur-2xl"
+          className="fixed inset-0 bg-[#030405]/95 backdrop-blur-2xl"
         />
 
-        {/* Modal Content */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -100,36 +101,34 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          {/* Top Control Bar */}
-          <div className="w-full flex items-center justify-between pb-3 text-xs font-mono text-mc-text-secondary">
+          <div className="w-full flex items-center justify-between pb-3 text-xs font-mono text-[#9AA5B5]">
             <div className="flex items-center gap-3">
-              <span className="text-mc-cyan font-bold tracking-wider">
-                TELEMETRY ASSET // {currentIndex + 1} OF {items.length}
+              <span className="text-[#38D9FF] font-semibold tracking-wider">
+                {String(currentIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
               </span>
               {currentItem.title && (
-                <span className="hidden sm:inline text-mc-text-muted">
-                  • {currentItem.title}
+                <span className="hidden sm:inline text-[#F5F7FA]">
+                  — {currentItem.title}
                 </span>
               )}
             </div>
 
             <button
               onClick={onClose}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-mc-border bg-mc-surface text-mc-text-primary hover:border-mc-cyan hover:text-mc-cyan transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0D1118] text-[#F5F7FA] hover:border-[#38D9FF] hover:text-[#38D9FF] transition-colors cursor-pointer"
               aria-label="Close Lightbox"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Main Image Frame */}
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[70vh] rounded-2xl border border-mc-border/80 bg-mc-surface overflow-hidden shadow-2xl flex items-center justify-center">
+          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[72vh] rounded-2xl border border-white/10 bg-[#080B10] overflow-hidden shadow-2xl flex items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
+                exit={{ opacity: 0, x: -16 }}
                 transition={{ duration: 0.2 }}
                 className="relative w-full h-full"
               >
@@ -144,12 +143,11 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
               </motion.div>
             </AnimatePresence>
 
-            {/* Left / Right Navigation Arrows */}
             {items.length > 1 && (
               <>
                 <button
                   onClick={handlePrev}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-mc-border bg-mc-surface/80 backdrop-blur-md text-mc-text-primary hover:border-mc-cyan hover:text-mc-cyan transition-colors"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#030405]/80 backdrop-blur-md text-[#F5F7FA] hover:border-[#38D9FF] hover:text-[#38D9FF] transition-colors cursor-pointer"
                   aria-label="Previous Image"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -157,7 +155,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
 
                 <button
                   onClick={handleNext}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-mc-border bg-mc-surface/80 backdrop-blur-md text-mc-text-primary hover:border-mc-cyan hover:text-mc-cyan transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#030405]/80 backdrop-blur-md text-[#F5F7FA] hover:border-[#38D9FF] hover:text-[#38D9FF] transition-colors cursor-pointer"
                   aria-label="Next Image"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -166,9 +164,8 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
             )}
           </div>
 
-          {/* Caption & Indicator Bar */}
-          <div className="w-full mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-mc-text-muted">
-            <p className="text-center sm:text-left text-mc-text-secondary">
+          <div className="w-full mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#9AA5B5]">
+            <p className="text-center sm:text-left">
               {currentItem.caption || currentItem.alt}
             </p>
             <div className="flex items-center gap-1.5 shrink-0">
@@ -176,8 +173,8 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
                 <button
                   key={i}
                   onClick={() => setCurrentIndex(i)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === currentIndex ? 'w-6 bg-mc-cyan' : 'w-1.5 bg-mc-border hover:bg-mc-text-muted'
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    i === currentIndex ? 'w-6 bg-[#38D9FF]' : 'w-1.5 bg-white/20 hover:bg-white/40'
                   }`}
                   aria-label={`Jump to image ${i + 1}`}
                 />
@@ -189,4 +186,3 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
     </AnimatePresence>
   );
 }
-

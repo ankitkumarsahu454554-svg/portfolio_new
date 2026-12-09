@@ -5,264 +5,217 @@ import { motion } from 'framer-motion';
 import {
   GraduationCap,
   Briefcase,
-  Rocket,
-  Award,
+  Cpu,
   Calendar,
   MapPin,
   FileText,
   ChevronRight,
-  ExternalLink,
-  BookOpen,
 } from 'lucide-react';
 import Link from 'next/link';
+import { Container } from '@/components/ui/Container';
+import { SectionHeader } from '@/components/ui/SectionHeader';
+import { EDUCATION_DATA, EXPERIENCE_DATA } from '@/lib/constants';
 
-interface TrajectoryNode {
+interface TimelineNode {
   id: string;
-  type: 'education' | 'experience' | 'space';
-  title: string;
+  type: 'education' | 'experience' | 'training';
   roleOrDegree: string;
   institution: string;
   location: string;
   period: string;
   badge: string;
-  dotColor: string;
-  summary: string;
+  accent: 'cyan' | 'lime';
   bullets: string[];
-  courseworkOrSkills?: string[];
+  tags: string[];
 }
 
-const TRAJECTORY_DATA: TrajectoryNode[] = [
+const TIMELINE_DATA: TimelineNode[] = [
   {
-    id: 'traj-1',
+    id: 'exp-1',
     type: 'experience',
-    title: 'Data Science Internship',
-    roleOrDegree: 'Data Science Intern',
-    institution: 'Unified Mentor Pvt. Ltd',
-    location: 'Remote, India',
-    period: 'Oct 2026 — Dec 2026',
-    badge: 'INDUSTRY INTERNSHIP',
-    dotColor: '#00C48C',
-    summary:
-      'Engineered machine learning pipelines, conducted statistical feature selection, and deployed analytical models on enterprise data workflows.',
-    bullets: [
-      'Developed end-to-end data cleaning and feature engineering pipelines in Python (Pandas, NumPy, Scikit-learn).',
-      'Trained and evaluated supervised classification and regression models with cross-validation and hyperparameter tuning.',
-      'Constructed exploratory data visualization dashboards delivering actionable feature importance metrics.',
-    ],
-    courseworkOrSkills: ['Python', 'Scikit-learn', 'Feature Engineering', 'EDA', 'Model Tuning'],
+    roleOrDegree: EXPERIENCE_DATA[0].role,
+    institution: EXPERIENCE_DATA[0].organization,
+    location: EXPERIENCE_DATA[0].location,
+    period: EXPERIENCE_DATA[0].duration,
+    badge: 'Internship',
+    accent: 'cyan',
+    bullets: EXPERIENCE_DATA[0].highlights,
+    tags: ['Python', 'Scikit-learn', 'Feature Engineering', 'EDA', 'Supervised ML'],
   },
   {
-    id: 'traj-2',
-    type: 'space',
-    title: 'Space Systems & Payload Engineering',
-    roleOrDegree: 'Space Technology & Systems Trainee',
-    institution: 'India Space Lab',
-    location: 'India',
-    period: 'Jun 2026 — Jul 2026',
-    badge: 'SPACE TECHNOLOGY TRACK',
-    dotColor: '#00B8D9',
-    summary:
-      'Hands-on aerospace engineering training focusing on CanSat micro-payload architecture, atmospheric sensor data acquisition, and live telemetry feeds.',
-    bullets: [
-      'Configured micro-payload sensor arrays for environmental monitoring (temperature, pressure, barometric altitude).',
-      'Implemented real-time sensor data telemetry packets and radio downlink processing routines.',
-      'Studied satellite GIS remote sensing datasets and satellite orbital mechanics basics.',
-    ],
-    courseworkOrSkills: ['CanSat Micro-Payload', 'Telemetry Processing', 'GIS Remote Sensing', 'Sensor Integration'],
+    id: 'exp-2',
+    type: 'training',
+    roleOrDegree: EXPERIENCE_DATA[1].role,
+    institution: EXPERIENCE_DATA[1].organization,
+    location: EXPERIENCE_DATA[1].location,
+    period: EXPERIENCE_DATA[1].duration,
+    badge: 'Technical Training',
+    accent: 'cyan',
+    bullets: EXPERIENCE_DATA[1].highlights,
+    tags: ['Sensor Telemetry', 'GIS Remote Sensing', 'Embedded Systems'],
   },
   {
-    id: 'traj-3',
+    id: 'edu-1',
     type: 'education',
-    title: 'Formal Computer Science Degree',
-    roleOrDegree: 'B.Tech in Computer Science & Engineering (Data Science)',
-    institution: 'NIST University',
-    location: 'Berhampur, Odisha, India',
-    period: '2024 — 2028',
-    badge: 'CGPA: 8.75 / 10.0',
-    dotColor: '#00C48C',
-    summary:
-      'Rigorous academic grounding in computer science foundations, algorithm design, mathematical statistics, and machine intelligence architectures.',
+    roleOrDegree: EDUCATION_DATA[0].degree,
+    institution: EDUCATION_DATA[0].institution,
+    location: EDUCATION_DATA[0].location,
+    period: EDUCATION_DATA[0].duration,
+    badge: EDUCATION_DATA[0].grade,
+    accent: 'lime',
     bullets: [
-      'Maintained a top academic record with cumulative CGPA of 8.75/10 across core engineering disciplines.',
-      'Completed extensive laboratory implementations in Object-Oriented Design, Operating Systems, and Database Management.',
-      'Participated actively in collegiate developer hackathons, algorithmic coding competitions, and AI research tracks.',
+      EDUCATION_DATA[0].description,
+      'Applied coursework across Data Structures, Object-Oriented Programming (C++), Database Management Systems, and Machine Learning Foundations.',
     ],
-    courseworkOrSkills: [
+    tags: [
       'Data Structures & Algorithms',
-      'Machine Learning Foundations',
-      'Database Management (SQL/NoSQL)',
-      'Operating Systems',
+      'Machine Learning',
+      'DBMS',
       'Probability & Statistics',
-      'Linear Algebra for ML',
+      'Linear Algebra',
     ],
   },
 ];
 
 export function TrajectorySection() {
-  const [activeNode, setActiveNode] = useState<string>('traj-1');
+  const [activeNode, setActiveNode] = useState<string>('exp-1');
 
   return (
-    <section id="trajectory" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-      {/* Anchor for legacy experience links */}
-      <div id="experience" className="absolute -top-24 left-0 pointer-events-none" />
+    <section id="experience" className="relative py-24 md:py-32 border-t border-white/[0.08] overflow-hidden">
+      <div id="trajectory" className="absolute -top-24 left-0 pointer-events-none" />
 
-      {/* Green/Cyan Ambient Glow */}
-      <div className="pointer-events-none absolute bottom-10 left-10 w-[450px] h-[450px] bg-gradient-to-tr from-[#00C48C]/15 to-[#00B8D9]/15 rounded-full blur-3xl -z-10" />
+      <div
+        className="pointer-events-none absolute bottom-10 left-10 w-[440px] h-[440px] bg-[#38D9FF]/[0.045] rounded-full blur-[140px] -z-10"
+        aria-hidden="true"
+      />
 
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-emerald-400/40 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300 font-mono text-xs uppercase tracking-wider mb-4 font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-ping" />
-            <span>Operational Timeline // Green-Cyan Track</span>
+      <Container size="wide">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex-1">
+            <SectionHeader
+              index="04"
+              tag="Experience & Education"
+              title="Academic & Industry Timeline"
+              subtitle="Track Record"
+              description="Verified internships, technical training, and ongoing B-Tech Computer Science & Engineering studies at NIST University."
+              className="mb-0 md:mb-0"
+            />
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold tracking-tight text-mc-text">
-            Academic & Industry <span className="font-serif italic font-normal text-gradient-rainbow">Trajectory</span>
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-mc-text-secondary max-w-2xl leading-relaxed">
-            A chronological timeline connecting academic rigor at NIST University with practical engineering in data science and aerospace telemetry.
-          </p>
-        </div>
 
-        {/* Action Link to Resume */}
-        <div className="self-start md:self-auto">
           <Link
             href="/resume"
-            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white dark:bg-mc-surface border border-mc-border hover:border-emerald-500 text-mc-text hover:text-emerald-800 dark:hover:text-emerald-400 font-mono text-xs tracking-wider uppercase transition-all duration-300 shadow-md font-bold"
+            className="inline-flex items-center gap-2.5 self-start md:self-auto px-5 py-3 rounded-full border border-white/15 bg-[#0D1118] hover:border-[#38D9FF] text-[#F5F7FA] hover:text-[#38D9FF] font-mono text-xs tracking-[0.14em] uppercase transition-all shrink-0"
+            data-cursor="pointer"
           >
-            <FileText className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-            <span>Open Vector Resume</span>
+            <FileText className="w-4 h-4 text-[#38D9FF]" />
+            <span>View Resume</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
-      </div>
 
-      {/* Main Timeline Grid */}
-      <div className="relative">
-        {/* Vertical line running through (desktop) */}
-        <div className="hidden lg:block absolute left-8 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#00C48C] via-[#00B8D9] to-[#3D5AFE]" />
+        <div className="relative">
+          {/* Vertical line on desktop */}
+          <div
+            className="hidden lg:block absolute left-7 top-6 bottom-6 w-[1px] bg-gradient-to-b from-[#38D9FF]/60 via-white/15 to-[#C7FF55]/50"
+            aria-hidden="true"
+          />
 
-        <div className="space-y-12">
-          {TRAJECTORY_DATA.map((node, index) => {
-            const isSelected = activeNode === node.id;
+          <div className="space-y-8">
+            {TIMELINE_DATA.map((node, index) => {
+              const isSelected = activeNode === node.id;
+              const isLime = node.accent === 'lime';
 
-            return (
-              <motion.div
-                key={node.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative flex flex-col lg:flex-row items-start gap-6 lg:gap-12"
-              >
-                {/* Timeline node icon with Green/Cyan glowing dots */}
-                <div className="hidden lg:flex shrink-0 w-16 h-16 rounded-2xl border border-mc-border bg-white dark:bg-mc-surface items-center justify-center relative z-10 shadow-lg group">
-                  {node.type === 'experience' && (
-                    <Briefcase className="w-6 h-6 text-[#00C48C] group-hover:scale-110 transition-transform" />
-                  )}
-                  {node.type === 'space' && (
-                    <Rocket className="w-6 h-6 text-[#00B8D9] group-hover:scale-110 transition-transform" />
-                  )}
-                  {node.type === 'education' && (
-                    <GraduationCap className="w-6 h-6 text-[#00C48C] group-hover:scale-110 transition-transform" />
-                  )}
-                  {/* Glowing Green/Cyan timeline dot */}
-                  <span
-                    className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-mc-surface shadow-xs"
-                    style={{ backgroundColor: node.dotColor }}
-                  />
-                </div>
-
-                {/* Content Panel */}
-                <div
-                  onClick={() => setActiveNode(node.id)}
-                  className={`w-full p-6 sm:p-8 rounded-3xl border transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? 'border-[#00C48C] bg-white dark:bg-mc-surface shadow-[0_16px_36px_-8px_rgba(0,196,140,0.22)]'
-                      : 'border-mc-border bg-white/80 dark:bg-mc-surface/80 hover:bg-white dark:hover:bg-mc-surface hover:border-[#00C48C]/50'
-                  }`}
+              return (
+                <motion.div
+                  key={node.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="relative flex flex-col lg:flex-row items-start gap-6 lg:gap-10"
                 >
-                  {/* Header Row */}
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-mc-border/60 pb-4 mb-5">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1.5">
+                  {/* Node Icon */}
+                  <div
+                    className={`hidden lg:flex shrink-0 w-14 h-14 rounded-2xl border items-center justify-center relative z-10 transition-colors ${
+                      isSelected
+                        ? 'border-[#38D9FF]/60 bg-[#0D1118] text-[#38D9FF]'
+                        : 'border-white/10 bg-[#080B10] text-[#9AA5B5]'
+                    }`}
+                  >
+                    {node.type === 'experience' && <Briefcase className="w-5 h-5" />}
+                    {node.type === 'training' && <Cpu className="w-5 h-5" />}
+                    {node.type === 'education' && <GraduationCap className="w-5 h-5 text-[#C7FF55]" />}
+                  </div>
+
+                  {/* Card */}
+                  <div
+                    onClick={() => setActiveNode(node.id)}
+                    className={`w-full p-6 sm:p-8 rounded-3xl border transition-all duration-300 cursor-pointer ${
+                      isSelected
+                        ? 'border-[#38D9FF]/45 bg-[#0D1118] shadow-[0_24px_48px_-18px_rgba(0,0,0,0.9),0_0_28px_-10px_rgba(56,217,255,0.2)]'
+                        : 'border-white/[0.08] bg-[#080B10] hover:border-white/20 hover:bg-[#0D1118]/70'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4 mb-5">
+                      <div>
                         <span
-                          className={`inline-block px-3 py-0.5 rounded-full font-mono text-[11px] font-bold border ${
-                            node.dotColor === '#00C48C'
-                              ? 'border-emerald-400/40 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300'
-                              : 'border-cyan-400/40 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-900 dark:text-cyan-300'
+                          className={`inline-block px-3 py-0.5 rounded-full font-mono text-[11px] font-semibold border mb-2 ${
+                            isLime
+                              ? 'border-[#C7FF55]/30 bg-[#C7FF55]/10 text-[#C7FF55]'
+                              : 'border-[#38D9FF]/30 bg-[#38D9FF]/10 text-[#38D9FF]'
                           }`}
                         >
                           {node.badge}
                         </span>
+                        <h3 className="text-xl sm:text-2xl font-heading font-semibold text-[#F5F7FA]">
+                          {node.roleOrDegree}
+                        </h3>
+                        <p className="text-sm font-mono text-[#38D9FF] mt-1">
+                          {node.institution}
+                        </p>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-heading font-bold text-mc-text">
-                        {node.roleOrDegree}
-                      </h3>
-                      <p className="text-sm font-mono text-emerald-800 dark:text-emerald-400 font-bold mt-1">
-                        {node.institution}
-                      </p>
+
+                      <div className="text-left sm:text-right font-mono text-xs text-[#9AA5B5] space-y-1.5">
+                        <div className="flex items-center sm:justify-end gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-[#38D9FF]" />
+                          <span>{node.period}</span>
+                        </div>
+                        <div className="flex items-center sm:justify-end gap-1.5 text-[#6C7787]">
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>{node.location}</span>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="text-left sm:text-right font-mono text-xs text-mc-text-secondary space-y-1">
-                      <div className="flex items-center sm:justify-end gap-1.5 font-medium">
-                        <Calendar className="w-3.5 h-3.5 text-mc-text-muted" />
-                        <span>{node.period}</span>
-                      </div>
-                      <div className="flex items-center sm:justify-end gap-1.5 text-mc-text-muted font-medium">
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>{node.location}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Summary paragraph */}
-                  <p className="text-sm sm:text-base text-mc-text-secondary leading-relaxed mb-5">
-                    {node.summary}
-                  </p>
-
-                  {/* Bullets */}
-                  <div className="space-y-2.5 mb-6">
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-mc-text-muted block">
-                      KEY DELIVERABLES & TECHNICAL SCOPE:
-                    </span>
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5 mb-5">
                       {node.bullets.map((bullet, i) => (
                         <li
                           key={i}
-                          className="flex items-start gap-3 text-xs sm:text-sm text-mc-text-secondary leading-relaxed"
+                          className="flex items-start gap-3 text-xs sm:text-sm text-[#9AA5B5] leading-relaxed"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#00C48C] mt-2 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#38D9FF] mt-2 shrink-0" />
                           <span>{bullet}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
 
-                  {/* Coursework or Skills Tags */}
-                  {node.courseworkOrSkills && (
-                    <div className="pt-4 border-t border-mc-border/50">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-mc-text-muted block mb-2.5">
-                        {node.type === 'education' ? 'CORE COURSEWORK:' : 'TECHNICAL FOCUS:'}
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {node.courseworkOrSkills.map((item) => (
-                          <span
-                            key={item}
-                            className="px-3 py-1 rounded-xl bg-mc-surface-elevated border border-mc-border font-mono text-xs text-mc-text font-medium"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="pt-4 border-t border-white/[0.07] flex flex-wrap gap-2">
+                      {node.tags.map((item) => (
+                        <span
+                          key={item}
+                          className="px-3 py-1 rounded-lg bg-[#030405] border border-white/[0.08] font-mono text-xs text-[#9AA5B5]"
+                        >
+                          {item}
+                        </span>
+                      ))}
                     </div>
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

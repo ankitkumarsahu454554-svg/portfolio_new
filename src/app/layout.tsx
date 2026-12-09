@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Bebas_Neue, Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { FloatingNavbar } from '@/components/layout/FloatingNavbar';
 import { Footer } from '@/components/layout/Footer';
@@ -8,8 +9,36 @@ import { ThemeProvider } from '@/components/layout/ThemeContext';
 import { ToastProvider } from '@/components/ui/Toast';
 import { Preloader } from '@/components/ui/Preloader';
 
+const bebasNeue = Bebas_Neue({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const inter = Inter({
+  weight: ['300', '400', '500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
-  themeColor: '#FFFDF8',
+  themeColor: '#030405',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -21,18 +50,18 @@ export const metadata: Metadata = {
     template: '%s | Ankit Kumar Sahu',
   },
   description:
-    'Personal portfolio and technical logs of Ankit Kumar Sahu, B-Tech CSE (Data Science) undergraduate at NIST University specializing in Applied Machine Learning, Healthcare AI, and Systems Architecture.',
+    'Portfolio of Ankit Kumar Sahu, B-Tech Computer Science & Engineering (Data Science) undergraduate at NIST University specializing in Artificial Intelligence, Machine Learning, and Software Development.',
   keywords: [
     'Ankit Kumar Sahu',
     'Computer Science',
     'Data Science',
-    'AI/ML',
+    'Artificial Intelligence',
+    'Machine Learning',
     'NIST University',
     'Software Engineering',
     'PyTorch',
     'FastAPI',
     'React',
-    'Machine Learning Engineering',
   ],
   authors: [{ name: 'Ankit Kumar Sahu' }],
   creator: 'Ankit Kumar Sahu',
@@ -74,37 +103,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-mc-bg text-mc-text antialiased selection:bg-[#FF3D81] selection:text-white relative">
+    <html
+      lang="en"
+      className={`dark ${bebasNeue.variable} ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-[#030405] text-[#F5F7FA] font-sans antialiased selection:bg-[#38D9FF] selection:text-[#030405] relative">
         <ThemeProvider>
           <ToastProvider>
             <SmoothScrollProvider>
-              {/* Soft Animated Pastel Aurora Mesh */}
-              <div className="aurora-bg" aria-hidden="true">
-                <div className="aurora-blob aurora-blob-1" />
-                <div className="aurora-blob aurora-blob-2" />
-                <div className="aurora-blob aurora-blob-3" />
-                <div className="aurora-blob aurora-blob-4" />
+              {/* Subtle 2100 Atmospheric Grid & Moving Light Fields */}
+              <div className="future-ambient" aria-hidden="true">
+                <div className="future-grid" />
+                <div className="future-light-field future-light-cyan" />
+                <div className="future-light-field future-light-lime" />
               </div>
 
-              {/* Cinematic Preloader (Session-cached, <1.2s) */}
+              {/* Refined Entrance Preloader (Session-cached) */}
               <Preloader />
 
-              {/* Interactive Magnetic & Morphing Cursor */}
+              {/* Interactive Desktop Cursor */}
               <CustomCursor />
 
-              {/* Floating Responsive Navbar */}
+              {/* Minimal 2100 Header & Full-Screen Overlay Navigation */}
               <FloatingNavbar />
 
-              <main className="relative min-h-screen">{children}</main>
+              <div className="relative min-h-screen">{children}</div>
 
               <Footer />
             </SmoothScrollProvider>

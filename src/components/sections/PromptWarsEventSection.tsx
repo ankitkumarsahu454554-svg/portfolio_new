@@ -4,8 +4,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
-  MapPin,
   Calendar,
   Users,
   Trophy,
@@ -16,8 +14,11 @@ import {
   Brain,
   Building,
   Award,
+  Sparkles,
 } from 'lucide-react';
 import { Lightbox, LightboxItem } from '@/components/ui/Lightbox';
+import { Container } from '@/components/ui/Container';
+import { SectionHeader } from '@/components/ui/SectionHeader';
 
 interface EventPhoto {
   src: string;
@@ -30,8 +31,6 @@ interface EventPhoto {
 interface EventData {
   id: string;
   eventNumber: string;
-  badgeTag: string;
-  badgeColorClass: string;
   title: string;
   highlightWord: string;
   subtitle: string;
@@ -41,7 +40,6 @@ interface EventData {
   paragraphs: string[];
   pillars: {
     icon: React.ReactNode;
-    colorClass: string;
     title: string;
     desc: string;
   }[];
@@ -51,38 +49,34 @@ interface EventData {
 const EVENTS: EventData[] = [
   {
     id: 'event-01',
-    eventNumber: 'EVENT 01',
-    badgeTag: 'Google for Developers • Bengaluru Campus',
-    badgeColorClass: 'border-cyan-300 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-900 dark:text-cyan-300',
+    eventNumber: '01',
     title: 'Prompt Wars: ',
     highlightWord: 'Build with AI',
-    subtitle: 'A milestone at Google’s Bengaluru Campus during my 2nd year of B.Tech CSE (Data Science), advancing computational prompt engineering and forging lifelong industry connections.',
+    subtitle:
+      'A milestone at Google’s Bengaluru Campus during my 2nd year of B.Tech CSE (Data Science), advancing prompt engineering and connecting with industry engineers.',
     venue: 'Google RMZ Infinity, Bengaluru',
     timeline: '2nd Year B.Tech CSE (Data Science)',
     achievement: 'National Finalist',
     paragraphs: [
-      'During the second year of my B.Tech CSE (Data Science) degree at NIST University, attending Prompt Wars at Google’s Bengaluru campus was one of the most defining learning milestones of my engineering journey.',
-      'Stepping inside Google’s offices, I participated in an intensive hackathon challenge designed to push the boundaries of computational prompt architectures, reasoning chains, and real-time LLM application development. It was where I learned the most practical aspects of modern generative AI workflows under strict time constraints.',
-      'Beyond the competition, it was an invaluable environment to connect with mentors and build lasting friendships with software engineers, startup builders, and fellow developers across the Indian IT industry.',
+      'During the second year of my B.Tech CSE (Data Science) degree at NIST University, attending Prompt Wars at Google’s Bengaluru campus was a defining technical milestone.',
+      'Inside Google’s offices, I participated in an intensive hackathon focused on computational prompt architectures, structured reasoning chains, and real-time LLM application engineering under strict time constraints.',
+      'Beyond the competition, it provided an invaluable opportunity to collaborate with mentors, software engineers, and fellow builders.',
     ],
     pillars: [
       {
-        icon: <Brain className="w-4 h-4" />,
-        colorClass: 'bg-pink-500/15 text-pink-700 dark:text-pink-300',
+        icon: <Brain className="w-4 h-4 text-[#38D9FF]" />,
         title: 'AI & Prompt Design',
-        desc: 'Structured few-shot chains & robust adversarial evaluation.',
+        desc: 'Structured few-shot chains and adversarial evaluation.',
       },
       {
-        icon: <Users className="w-4 h-4" />,
-        colorClass: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300',
-        title: 'IT Industry Network',
-        desc: 'Built strong friendships & mentorship ties across tech.',
+        icon: <Users className="w-4 h-4 text-[#38D9FF]" />,
+        title: 'Industry Network',
+        desc: 'Collaborated with engineers and mentors across tech.',
       },
       {
-        icon: <Zap className="w-4 h-4" />,
-        colorClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+        icon: <Zap className="w-4 h-4 text-[#C7FF55]" />,
         title: 'Rapid Prototyping',
-        desc: 'Ideated, built, and pitched an AI solution in a single day.',
+        desc: 'Ideated, built, and pitched an AI solution in one day.',
       },
     ],
     photos: [
@@ -90,59 +84,55 @@ const EVENTS: EventData[] = [
         src: '/events/google-prompt-wars/google-office-reception.jpg',
         alt: 'Ankit Kumar Sahu at Google Bengaluru Office Reception Desk',
         title: 'Google Bengaluru Campus',
-        tag: 'CAMPUS ARRIVAL',
-        caption: 'At Google Bengaluru Office (RMZ Infinity) for the Prompt Wars event during my 2nd year of B.Tech.',
+        tag: 'Campus Arrival',
+        caption: 'At Google Bengaluru Office (RMZ Infinity) for the Prompt Wars event.',
       },
       {
         src: '/events/google-prompt-wars/promptwars-banner.jpg',
         alt: 'Prompt Wars Banner - Build, pitch & win in one day',
         title: 'Prompt Wars Arena',
-        tag: 'EVENT STAGE',
-        caption: "Official Google for Developers stage banner: 'Build, pitch & win in one day' — Build with AI.",
+        tag: 'Event Stage',
+        caption: "Official Google for Developers stage banner: 'Build, pitch & win in one day'.",
       },
       {
         src: '/events/google-prompt-wars/google-guest-pass.jpg',
         alt: 'Official Google Guest Pass issued to Ankit Kumar Sahu',
-        title: 'Google Guest Security Badge',
-        tag: 'VERIFIED CREDENTIAL',
-        caption: 'Official Google Guest Pass issued to Ankit Kumar Sahu at the RMZ Infinity Bengaluru office.',
+        title: 'Google Guest Badge',
+        tag: 'Credential',
+        caption: 'Official Google Guest Pass issued at RMZ Infinity Bengaluru.',
       },
     ],
   },
   {
     id: 'event-02',
-    eventNumber: 'EVENT 02',
-    badgeTag: 'GDG Vizag & RTIH • 1st Rank Winners',
-    badgeColorClass: 'border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300',
+    eventNumber: '02',
     title: 'Prompt to Product: ',
     highlightWord: '1st Rank Champions',
-    subtitle: 'Secured 1st Place with our team in the generative AI product competition conducted by Google Developer Groups Vizag in collaboration with Ratan Tata Innovation Hub.',
+    subtitle:
+      'Secured 1st Place with our team in the generative AI product competition conducted by Google Developer Groups Vizag and Ratan Tata Innovation Hub.',
     venue: 'Ratan Tata Innovation Hub (RTIH), Visakhapatnam',
-    timeline: 'MSME RAMP Activity • Skill & Entrepreneurship',
-    achievement: '1st Place / 1st Rank Winners',
+    timeline: 'MSME RAMP Program',
+    achievement: '1st Place / 1st Rank',
     paragraphs: [
-      'Conducted by Google Developer Groups (GDG) Vizag in collaboration with the Ratan Tata Innovation Hub (RTIH), Visakhapatnam, the "Prompt to Product" MSME RAMP program challenged innovators to conceptualize, engineer, and ship a full product starting from prompt architectures using Google AI tools.',
-      'Collaborating closely with my group teammates, we developed an end-to-end working product that addressed real-world workflows, securing 1st Rank in the competitive workshop sprint.',
-      'From multi-modal prompt engineering to rapid front-to-back integration, our team learned all aspects of production AI product delivery and proudly presented our working solution before mentors and industry dignitaries at RTIH.',
+      'Conducted by Google Developer Groups (GDG) Vizag in collaboration with the Ratan Tata Innovation Hub (RTIH), Visakhapatnam, the Prompt to Product program challenged teams to engineer and ship a functional product using Google AI tools.',
+      'Working closely with teammates, we built an end-to-end working product addressing practical workflows and secured 1st Rank in the competition.',
+      'Our team presented the live solution to mentors and industry evaluators at RTIH.',
     ],
     pillars: [
       {
-        icon: <Trophy className="w-4 h-4" />,
-        colorClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
-        title: '1st Rank Champions',
-        desc: 'Ranked 1st place in the competitive workshop product sprint.',
+        icon: <Trophy className="w-4 h-4 text-[#C7FF55]" />,
+        title: '1st Rank',
+        desc: 'Ranked 1st place in the workshop product sprint.',
       },
       {
-        icon: <Sparkles className="w-4 h-4" />,
-        colorClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+        icon: <Sparkles className="w-4 h-4 text-[#38D9FF]" />,
         title: 'Google AI Tooling',
-        desc: 'Engineered a working software product from natural language prompts.',
+        desc: 'Built a working software product from structured prompts.',
       },
       {
-        icon: <Users className="w-4 h-4" />,
-        colorClass: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300',
-        title: 'Teamwork & Synergy',
-        desc: 'High-synergy teamwork, rapid ideation & stage presentation.',
+        icon: <Users className="w-4 h-4 text-[#38D9FF]" />,
+        title: 'Team Execution',
+        desc: 'Coordinated architecture, implementation, and live demo.',
       },
     ],
     photos: [
@@ -150,56 +140,53 @@ const EVENTS: EventData[] = [
         src: '/events/gdg-vizag-prompt-to-product/team-winners-stage.jpg',
         alt: 'Team receiving 1st Rank Certificates on Stage at RTIH',
         title: '1st Rank Award Ceremony',
-        tag: '1ST RANK WINNERS',
-        caption: 'Our team receiving 1st Place certificates from mentors and dignitaries at Ratan Tata Innovation Hub, Visakhapatnam.',
+        tag: '1st Rank',
+        caption: 'Receiving 1st Place certificates at Ratan Tata Innovation Hub, Visakhapatnam.',
       },
       {
         src: '/events/gdg-vizag-prompt-to-product/team-banner-group.jpg',
         alt: 'Team group photo at Prompt to Product Banner',
         title: 'Team Product Group',
-        tag: 'TEAM SPRINT',
-        caption: 'Our group teammates standing together in front of the Prompt to Product MSME RAMP banner at RTIH.',
+        tag: 'Team Sprint',
+        caption: 'Teammates at the Prompt to Product MSME RAMP banner at RTIH.',
       },
       {
         src: '/events/gdg-vizag-prompt-to-product/ratan-tata-mural.jpg',
         alt: 'Ankit at the Ratan Tata inspirational mural at RTIH',
         title: 'Ratan Tata Innovation Hub',
-        tag: 'INNOVATION HUB',
-        caption: 'At the inspirational Mr. Ratan Tata mural ("If you want to walk far, walk together") at RTIH Visakhapatnam.',
+        tag: 'Innovation Hub',
+        caption: 'At the Ratan Tata mural at RTIH Visakhapatnam.',
       },
       {
         src: '/events/gdg-vizag-prompt-to-product/prompt-to-product-ankit.jpg',
         alt: 'Ankit at the Prompt to Product event banner',
         title: 'Prompt to Product Sprint',
-        tag: 'GDG VIZAG',
-        caption: 'At the official event banner: Imagine it. Build it. Ship it.',
+        tag: 'GDG Vizag',
+        caption: 'At the official Prompt to Product event banner.',
       },
       {
         src: '/events/gdg-vizag-prompt-to-product/gdg-vizag-swag.jpg',
         alt: 'Google Developer Groups Vizag official smart bottle swag',
-        title: 'GDG Vizag Winner Swag',
-        tag: 'EVENT RECOGNITION',
-        caption: 'Official Google Developer Groups Vizag branded smart flask swag received at the event.',
+        title: 'GDG Vizag Recognition',
+        tag: 'Event Award',
+        caption: 'Official Google Developer Groups Vizag smart flask received at the event.',
       },
     ],
   },
 ];
 
-function EventShowcaseCard({ event, index }: { event: EventData; index: number }) {
+function EventShowcaseCard({ event }: { event: EventData }) {
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const currentPhoto = event.photos[activePhotoIndex];
 
-  // Auto-advance photos every 2.0 seconds silently in the background
   useEffect(() => {
     if (isPaused) return;
-
     const timer = setInterval(() => {
       setActivePhotoIndex((prev) => (prev + 1) % event.photos.length);
-    }, 2000);
-
+    }, 2400);
     return () => clearInterval(timer);
   }, [isPaused, event.photos.length]);
 
@@ -219,56 +206,52 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
   }));
 
   return (
-    <div className="relative rounded-3xl border border-mc-border bg-white/70 dark:bg-mc-surface/70 p-6 sm:p-10 shadow-xl backdrop-blur-xs">
-      {/* Event Header Bar with Number & Venue Metadata */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-mc-border">
+    <div className="relative rounded-3xl future-surface p-6 sm:p-10">
+      {/* Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/[0.08]">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-xs font-bold text-pink-700 dark:text-pink-300 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/50 border border-pink-200 dark:border-pink-800">
+          <span className="font-mono text-xs font-semibold text-[#38D9FF] px-3 py-1 rounded-full bg-[#38D9FF]/10 border border-[#38D9FF]/25">
             {event.eventNumber}
           </span>
-          <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-mc-text">
+          <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-[#F5F7FA]">
             {event.title}
-            <span className="font-serif italic font-normal text-gradient-rainbow">
-              {event.highlightWord}
-            </span>
+            <span className="text-[#38D9FF]">{event.highlightWord}</span>
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border font-mono text-xs font-bold ${event.badgeColorClass}`}>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#C7FF55]/30 bg-[#C7FF55]/10 font-mono text-xs text-[#C7FF55] font-semibold">
             <Award className="w-3.5 h-3.5" />
             <span>{event.achievement}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-mc-surface-elevated border border-mc-border font-mono text-xs text-mc-text font-semibold">
-            <Building className="w-3.5 h-3.5 text-[#00B8D9]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1118] border border-white/10 font-mono text-xs text-[#9AA5B5]">
+            <Building className="w-3.5 h-3.5 text-[#38D9FF]" />
             <span>{event.venue}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-mc-surface-elevated border border-mc-border font-mono text-xs text-mc-text font-semibold">
-            <Calendar className="w-3.5 h-3.5 text-[#FF3D81]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1118] border border-white/10 font-mono text-xs text-[#9AA5B5]">
+            <Calendar className="w-3.5 h-3.5 text-[#38D9FF]" />
             <span>{event.timeline}</span>
           </span>
         </div>
       </div>
 
-      {/* Split Grid: 2-Second Slider (Left) & Storytelling (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: 2-Second Animated Photo Carousel (6 cols) */}
+        {/* Carousel */}
         <div
           className="lg:col-span-6 relative"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="relative rounded-2xl border border-mc-border bg-white dark:bg-mc-surface p-3 shadow-lg overflow-hidden">
-            {/* Photo Window */}
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-xl bg-mc-surface-elevated">
+          <div className="relative rounded-2xl border border-white/10 bg-[#030405] p-2.5 overflow-hidden">
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#0D1118]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentPhoto.src}
-                  initial={{ opacity: 0, scale: 0.97 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.02 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative w-full h-full cursor-pointer group"
+                  exit={{ opacity: 0, scale: 1.01 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative w-full h-full cursor-pointer"
                   onClick={() => setLightboxOpen(true)}
                 >
                   <Image
@@ -276,16 +259,13 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
                     alt={currentPhoto.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 550px"
-                    priority
                     className="object-cover object-center"
                   />
 
-                  {/* Gradient Overlay for Top Tag & Bottom Caption */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030405]/90 via-transparent to-[#030405]/45" />
 
-                  {/* Top Tag & Expand Pill */}
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-md border border-white/20">
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#030405]/75 text-[#38D9FF] backdrop-blur-md border border-white/15">
                       {currentPhoto.tag}
                     </span>
 
@@ -294,7 +274,7 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
                         e.stopPropagation();
                         setLightboxOpen(true);
                       }}
-                      className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 text-white hover:bg-black/80 backdrop-blur-md border border-white/20 font-mono text-[10px] transition-all cursor-pointer"
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#030405]/75 text-[#F5F7FA] hover:text-[#38D9FF] backdrop-blur-md border border-white/15 font-mono text-[10px] transition-colors cursor-pointer"
                       aria-label="View Fullscreen"
                     >
                       <Maximize2 className="w-3 h-3" />
@@ -302,25 +282,23 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
                     </button>
                   </div>
 
-                  {/* Bottom Caption Overlay */}
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 text-white">
-                    <p className="font-heading text-base sm:text-lg font-bold leading-tight drop-shadow-sm">
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 text-[#F5F7FA]">
+                    <p className="font-heading text-base sm:text-lg font-semibold leading-tight">
                       {currentPhoto.title}
                     </p>
-                    <p className="font-sans text-xs text-white/90 mt-1 leading-snug drop-shadow-sm">
+                    <p className="font-sans text-xs text-[#9AA5B5] mt-1 leading-snug">
                       {currentPhoto.caption}
                     </p>
                   </div>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Left / Right Nav Arrows */}
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   handlePrevPhoto();
                 }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-md border border-white/20 transition-all cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#030405]/70 hover:bg-[#030405] text-[#F5F7FA] hover:text-[#38D9FF] backdrop-blur-md border border-white/15 transition-colors cursor-pointer"
                 aria-label="Previous Photo"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -331,14 +309,13 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
                   e.stopPropagation();
                   handleNextPhoto();
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-md border border-white/20 transition-all cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#030405]/70 hover:bg-[#030405] text-[#F5F7FA] hover:text-[#38D9FF] backdrop-blur-md border border-white/15 transition-colors cursor-pointer"
                 aria-label="Next Photo"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Silent Progress Indicator Bar (Clean, no text labels) */}
             <div className="mt-3 px-1 flex items-center gap-2">
               {event.photos.map((photo, pIdx) => {
                 const isActive = pIdx === activePhotoIndex;
@@ -346,7 +323,7 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
                   <button
                     key={photo.src}
                     onClick={() => setActivePhotoIndex(pIdx)}
-                    className="relative flex-1 h-1.5 rounded-full overflow-hidden bg-mc-border/80 cursor-pointer transition-all"
+                    className="relative flex-1 h-1 rounded-full overflow-hidden bg-white/10 cursor-pointer"
                     aria-label={`Photo ${pIdx + 1}`}
                   >
                     {isActive && (
@@ -354,8 +331,8 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
                         key={`prog-${event.id}-${activePhotoIndex}`}
                         initial={{ width: '0%' }}
                         animate={{ width: '100%' }}
-                        transition={{ duration: 2, ease: 'linear' }}
-                        className="h-full bg-gradient-to-r from-[#FF3D81] via-[#00B8D9] to-[#8B5CF6]"
+                        transition={{ duration: 2.4, ease: 'linear' }}
+                        className="h-full bg-[#38D9FF]"
                       />
                     )}
                   </button>
@@ -365,30 +342,31 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
           </div>
         </div>
 
-        {/* Right Column: Story & 3 Core Pillars (6 cols) */}
+        {/* Narrative & Pillars */}
         <div className="lg:col-span-6 space-y-5">
-          <p className="text-sm sm:text-base text-mc-text font-medium leading-relaxed">
+          <p className="text-sm sm:text-base text-[#F5F7FA] font-medium leading-relaxed">
             {event.subtitle}
           </p>
 
-          {/* Narrative Story */}
-          <div className="space-y-3 font-sans text-sm text-mc-text-secondary leading-relaxed">
+          <div className="space-y-3 font-sans text-sm text-[#9AA5B5] leading-relaxed">
             {event.paragraphs.map((p, pIdx) => (
               <p key={pIdx}>{p}</p>
             ))}
           </div>
 
-          {/* 3 Core Experience Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             {event.pillars.map((pillar, pilIdx) => (
-              <div key={pilIdx} className="p-3.5 rounded-2xl border border-mc-border bg-white dark:bg-mc-surface shadow-xs">
-                <div className={`flex h-7 w-7 items-center justify-center rounded-xl mb-2 ${pillar.colorClass}`}>
+              <div
+                key={pilIdx}
+                className="p-4 rounded-2xl border border-white/[0.08] bg-[#0D1118]"
+              >
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#030405] border border-white/10 mb-2.5">
                   {pillar.icon}
                 </div>
-                <h4 className="font-heading text-xs font-bold text-mc-text uppercase tracking-wide">
+                <h4 className="font-heading text-xs font-semibold text-[#F5F7FA] uppercase tracking-wide">
                   {pillar.title}
                 </h4>
-                <p className="font-sans text-[11px] text-mc-text-muted mt-1 leading-snug">
+                <p className="font-sans text-[11px] text-[#9AA5B5] mt-1 leading-snug">
                   {pillar.desc}
                 </p>
               </div>
@@ -397,7 +375,6 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
         </div>
       </div>
 
-      {/* Lightbox for this event */}
       <Lightbox
         items={lightboxItems}
         initialIndex={activePhotoIndex}
@@ -410,38 +387,27 @@ function EventShowcaseCard({ event, index }: { event: EventData; index: number }
 
 export function PromptWarsEventSection() {
   return (
-    <section id="events" className="relative py-24 sm:py-32 overflow-hidden border-t border-mc-border bg-mc-bg">
-      {/* Subtle Aurora Ambient Glow */}
-      <div className="pointer-events-none absolute top-1/3 -left-48 w-96 h-96 bg-gradient-to-tr from-[#00B8D9]/15 to-[#8B5CF6]/15 rounded-full blur-[120px] -z-10" />
-      <div className="pointer-events-none absolute bottom-1/4 -right-48 w-96 h-96 bg-gradient-to-br from-[#FF3D81]/15 to-[#FF8A00]/15 rounded-full blur-[120px] -z-10" />
+    <section id="events" className="relative py-24 md:py-32 border-t border-white/[0.08] overflow-hidden">
+      <div
+        className="pointer-events-none absolute top-1/3 -right-40 w-96 h-96 bg-[#38D9FF]/[0.05] rounded-full blur-[140px] -z-10"
+        aria-hidden="true"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-14 md:mb-18 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-pink-300 dark:border-pink-800 bg-pink-50 dark:bg-pink-950/40 text-pink-900 dark:text-pink-300 font-mono text-xs uppercase tracking-wider mb-4 font-bold">
-            <span className="w-2 h-2 rounded-full bg-pink-600 dark:bg-pink-400 animate-pulse" />
-            <span>Hackathons & Tech Milestones</span>
-          </div>
+      <Container size="wide">
+        <SectionHeader
+          index="05"
+          tag="Hackathons & Milestones"
+          title="Events & Recognition"
+          subtitle="Verified Highlights"
+          description="Applied generative AI competitions, team product sprints, and campus-to-industry collaboration."
+        />
 
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-mc-text leading-tight">
-            Events &{' '}
-            <span className="font-serif italic font-normal text-gradient-rainbow">
-              Achievements
-            </span>
-          </h2>
-
-          <p className="mt-4 text-base sm:text-lg text-mc-text-secondary leading-relaxed">
-            Hands-on generative AI innovation, award-winning team sprints, and community leadership across India&apos;s leading technology hubs.
-          </p>
-        </div>
-
-        {/* Events Stacked Sequentially ("under by under", no tab selection needed) */}
-        <div className="space-y-12 sm:space-y-16">
-          {EVENTS.map((event, index) => (
-            <EventShowcaseCard key={event.id} event={event} index={index} />
+        <div className="space-y-12">
+          {EVENTS.map((event) => (
+            <EventShowcaseCard key={event.id} event={event} />
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

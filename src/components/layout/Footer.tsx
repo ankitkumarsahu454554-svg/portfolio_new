@@ -9,7 +9,6 @@ import { ArrowUpRight, Mail, Phone, MapPin, ChevronUp } from 'lucide-react';
 export function Footer() {
   const pathname = usePathname();
 
-  // If on homepage or contact page, TelemetryContact already provides the full terminal footer
   if (pathname === '/' || pathname === '/contact') {
     return null;
   }
@@ -19,55 +18,56 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-mc-border bg-white/80 dark:bg-mc-surface/80 pt-16 pb-12 text-mc-text-secondary">
+    <footer className="relative border-t border-white/[0.08] bg-[#030405] pt-16 pb-12 text-[#9AA5B5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 pb-12 border-b border-mc-border">
-          {/* Identity & Background */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 pb-12 border-b border-white/[0.08]">
+          {/* Identity */}
           <div className="space-y-4 lg:col-span-5">
-            <div className="flex items-center gap-2">
-              <span className="font-heading text-xl font-bold tracking-tight text-mc-text">
+            <div className="flex items-center gap-2.5">
+              <span className="font-heading text-xl font-semibold tracking-tight text-[#F5F7FA]">
                 Ankit Kumar Sahu
               </span>
-              <span className="h-2 w-2 rounded-full bg-[#00C48C] animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C7FF55]" />
             </div>
 
-            <p className="max-w-md font-sans text-sm leading-relaxed text-mc-text-secondary">
+            <p className="max-w-md font-sans text-sm leading-relaxed text-[#9AA5B5]">
               Computer Science & Engineering (Data Science) undergraduate at{' '}
-              <strong className="text-mc-text font-bold">NIST University</strong>. Specializing in machine learning architectures, clinical healthcare AI models, and scalable systems.
+              <span className="text-[#F5F7FA] font-medium">NIST University</span>, focusing on
+              Artificial Intelligence, Machine Learning, and practical Software Development.
             </p>
 
-            <div className="pt-2 font-mono text-xs text-mc-text-muted space-y-1.5 font-medium">
-              <p className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 text-[#00C48C]" />
+            <div className="pt-2 font-mono text-xs text-[#9AA5B5] space-y-2">
+              <p className="flex items-center gap-2.5">
+                <MapPin className="h-3.5 w-3.5 text-[#38D9FF]" />
                 <span>{SITE_CONFIG.location}</span>
               </p>
-              <p className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-[#FF3D81]" />
+              <p className="flex items-center gap-2.5">
+                <Mail className="h-3.5 w-3.5 text-[#38D9FF]" />
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="text-mc-text hover:text-[#FF3D81] transition-colors"
+                  className="text-[#F5F7FA] hover:text-[#38D9FF] transition-colors"
                 >
                   {SITE_CONFIG.email}
                 </a>
               </p>
-              <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 text-[#00B8D9]" />
+              <p className="flex items-center gap-2.5">
+                <Phone className="h-3.5 w-3.5 text-[#38D9FF]" />
                 <span>{SITE_CONFIG.phone}</span>
               </p>
             </div>
           </div>
 
-          {/* Quick Navigation Links */}
+          {/* Navigation */}
           <div className="space-y-3 lg:col-span-3 lg:col-start-7">
-            <h4 className="font-mono text-xs tracking-widest text-mc-text uppercase font-bold">
-              NAVIGATION
+            <h4 className="font-mono text-[11px] tracking-[0.2em] text-[#F5F7FA] uppercase font-semibold">
+              Navigation
             </h4>
-            <ul className="space-y-2 font-mono text-xs">
+            <ul className="space-y-2.5 font-mono text-xs">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-mc-text-secondary transition-colors hover:text-[#FF3D81] font-medium"
+                    className="text-[#9AA5B5] transition-colors hover:text-[#38D9FF]"
                   >
                     {item.title}
                   </Link>
@@ -76,48 +76,48 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Connect & Professional Profiles */}
+          {/* Profiles */}
           <div className="space-y-3 lg:col-span-3">
-            <h4 className="font-mono text-xs tracking-widest text-mc-text uppercase font-bold">
-              PROFILES & CONNECT
+            <h4 className="font-mono text-[11px] tracking-[0.2em] text-[#F5F7FA] uppercase font-semibold">
+              Profiles
             </h4>
-            <ul className="space-y-2 font-mono text-xs">
+            <ul className="space-y-2.5 font-mono text-xs">
               {SOCIAL_LINKS.map((social) => (
                 <li key={social.label}>
                   <a
                     href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 text-mc-text-secondary transition-colors hover:text-[#8B5CF6] font-medium"
+                    target={social.href.startsWith('http') ? '_blank' : undefined}
+                    rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="group inline-flex items-center gap-1.5 text-[#9AA5B5] transition-colors hover:text-[#38D9FF]"
                   >
                     <span>{social.label}</span>
-                    <ArrowUpRight className="h-3 w-3 text-mc-text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#8B5CF6]" />
+                    <ArrowUpRight className="h-3 w-3 text-[#6C7787] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#38D9FF]" />
                   </a>
                 </li>
               ))}
             </ul>
 
             <div className="pt-3">
-              <Link
+              <a
                 href={SITE_CONFIG.resumePath}
                 download="Ankit_Kumar_Sahu_Resume.pdf"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FF3D81]/40 bg-gradient-to-r from-[#FF3D81]/15 to-[#8B5CF6]/15 px-4 py-2 font-mono text-xs text-[#FF3D81] dark:text-[#FF8A00] hover:bg-[#FF3D81] hover:text-white transition-all font-bold shadow-xs"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0D1118] px-4 py-2 font-mono text-xs text-[#F5F7FA] hover:border-[#38D9FF] hover:text-[#38D9FF] transition-all"
               >
                 <span>Download Resume PDF</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Credits & Copyright */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono text-xs text-mc-text-muted sm:flex-row sm:items-center">
-          <p>© 2026 Ankit Kumar Sahu. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <p>NIST University • B-Tech CSE (Data Science) • CGPA 8.75</p>
+        {/* Bottom Copyright */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono text-xs text-[#6C7787] sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Ankit Kumar Sahu. All rights reserved.</p>
+          <div className="flex items-center gap-5">
+            <span>NIST University • B-Tech CSE (Data Science)</span>
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1 text-[#FF3D81] hover:underline font-bold cursor-pointer"
+              className="inline-flex items-center gap-1 text-[#38D9FF] hover:text-[#C7FF55] transition-colors cursor-pointer"
             >
               <span>Top</span>
               <ChevronUp className="w-3.5 h-3.5" />

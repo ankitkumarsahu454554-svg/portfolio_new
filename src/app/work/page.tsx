@@ -5,7 +5,7 @@ import { ProjectsView } from '@/app/projects/ProjectsView';
 export const metadata: Metadata = {
   title: 'Projects | Ankit Kumar Sahu — AI/ML & Software Engineering',
   description:
-    'Technical projects by Ankit Kumar Sahu: Rare Disease Prediction AI (PyTorch), MediKiosk Medical OCR (FastAPI/React), SecureWipe Enterprise (NIST SP 800-88), and CanSat Telemetry.',
+    'Technical projects by Ankit Kumar Sahu: Rare Disease Prediction AI (PyTorch), MediKiosk Medical OCR (FastAPI/React), and SecureWipe Enterprise (NIST SP 800-88).',
 };
 
 export default function WorkPage() {

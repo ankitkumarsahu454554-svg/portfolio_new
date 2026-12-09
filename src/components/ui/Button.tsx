@@ -29,23 +29,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseClasses =
-      'group relative inline-flex items-center justify-center font-mono font-medium uppercase tracking-wider transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none select-none rounded-xl';
+      'group relative inline-flex items-center justify-center font-mono font-medium uppercase tracking-[0.14em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38D9FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030405] disabled:opacity-50 disabled:pointer-events-none select-none rounded-full';
 
     const sizeClasses = {
-      sm: 'text-xs px-3.5 py-1.5 gap-2',
-      md: 'text-xs md:text-sm px-5 py-2.5 gap-2.5',
-      lg: 'text-sm md:text-base px-6 py-3 gap-3',
+      sm: 'text-[11px] px-4 py-2 gap-2',
+      md: 'text-xs px-5 py-2.5 gap-2.5',
+      lg: 'text-xs sm:text-sm px-7 py-3.5 gap-3',
     };
 
     const variantClasses = {
       primary:
-        'bg-[#0F172A] text-white font-semibold hover:bg-slate-800 shadow-[0_4px_14px_rgba(15,23,42,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.25)] border border-[#0F172A] hover:-translate-y-0.5 active:translate-y-0',
+        'bg-[#38D9FF] text-[#030405] font-semibold hover:bg-[#5ce2ff] shadow-[0_0_24px_-4px_rgba(56,217,255,0.45)] hover:-translate-y-0.5 active:translate-y-0',
       secondary:
-        'bg-white text-slate-800 border border-slate-300 shadow-sm hover:border-slate-400 hover:bg-slate-50 hover:text-slate-950 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-[#0D1118] text-[#F5F7FA] border border-white/15 hover:border-[#38D9FF]/60 hover:text-[#38D9FF] hover:-translate-y-0.5 active:translate-y-0',
       ghost:
-        'bg-transparent text-slate-700 border border-slate-200/80 hover:border-slate-300 hover:text-slate-950 hover:bg-slate-100/70 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-transparent text-[#9AA5B5] border border-white/10 hover:border-white/25 hover:text-[#F5F7FA] hover:bg-white/[0.04]',
       terminal:
-        'bg-transparent text-slate-600 hover:text-sky-600 hover:tracking-widest font-mono border-b border-slate-300 hover:border-sky-600 px-1 py-1',
+        'bg-transparent text-[#9AA5B5] hover:text-[#38D9FF] border-b border-white/20 hover:border-[#38D9FF] rounded-none px-1 py-1',
     };
 
     const content = (
@@ -53,10 +53,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <span>{children}</span>
         {withArrow && (
           <ArrowUpRight
-            className={cn(
-              'h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
-              variant === 'primary' ? 'text-background' : 'text-current'
-            )}
+            className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
         )}
@@ -104,4 +101,3 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 
 Button.displayName = 'Button';
-

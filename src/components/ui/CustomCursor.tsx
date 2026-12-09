@@ -13,7 +13,7 @@ export function CustomCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const springConfig = { damping: 26, stiffness: 320, mass: 0.25 };
+  const springConfig = { damping: 28, stiffness: 360, mass: 0.22 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
@@ -67,39 +67,37 @@ export function CustomCursor() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" aria-hidden="true">
-      {/* Outer Spring Follower Ring with Rainbow Accent */}
       <motion.div
-        className="fixed top-0 left-0 flex items-center justify-center rounded-full border-2 select-none"
+        className="fixed top-0 left-0 flex items-center justify-center rounded-full border select-none backdrop-blur-[1px]"
         style={{
           x: smoothX,
           y: smoothY,
           translateX: '-50%',
           translateY: '-50%',
-          boxShadow: isExpanded ? '0 0 16px rgba(255, 61, 129, 0.35)' : 'none',
+          boxShadow: isExpanded ? '0 0 20px rgba(56, 217, 255, 0.25)' : 'none',
         }}
         animate={{
-          width: labelText ? 58 : isExpanded ? 42 : 24,
-          height: labelText ? 58 : isExpanded ? 42 : 24,
-          borderColor: isExpanded ? '#FF3D81' : 'rgba(139, 92, 246, 0.4)',
+          width: labelText ? 54 : isExpanded ? 38 : 22,
+          height: labelText ? 54 : isExpanded ? 38 : 22,
+          borderColor: isExpanded ? '#38D9FF' : 'rgba(245, 247, 250, 0.24)',
           backgroundColor: labelText
-            ? '#FF3D81'
+            ? 'rgba(56, 217, 255, 0.14)'
             : isExpanded
-            ? 'rgba(255, 61, 129, 0.08)'
+            ? 'rgba(56, 217, 255, 0.06)'
             : 'transparent',
           opacity: isVisible ? 1 : 0,
         }}
-        transition={{ type: 'spring', damping: 22, stiffness: 320 }}
+        transition={{ type: 'spring', damping: 24, stiffness: 340 }}
       >
         {labelText && (
-          <span className="font-mono text-[9px] font-bold tracking-widest text-white uppercase">
+          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] text-[#38D9FF] uppercase">
             {labelText}
           </span>
         )}
       </motion.div>
 
-      {/* Pinpoint Core Dot with Vibrant Coral Glow */}
       <motion.div
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#FF3D81] shadow-[0_0_8px_#FF3D81]"
+        className="fixed top-0 left-0 h-1 w-1 rounded-full bg-[#38D9FF] shadow-[0_0_8px_#38D9FF]"
         style={{
           x: mouseX,
           y: mouseY,

@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, Filter, Sparkles, Layers, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Github, Filter } from 'lucide-react';
 import { PROJECTS, EngineeringProject } from '@/lib/constants';
 import { ProjectCaseStudyModal } from '@/components/sections/ProjectCaseStudyModal';
 
@@ -18,177 +19,201 @@ export function ProjectsView() {
       : PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="pt-28 pb-24 md:pt-36 md:pb-32 bg-mc-bg text-mc-text min-h-screen">
+    <main className="pt-28 pb-24 md:pt-36 md:pb-32 bg-[#030405] text-[#F5F7FA] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#00B8D9]/30 bg-[#00B8D9]/10 text-[#00B8D9] font-mono text-xs uppercase tracking-wider mb-4 font-bold">
-            <span className="w-2 h-2 rounded-full bg-[#00B8D9] animate-pulse" />
-            <span>Systems & ML Architecture Archive // Cyan-Blue Sector</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#38D9FF]/30 bg-[#38D9FF]/10 text-[#38D9FF] font-mono text-[11px] uppercase tracking-[0.18em] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C7FF55]" />
+            <span>Projects Archive</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight text-mc-text">
-            Engineering <span className="font-serif italic font-normal text-[#00B8D9]">Artifacts</span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-semibold tracking-tight text-[#F5F7FA]">
+            Engineering <span className="text-[#38D9FF]">Projects</span>
           </h1>
 
-          <p className="mt-3 text-base sm:text-lg text-mc-text-secondary max-w-2xl leading-relaxed">
-            A documented index of machine learning models, clinical healthcare intake architectures, and cryptographic data sanitization utilities built by Ankit Kumar Sahu.
+          <p className="mt-3 text-base sm:text-lg text-[#9AA5B5] max-w-2xl leading-relaxed">
+            Machine learning models, clinical healthcare software, and cryptographic data sanitization systems built by Ankit Kumar Sahu.
           </p>
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mc-border pb-6 mb-12">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6 mb-12">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-2 flex items-center gap-1.5 font-mono text-xs text-mc-text-muted font-bold">
-              <Filter className="h-3.5 w-3.5 text-[#00B8D9]" />
-              <span>FILTER:</span>
+            <span className="mr-2 flex items-center gap-1.5 font-mono text-xs text-[#6C7787] uppercase tracking-wider">
+              <Filter className="h-3.5 w-3.5 text-[#38D9FF]" />
+              <span>Filter:</span>
             </span>
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                className={`rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-gradient-to-r from-[#00B8D9] to-[#3D5AFE] text-white font-bold shadow-md shadow-[#00B8D9]/25'
-                    : 'border border-mc-border bg-white dark:bg-mc-surface text-mc-text-secondary hover:text-mc-text hover:border-[#00B8D9]'
+                    ? 'bg-[#38D9FF] text-[#030405] font-semibold'
+                    : 'border border-white/10 bg-[#080B10] text-[#9AA5B5] hover:text-[#F5F7FA] hover:border-[#38D9FF]/40'
                 }`}
+                data-cursor="pointer"
               >
                 {cat}
               </button>
             ))}
           </div>
 
-          <span className="font-mono text-xs text-mc-text-muted font-semibold">
-            SHOWING {filteredProjects.length} OF {PROJECTS.length} SYSTEMS
+          <span className="font-mono text-xs text-[#6C7787]">
+            Showing {filteredProjects.length} of {PROJECTS.length}
           </span>
         </div>
 
         {/* Projects List */}
         <div className="space-y-8">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, idx) => (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="group relative rounded-3xl border border-mc-border bg-white dark:bg-mc-surface p-6 sm:p-8 hover:border-[#00B8D9] transition-all duration-300 shadow-md hover:shadow-[0_16px_36px_-8px_rgba(0,184,217,0.22)]"
-              >
-                <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 border-b border-mc-border/60 pb-6 mb-6">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-                      <span className="px-3 py-0.5 rounded-full text-xs font-mono font-bold border border-[#00B8D9]/40 bg-[#00B8D9]/10 text-[#00B8D9]">
-                        {project.category}
-                      </span>
-                      {project.metrics && (
-                        <span className="font-mono text-xs text-[#FF8A00] font-bold">
-                          ★ {project.metrics}
+            {filteredProjects.map((project, idx) => {
+              const coverImage = project.images?.[0];
+
+              return (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.3, delay: idx * 0.05 }}
+                  className="group relative rounded-3xl future-surface p-6 sm:p-8"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 border-b border-white/[0.08] pb-6 mb-6">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+                        <span className="px-3 py-0.5 rounded-full text-xs font-mono font-semibold border border-[#38D9FF]/30 bg-[#38D9FF]/10 text-[#38D9FF]">
+                          {project.category}
                         </span>
+                        {project.metrics && (
+                          <span className="font-mono text-xs text-[#C7FF55]">
+                            {project.metrics}
+                          </span>
+                        )}
+                      </div>
+
+                      <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#F5F7FA] group-hover:text-[#38D9FF] transition-colors">
+                        {project.title}
+                      </h2>
+                      <p className="font-sans text-sm text-[#9AA5B5] mt-1.5 max-w-2xl">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <button
+                        onClick={() => setActiveModalProject(project)}
+                        className="px-5 py-2.5 rounded-full bg-[#38D9FF] text-[#030405] font-mono text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#5ce2ff] transition-colors cursor-pointer"
+                        data-cursor="view"
+                      >
+                        Case Study
+                      </button>
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2.5 rounded-full border border-white/15 bg-[#0D1118] hover:border-[#38D9FF] hover:text-[#38D9FF] text-[#F5F7FA] transition-colors"
+                          title="View GitHub Repository"
+                          aria-label={`GitHub repository for ${project.title}`}
+                          data-cursor="open"
+                        >
+                          <Github className="w-4 h-4" />
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2.5 rounded-full border border-white/15 bg-[#0D1118] hover:border-[#C7FF55] hover:text-[#C7FF55] text-[#F5F7FA] transition-colors"
+                          title="Open Live Demo"
+                          aria-label={`Live demo for ${project.title}`}
+                          data-cursor="open"
+                        >
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
                       )}
                     </div>
-
-                    <h2 className="text-2xl sm:text-3xl font-heading font-bold text-mc-text group-hover:text-[#00B8D9] transition-colors">
-                      {project.title}
-                    </h2>
-                    <p className="font-mono text-xs text-[#00B8D9] font-medium mt-1">
-                      {project.summary}
-                    </p>
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      onClick={() => setActiveModalProject(project)}
-                      className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00B8D9] to-[#3D5AFE] text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-95 transition-all shadow-md shadow-[#00B8D9]/20 cursor-pointer"
-                    >
-                      Case Study
-                    </button>
-
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-full border border-mc-border bg-mc-surface-elevated hover:border-[#00B8D9] hover:text-[#00B8D9] text-mc-text transition-colors"
-                        title="View GitHub Repository"
+                  {/* Schematic Preview + Breakdown */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    {coverImage && (
+                      <div
+                        onClick={() => setActiveModalProject(project)}
+                        className="lg:col-span-4 relative aspect-[16/9] rounded-2xl border border-white/[0.08] bg-[#030405] overflow-hidden cursor-pointer"
+                        data-cursor="view"
                       >
-                        <Github className="w-4 h-4" />
-                      </a>
+                        <Image
+                          src={coverImage.src}
+                          alt={coverImage.alt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 400px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
                     )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-full border border-mc-border bg-mc-surface-elevated hover:border-[#00B8D9] hover:text-[#00B8D9] text-mc-text transition-colors"
-                        title="Open Live Demonstration"
-                      >
-                        <ArrowUpRight className="w-4 h-4 text-[#FF3D81]" />
-                      </a>
-                    )}
-                  </div>
-                </div>
 
-                {/* Problem, Solution & Contribution breakdown */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
-                  <div className="lg:col-span-7 space-y-4">
-                    <div>
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-mc-text-muted block mb-1">
-                        PROBLEM STATEMENT:
-                      </span>
-                      <p className="text-xs sm:text-sm text-mc-text-secondary leading-relaxed">
-                        {project.problem}
-                      </p>
+                    <div className="lg:col-span-4 space-y-4">
+                      <div>
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C7FF55] block mb-1">
+                          Problem Statement
+                        </span>
+                        <p className="text-xs sm:text-sm text-[#9AA5B5] leading-relaxed">
+                          {project.problem}
+                        </p>
+                      </div>
+
+                      <div>
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38D9FF] block mb-1">
+                          Solution
+                        </span>
+                        <p className="text-xs sm:text-sm text-[#9AA5B5] leading-relaxed">
+                          {project.solution}
+                        </p>
+                      </div>
                     </div>
 
-                    <div>
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#00B8D9] block mb-1">
-                        ENGINEERED SOLUTION:
+                    <div className="lg:col-span-4 bg-[#0D1118] border border-white/[0.08] rounded-2xl p-5 space-y-3">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F7FA] block">
+                        Contributions
                       </span>
-                      <p className="text-xs sm:text-sm text-mc-text-secondary leading-relaxed">
-                        {project.solution}
+                      <p className="text-xs text-[#9AA5B5] leading-relaxed">
+                        {project.contribution}
                       </p>
-                    </div>
-                  </div>
 
-                  <div className="lg:col-span-5 bg-mc-surface-elevated border border-mc-border/80 rounded-2xl p-5 space-y-3">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF8A00] block">
-                      KEY CONTRIBUTIONS:
-                    </span>
-                    <p className="text-xs text-mc-text-secondary leading-relaxed">
-                      {project.contribution}
-                    </p>
-
-                    <div className="pt-2 border-t border-mc-border/40">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-mc-text-muted block mb-2 font-bold">
-                        TECHNOLOGIES:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-0.5 rounded-lg bg-white dark:bg-mc-surface border border-mc-border font-mono text-[11px] text-mc-text font-medium"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                      <div className="pt-3 border-t border-white/[0.08]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6C7787] block mb-2">
+                          Technologies
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-2.5 py-0.5 rounded-lg bg-[#030405] border border-white/[0.08] font-mono text-[11px] text-[#F5F7FA]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
         </div>
       </div>
 
-      {/* Case Study Modal */}
       <ProjectCaseStudyModal
         project={activeModalProject}
         onClose={() => setActiveModalProject(null)}
       />
-    </div>
+    </main>
   );
 }

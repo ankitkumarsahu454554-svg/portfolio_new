@@ -1,93 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* =========================================================================
-   VIBRANT RAINBOW DESIGN SYSTEM TOKENS
-   Default: Joyful, bright warm white (#FFFDF8) with soft pastel aurora
-   Dark Mode: Deep rich indigo / purple (#14102E to #1E1B4B)
+   FUTURE 2100 DESIGN SYSTEM TOKENS
+   Predominantly deep black (#030405) with surgical electric cyan (#38D9FF)
+   and selective lime (#C7FF55) highlights.
    ========================================================================= */
 
-:root {
-  --font-space-grotesk: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-instrument-serif: 'Instrument Serif', Georgia, serif;
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
-
-  /* RAINBOW PALETTE TOKENS */
-  --rainbow-pink: #FF3D81;
-  --rainbow-orange: #FF8A00;
-  --rainbow-yellow: #FFC700;
-  --rainbow-green: #00C48C;
-  --rainbow-cyan: #00B8D9;
-  --rainbow-blue: #3D5AFE;
-  --rainbow-violet: #8B5CF6;
-
-  /* SIGNATURE GRADIENTS */
-  --gradient-rainbow: linear-gradient(90deg, #FF3D81, #FF8A00, #FFC700, #00C48C, #00B8D9, #3D5AFE, #8B5CF6);
-  --gradient-rainbow-conic: conic-gradient(from 0deg, #FF3D81, #FF8A00, #FFC700, #00C48C, #00B8D9, #3D5AFE, #8B5CF6, #FF3D81);
-
-  /* DEFAULT LIGHT THEME (WARM WHITE CANVAS) */
-  --bg-primary: #FFFDF8;
-  --bg-secondary: #F9F5EC;
-  --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #FFF9F2;
-  --bg-glass: rgba(255, 255, 255, 0.92);
-
-  --text-primary: #1B1A2E;
-  --text-secondary: #4A4768;
-  --text-muted: #6E6A8A;
-  --text-subtle: #9F9BBF;
-
-  --accent-cyan: #00B8D9;
-  --accent-amber: #FF8A00;
-
-  --border-subtle: rgba(27, 26, 46, 0.08);
-  --border-medium: rgba(27, 26, 46, 0.16);
-  --border-highlight: rgba(255, 61, 129, 0.4);
-
-  --card-shadow: 0 14px 34px -10px rgba(74, 71, 104, 0.08), 0 4px 12px -2px rgba(74, 71, 104, 0.04);
-}
-
-/* VIBRANT DEEP INDIGO / PURPLE DARK THEME */
+:root,
 .dark {
-  --bg-primary: #14102E;
-  --bg-secondary: #1E1B4B;
-  --bg-surface: #221D54;
-  --bg-surface-elevated: #2C266B;
-  --bg-glass: rgba(30, 27, 75, 0.9);
+  --bg-primary: #030405;
+  --bg-secondary: #080B10;
+  --bg-surface: #0D1118;
+  --bg-surface-elevated: #121822;
+  --bg-glass: rgba(8, 11, 16, 0.82);
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #E0DCFF;
-  --text-muted: #A39DD8;
-  --text-subtle: #6D67A4;
+  --text-primary: #F5F7FA;
+  --text-secondary: #9AA5B5;
+  --text-muted: #6C7787;
+  --text-subtle: #475263;
 
-  --accent-cyan: #00F0FF;
-  --accent-amber: #FFC700;
+  --accent-cyan: #38D9FF;
+  --accent-lime: #C7FF55;
 
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --border-medium: rgba(255, 255, 255, 0.22);
-  --border-highlight: rgba(255, 61, 129, 0.6);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-highlight: rgba(56, 217, 255, 0.45);
 
-  --card-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.4), 0 0 25px -4px rgba(139, 92, 246, 0.2);
+  --card-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* Rainbow Keyboard Focus Outline */
 *:focus-visible {
-  outline: 3px solid #FF3D81 !important;
+  outline: 2px solid #38D9FF !important;
   outline-offset: 3px !important;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 html {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: #030405;
+  color: #F5F7FA;
+  color-scheme: dark;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -96,37 +53,36 @@ html {
 
 body {
   overflow-x: hidden;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: #030405;
+  color: #F5F7FA;
   min-height: 100vh;
-  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Rainbow Selection Highlight */
 ::selection {
-  background-color: #FF3D81;
-  color: #FFFFFF;
+  background-color: #38D9FF;
+  color: #030405;
 }
 
-/* Smooth Colorful Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: #030405;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #FF3D81, #FF8A00, #00C48C, #00B8D9, #8B5CF6);
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 217, 255, 0.55);
 }
 
 /* =========================================================================
-   SOFT PASTEL AURORA / MESH BACKGROUND
-   Drifting pastel meshes (pink, peach, mint, sky, lavender)
-   Transform / opacity animation only
+   SUBTLE 2100 ATMOSPHERIC FIELD & GEOMETRIC GRID
+   Nearly invisible engineered backdrop that never overpowers content.
    ========================================================================= */
 
-.aurora-bg {
+.future-ambient {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -134,142 +90,107 @@ body {
   pointer-events: none;
   z-index: -10;
   overflow: hidden;
+  background-color: #030405;
 }
 
-.aurora-blob {
+.future-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 100%);
+}
+
+.future-light-field {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.45;
-  will-change: transform;
-  animation: auroraDrift 18s ease-in-out infinite alternate;
+  filter: blur(130px);
+  will-change: transform, opacity;
+  animation: lightDrift 26s ease-in-out infinite alternate;
 }
 
-.dark .aurora-blob {
-  opacity: 0.25;
+.future-light-cyan {
+  top: -15%;
+  left: 30%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(circle, rgba(56, 217, 255, 0.09) 0%, rgba(56, 217, 255, 0.02) 55%, transparent 100%);
 }
 
-.aurora-blob-1 {
-  top: -10%;
-  left: 10%;
-  width: 50vw;
-  height: 50vw;
-  max-width: 600px;
-  max-height: 600px;
-  background: radial-gradient(circle, rgba(255, 61, 129, 0.4) 0%, rgba(255, 138, 0, 0.2) 70%, transparent 100%);
-  animation-duration: 22s;
-}
-
-.aurora-blob-2 {
-  top: 30%;
-  right: -5%;
-  width: 45vw;
-  height: 45vw;
-  max-width: 550px;
-  max-height: 550px;
-  background: radial-gradient(circle, rgba(0, 184, 217, 0.35) 0%, rgba(0, 196, 140, 0.2) 70%, transparent 100%);
-  animation-duration: 26s;
-  animation-delay: -5s;
-}
-
-.aurora-blob-3 {
-  bottom: 5%;
-  left: 15%;
-  width: 55vw;
-  height: 55vw;
-  max-width: 650px;
-  max-height: 650px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.35) 0%, rgba(255, 61, 129, 0.2) 70%, transparent 100%);
-  animation-duration: 30s;
+.future-light-lime {
+  bottom: -10%;
+  right: 10%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: radial-gradient(circle, rgba(199, 255, 85, 0.045) 0%, rgba(56, 217, 255, 0.02) 60%, transparent 100%);
+  animation-duration: 32s;
   animation-delay: -10s;
 }
 
-.aurora-blob-4 {
-  top: 60%;
-  right: 25%;
-  width: 40vw;
-  height: 40vw;
-  max-width: 480px;
-  max-height: 480px;
-  background: radial-gradient(circle, rgba(255, 199, 0, 0.3) 0%, rgba(255, 61, 129, 0.2) 70%, transparent 100%);
-  animation-duration: 24s;
-  animation-delay: -7s;
-}
-
-@keyframes auroraDrift {
+@keyframes lightDrift {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
   }
   50% {
-    transform: translate(5vw, 6vh) scale(1.08);
+    transform: translate3d(3vw, 4vh, 0) scale(1.06);
+    opacity: 1;
   }
   100% {
-    transform: translate(-4vw, -4vh) scale(0.95);
+    transform: translate3d(-3vw, -2vh, 0) scale(0.96);
+    opacity: 0.8;
   }
 }
 
 /* =========================================================================
-   VIBRANT UI HELPERS & CARDS
+   2100 INTERFACE SURFACES & MICRO-INTERACTIONS
    ========================================================================= */
 
-/* Signature Rainbow Gradient Text (for large display headings only) */
-.text-gradient-rainbow {
-  background: var(--gradient-rainbow);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Clean White Vibrant Card */
-.vibrant-card {
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 1.5rem;
+.future-surface {
+  background-color: #080B10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: var(--card-shadow);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.vibrant-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-highlight);
+.future-surface:hover {
+  background-color: #0D1118;
+  border-color: rgba(56, 217, 255, 0.35);
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.9), 0 0 36px -12px rgba(56, 217, 255, 0.16);
 }
 
-/* Rotating Conic Rainbow Border */
-.conic-rainbow-border {
-  position: relative;
-  border-radius: 1.75rem;
-  padding: 3px;
-  background: var(--gradient-rainbow-conic);
-  animation: rotateConic 14s linear infinite;
+.future-elevated {
+  background-color: #0D1118;
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-@keyframes rotateConic {
-  0% {
-    filter: hue-rotate(0deg);
-  }
-  100% {
-    filter: hue-rotate(360deg);
-  }
-}
-
-/* Editorial Serif Emphasis */
-.font-serif-italic {
-  font-family: var(--font-instrument-serif);
-  font-style: italic;
-  font-weight: 400;
-}
-
-/* Section divider with rainbow gradient */
-.rainbow-divider {
-  height: 2px;
+.hairline-divider {
+  height: 1px;
   width: 100%;
-  background: var(--gradient-rainbow);
-  opacity: 0.35;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(56, 217, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.12) 80%,
+    transparent 100%
+  );
 }
 
 /* =========================================================================
    ACCESSIBILITY: PREFERS-REDUCED-MOTION
    ========================================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -280,14 +201,7 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .aurora-blob {
-    animation: none !important;
-  }
-
-  .conic-rainbow-border {
-    animation: none !important;
-  }
-
+  .future-light-field,
   .animate-marquee,
   .animate-marquee-reverse {
     animation: none !important;

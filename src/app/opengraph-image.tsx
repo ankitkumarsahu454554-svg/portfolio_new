@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
 
-export const alt = 'Ankit Kumar Sahu — Mission Control Portfolio';
+export const alt = 'Ankit Kumar Sahu — Portfolio';
 export const size = {
   width: 1200,
   height: 630,
@@ -19,80 +19,66 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#040711',
+          backgroundColor: '#030405',
           padding: '60px 80px',
           fontFamily: 'sans-serif',
           position: 'relative',
         }}
       >
-        {/* Subtle grid pattern border */}
         <div
           style={{
             position: 'absolute',
-            top: 20,
-            left: 20,
-            right: 20,
-            bottom: 20,
-            border: '1px solid rgba(0, 240, 255, 0.25)',
+            top: 24,
+            left: 24,
+            right: 24,
+            bottom: 24,
+            border: '1px solid rgba(56, 217, 255, 0.25)',
             borderRadius: '24px',
-            pointerEvents: 'none',
           }}
         />
 
-        {/* Header Telemetry */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div
-              style={{
-                width: '12px',
-                height: '12px',
-                borderRadius: '50%',
-                backgroundColor: '#00F0FF',
-              }}
-            />
-            <span
-              style={{
-                color: '#00F0FF',
-                fontSize: '16px',
-                fontWeight: 600,
-                letterSpacing: '2px',
-                textTransform: 'uppercase',
-              }}
-            >
-              MISSION CONTROL // SECTOR 01
-            </span>
-          </div>
+          <span
+            style={{
+              color: '#38D9FF',
+              fontSize: '15px',
+              fontWeight: 600,
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+            }}
+          >
+            COMPUTER SCIENCE &amp; ENGINEERING
+          </span>
 
           <span
             style={{
-              color: '#8493A8',
+              color: '#9AA5B5',
               fontSize: '14px',
               letterSpacing: '1px',
               textTransform: 'uppercase',
             }}
           >
-            NIST UNIVERSITY • B-TECH CSE [DATA SCIENCE]
+            NIST UNIVERSITY • DATA SCIENCE
           </span>
         </div>
 
-        {/* Central Identity Callout */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h1
             style={{
-              color: '#F8FAFC',
+              color: '#F5F7FA',
               fontSize: '64px',
-              fontWeight: 800,
+              fontWeight: 700,
               margin: 0,
               lineHeight: 1.1,
               letterSpacing: '-1px',
             }}
           >
-            Ankit Kumar <span style={{ color: '#00F0FF' }}>Sahu</span>
+            Ankit Kumar <span style={{ color: '#38D9FF' }}>Sahu</span>
           </h1>
 
           <p
             style={{
-              color: '#CBD5E1',
+              color: '#9AA5B5',
               fontSize: '26px',
               margin: 0,
               fontWeight: 400,
@@ -100,11 +86,10 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            Data Science & Applied Machine Learning • Predictive Healthcare AI • CanSat Aerospace Telemetry
+            Artificial Intelligence, Machine Learning &amp; Software Development
           </p>
         </div>
 
-        {/* Bottom Metrics Bar */}
         <div
           style={{
             display: 'flex',
@@ -116,35 +101,26 @@ export default async function Image() {
         >
           <div style={{ display: 'flex', gap: '48px' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#8493A8', fontSize: '13px', textTransform: 'uppercase' }}>
+              <span style={{ color: '#9AA5B5', fontSize: '13px', textTransform: 'uppercase' }}>
                 ACADEMIC STANDING
               </span>
-              <span style={{ color: '#00F0FF', fontSize: '28px', fontWeight: 700 }}>
+              <span style={{ color: '#38D9FF', fontSize: '26px', fontWeight: 700 }}>
                 8.75 / 10 CGPA
               </span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#8493A8', fontSize: '13px', textTransform: 'uppercase' }}>
+              <span style={{ color: '#9AA5B5', fontSize: '13px', textTransform: 'uppercase' }}>
                 RECOGNITION
               </span>
-              <span style={{ color: '#F59E0B', fontSize: '28px', fontWeight: 700 }}>
-                Google Prompt Wars Finalist
-              </span>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ color: '#8493A8', fontSize: '13px', textTransform: 'uppercase' }}>
-                EXPERIENCE
-              </span>
-              <span style={{ color: '#F8FAFC', fontSize: '28px', fontWeight: 700 }}>
-                Unified Mentor & India Space Lab
+              <span style={{ color: '#C7FF55', fontSize: '26px', fontWeight: 700 }}>
+                Prompt to Product 1st Rank
               </span>
             </div>
           </div>
 
-          <span style={{ color: '#00F0FF', fontSize: '16px', fontWeight: 600 }}>
-            ankitsahu.dev
+          <span style={{ color: '#38D9FF', fontSize: '16px', fontWeight: 600 }}>
+            Ankit Kumar Sahu
           </span>
         </div>
       </div>
@@ -154,4 +130,3 @@ export default async function Image() {
     }
   );
 }
-
