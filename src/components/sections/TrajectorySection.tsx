@@ -10,6 +10,8 @@ import {
   MapPin,
   FileText,
   ChevronRight,
+  FileCheck2,
+  ArrowUpRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -27,6 +29,9 @@ interface TimelineNode {
   period: string;
   badge: string;
   accent: 'red' | 'yellow';
+  certificateUrl?: string;
+  secondaryDocUrl?: string;
+  secondaryDocLabel?: string;
   bullets: string[];
   tags: string[];
 }
@@ -51,8 +56,11 @@ const TIMELINE_DATA: TimelineNode[] = [
     institution: EXPERIENCE_DATA[1].organization,
     location: EXPERIENCE_DATA[1].location,
     period: EXPERIENCE_DATA[1].duration,
-    badge: 'Technical Training',
+    badge: 'Technical Training • ISL-885059',
     accent: 'yellow',
+    certificateUrl: '/certificates/india-space-lab-certificate.pdf',
+    secondaryDocUrl: '/certificates/india-space-lab-completion-letter.pdf',
+    secondaryDocLabel: 'Completion Letter',
     bullets: EXPERIENCE_DATA[1].highlights,
     tags: ['Sensor Telemetry', 'GIS Remote Sensing', 'Embedded Systems'],
   },
@@ -186,7 +194,35 @@ export function TrajectorySection() {
                         </p>
                       </div>
 
-                      <div className="text-left sm:text-right font-mono text-xs text-[#74645C] space-y-1.5 font-medium">
+                      <div className="text-left sm:text-right font-mono text-xs text-[#74645C] space-y-2 font-medium">
+                        {node.certificateUrl && (
+                          <div className="flex flex-wrap sm:justify-end items-center gap-2">
+                            {node.secondaryDocUrl && node.secondaryDocLabel && (
+                              <a
+                                href={node.secondaryDocUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full border border-[#F0DFD3] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#342923] hover:border-[#FF6500] hover:text-[#F12D36] transition-colors"
+                                data-cursor="open"
+                              >
+                                <FileText className="w-3 h-3 text-[#FF6500]" />
+                                <span>{node.secondaryDocLabel}</span>
+                                <ArrowUpRight className="w-3 h-3" />
+                              </a>
+                            )}
+                            <a
+                              href={node.certificateUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-full border border-[#F12D36]/30 bg-[#FFE1D2] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F12D36] hover:bg-[#F12D36] hover:text-white transition-colors"
+                              data-cursor="open"
+                            >
+                              <FileCheck2 className="w-3 h-3" />
+                              <span>Certificate</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </a>
+                          </div>
+                        )}
                         <div className="flex items-center sm:justify-end gap-1.5">
                           <Calendar className="w-3.5 h-3.5 text-[#F12D36]" />
                           <span>{node.period}</span>

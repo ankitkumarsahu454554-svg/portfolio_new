@@ -15,6 +15,8 @@ import {
   Building,
   Award,
   Sparkles,
+  FileCheck2,
+  ArrowUpRight,
 } from 'lucide-react';
 import { Lightbox, LightboxItem } from '@/components/ui/Lightbox';
 import { Container } from '@/components/ui/Container';
@@ -36,6 +38,7 @@ interface EventData {
   venue: string;
   timeline: string;
   achievement: string;
+  certificateUrl?: string;
   paragraphs: string[];
   pillars: {
     icon: React.ReactNode;
@@ -54,8 +57,9 @@ const EVENTS: EventData[] = [
     subtitle:
       'A milestone at Google’s Bengaluru Campus during my 2nd year of B.Tech CSE (Data Science), advancing prompt engineering and connecting with industry engineers.',
     venue: 'Google RMZ Infinity, Bengaluru',
-    timeline: '2nd Year B.Tech CSE (Data Science)',
+    timeline: '13 Jul 2026 • 2nd Year CSE',
     achievement: 'National Finalist',
+    certificateUrl: '/certificates/google-prompt-wars.pdf',
     paragraphs: [
       'During the second year of my B.Tech CSE (Data Science) degree at NIST University, attending Prompt Wars at Google’s Bengaluru campus was a defining technical milestone.',
       'Inside Google’s offices, I participated in an intensive hackathon focused on computational prompt architectures, structured reasoning chains, and real-time LLM application engineering under strict time constraints.',
@@ -230,6 +234,19 @@ function EventShowcaseCard({ event }: { event: EventData }) {
             <Calendar className="w-3.5 h-3.5 text-[#FF8A00]" />
             <span>{event.timeline}</span>
           </span>
+          {event.certificateUrl && (
+            <a
+              href={event.certificateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white font-mono text-xs font-bold uppercase tracking-wider shadow-xs hover:opacity-95 transition-opacity"
+              data-cursor="open"
+            >
+              <FileCheck2 className="w-3.5 h-3.5" />
+              <span>Certificate</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
       </div>
 

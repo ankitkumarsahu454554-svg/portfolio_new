@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Award, ShieldCheck } from 'lucide-react';
+import { Award, ShieldCheck, ArrowUpRight, FileCheck2 } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
@@ -10,6 +11,7 @@ import { ACHIEVEMENTS } from '@/lib/constants';
 
 /**
  * Verified Achievements & Honors section alternating warm peach, yellow, and pure-white cards.
+ * Each card with a verified credential marks "Certificate" cleanly at the top-right end.
  */
 export function AchievementsSection() {
   return (
@@ -52,7 +54,7 @@ export function AchievementsSection() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] ${
+                        className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] min-w-0 ${
                           isTopAward ? 'text-[#F12D36]' : 'text-[#74645C]'
                         }`}
                       >
@@ -61,16 +63,53 @@ export function AchievementsSection() {
                         ) : (
                           <ShieldCheck className="h-4 w-4 text-[#FF6500] shrink-0" />
                         )}
-                        <span className="line-clamp-1">{ach.organization}</span>
+                        <span className="truncate">{ach.organization}</span>
                       </span>
-                      <span className="rounded-full bg-[#FFF2E8] px-2 py-0.5 font-mono text-[10px] font-bold text-[#F12D36]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
+
+                      {ach.certificateUrl ? (
+                        <a
+                          href={ach.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View certificate for ${ach.title}`}
+                          className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#F12D36]/30 bg-[#FFE1D2] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#F12D36] hover:bg-[#F12D36] hover:text-white transition-colors"
+                          data-cursor="open"
+                        >
+                          <FileCheck2 className="h-3 w-3" />
+                          <span>Certificate</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      ) : (
+                        <span className="shrink-0 rounded-full bg-[#FFF2E8] px-2 py-0.5 font-mono text-[10px] font-bold text-[#F12D36]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      )}
                     </div>
 
-                    <h3 className="font-heading text-lg font-bold text-[#342923] leading-snug">
-                      {ach.title}
-                    </h3>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-heading text-lg font-bold text-[#342923] leading-snug">
+                        {ach.title}
+                      </h3>
+
+                      {ach.badgeImageUrl && (
+                        <a
+                          href={ach.certificateUrl || ach.badgeImageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0 relative h-11 w-11 rounded-xl border border-[#F0DFD3] bg-white overflow-hidden shadow-xs hover:scale-105 transition-transform"
+                          title="Verified Digital Badge"
+                          data-cursor="open"
+                        >
+                          <Image
+                            src={ach.badgeImageUrl}
+                            alt={`${ach.title} Verified Badge`}
+                            fill
+                            sizes="44px"
+                            className="object-contain p-0.5"
+                          />
+                        </a>
+                      )}
+                    </div>
 
                     <p className="font-sans text-xs sm:text-sm text-[#74645C] leading-relaxed">
                       {ach.description}

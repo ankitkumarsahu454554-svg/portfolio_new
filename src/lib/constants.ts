@@ -31,7 +31,7 @@ export const SITE_CONFIG = {
   email: 'ankitkumarsahu488526@gmail.com',
   phone: '+91 7847950588',
   resumePath: '/documents/my-resume.pdf',
-  profileImagePath: '/images/profile.png',
+  profileImagePath: '/images/profile.jpg',
   github: 'https://github.com/ankitkumarsahu454554-svg',
   linkedin: 'https://linkedin.com/in/ankit-kumar-sahu-b9117a35b/',
 };
@@ -254,7 +254,15 @@ export const EXPERIENCE_DATA = [
   },
 ];
 
-export const ACHIEVEMENTS = [
+export interface AchievementItem {
+  title: string;
+  organization: string;
+  description: string;
+  certificateUrl?: string;
+  badgeImageUrl?: string;
+}
+
+export const ACHIEVEMENTS: AchievementItem[] = [
   {
     title: 'Prompt to Product (GDG Vizag & RTIH) — 1st Rank Champion',
     organization: 'Google Developer Groups Vizag & Ratan Tata Innovation Hub',
@@ -265,25 +273,43 @@ export const ACHIEVEMENTS = [
     title: 'Prompt Wars: Bengaluru (AI Hackathon) — Finalist',
     organization: 'Google for Developers',
     description:
-      'Recognized for advanced prompt engineering, computational problem-solving, and LLM application design.',
+      'Recognized at Google RMZ Infinity Bengaluru (13 Jul 2026) for prompt engineering and deploying a working AI prototype (ID: 2026H2S07PWBLR-P00064).',
+    certificateUrl: '/certificates/google-prompt-wars.pdf',
+  },
+  {
+    title: 'Project Viksit Bharat 2026 | National Innovation Hackathon',
+    organization: 'Frontend Arena · Unstop',
+    description:
+      'Completed Stage 1 — Ideation & Solution Design (48 Hours) as Team The Kaizen Krew representing NIST University.',
+    certificateUrl: '/certificates/project-viksit-bharat-2026.pdf',
+  },
+  {
+    title: 'International Space Science Olympiad — Pinnacle Excellence 2026',
+    organization: 'SRMIST Chennai · Unstop',
+    description:
+      'Participated in the International Space Science Olympiad during Pinnacle Excellence Conclave 2026 organized by SRM Institute of Science and Technology.',
+    certificateUrl: '/certificates/srmist-space-science-olympiad-2026.jpg',
+  },
+  {
+    title: 'Artificial Intelligence & Machine Learning Certification',
+    organization: 'Internshala Trainings',
+    description:
+      'Completed a 6-week certified training program on AI & ML blocks, tools, frameworks, and neural models (Apr 26, 2026 · ID: g13zdpids0y).',
+    certificateUrl: '/certificates/internshala-ai-ml.pdf',
+  },
+  {
+    title: 'Data Science Essentials with Python',
+    organization: 'Cisco Networking Academy',
+    description:
+      'Earned student-level verified credential in Python DataFrames, cleaning, Matplotlib visualization, linear regression, and hypothesis testing (Jun 23, 2026 · ID: cd98a4ce-c870-4bfb-a299-63ae1b87bbfb).',
+    certificateUrl: '/certificates/cisco-data-science-python.pdf',
+    badgeImageUrl: '/certificates/cisco-data-science-badge.png',
   },
   {
     title: 'Academic Excellence (CGPA: 8.75 / 10)',
     organization: 'NIST University',
     description:
       'Consistently maintained top academic ranking in Computer Science & Engineering (Data Science).',
-  },
-  {
-    title: 'Artificial Intelligence & Machine Learning Certification',
-    organization: 'Internshala Trainings',
-    description:
-      'Comprehensive training in machine learning algorithms, deep neural networks, and model evaluation.',
-  },
-  {
-    title: 'Data Science Essentials with Python',
-    organization: 'Cisco Networking Academy',
-    description:
-      'Foundational data science certification in Python programming, statistical analysis, and data manipulation.',
   },
   {
     title: 'Data Analytics using Python with Power BI and Tableau',

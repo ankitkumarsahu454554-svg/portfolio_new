@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/profile.png',
+        url: '/images/profile.jpg',
         width: 1200,
         height: 1600,
         alt: 'Ankit Kumar Sahu — Portrait',
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     title: 'Ankit Kumar Sahu | Computer Science & Engineering (Data Science)',
     description:
       'Computer Science & Engineering student at NIST University (8.75 CGPA) specializing in Data Science, AI & Machine Learning, and Software Development.',
-    images: ['/images/profile.png'],
+    images: ['/images/profile.jpg'],
   },
 };
 
