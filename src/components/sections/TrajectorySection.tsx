@@ -122,12 +122,12 @@ export function TrajectorySection() {
           </div>
 
           <Link
-            href="/resume"
+            href="/cv"
             className="inline-flex items-center gap-2.5 self-start md:self-auto px-5 py-3 rounded-full border border-[#F0DFD3] bg-[#FFF9F5] hover:border-[#F12D36] text-[#342923] hover:text-[#F12D36] font-mono text-xs font-bold tracking-[0.14em] uppercase transition-all shrink-0 shadow-sm"
             data-cursor="pointer"
           >
             <FileText className="w-4 h-4 text-[#F12D36]" />
-            <span>Open Resume</span>
+            <span>Open CV</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>

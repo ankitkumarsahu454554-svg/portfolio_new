@@ -73,12 +73,12 @@ export function AboutView() {
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
-                href="/resume"
+                href="/cv"
                 className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white font-mono text-xs font-bold uppercase tracking-[0.16em] shadow-[0_12px_28px_rgba(241,45,54,0.25)] transition-all hover:opacity-95"
                 data-cursor="pointer"
               >
                 <Download className="w-4 h-4" />
-                <span>View Resume</span>
+                <span>View CV</span>
               </Link>
               <Link
                 href="/contact"

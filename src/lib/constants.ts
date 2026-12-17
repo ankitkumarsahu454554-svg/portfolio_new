@@ -8,7 +8,7 @@ export const NAV_ITEMS: NavItem[] = [
   { title: 'About', href: '/about' },
   { title: 'Projects', href: '/projects' },
   { title: 'Experience', href: '/experience' },
-  { title: 'Resume', href: '/resume' },
+  { title: 'CV', href: '/cv' },
   { title: 'Contact', href: '/contact' },
 ];
 

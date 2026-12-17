@@ -11,7 +11,7 @@ import { Magnetic } from '@/components/ui/Magnetic';
 const HEADER_LINKS = [
   { title: 'Projects', href: '/projects' },
   { title: 'About', href: '/about' },
-  { title: 'Resume', href: '/resume' },
+  { title: 'CV', href: '/cv' },
   { title: 'Contact', href: '/contact' },
 ];
 
@@ -114,7 +114,7 @@ export function FloatingNavbar() {
             <span>ANKIT KUMAR SAHU</span>
           </Link>
 
-          {/* Right: Projects, About, Resume, Contact */}
+          {/* Right: Projects, About, CV, Contact */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-6"
@@ -122,7 +122,8 @@ export function FloatingNavbar() {
             {HEADER_LINKS.map((link) => {
               const isActive =
                 pathname === link.href ||
-                (link.href === '/projects' && pathname === '/work');
+                (link.href === '/projects' && pathname === '/work') ||
+                (link.href === '/cv' && pathname === '/resume');
 
               return (
                 <Link
@@ -149,14 +150,14 @@ export function FloatingNavbar() {
           {/* Compact Right Links on Tablet/Mobile */}
           <div className="flex lg:hidden items-center gap-2 sm:gap-3">
             <Link
-              href="/resume"
+              href="/cv"
               className={`font-mono text-[11px] font-bold tracking-[0.1em] uppercase px-3 py-1.5 rounded-full border transition-colors ${
-                pathname === '/resume'
+                pathname === '/cv' || pathname === '/resume'
                   ? 'border-[#F12D36] bg-[#F12D36] text-white'
                   : 'border-[#F0DFD3] bg-white text-[#342923] hover:border-[#FF6500]'
               }`}
             >
-              Resume
+              CV
             </Link>
             <Link
               href="/contact"
@@ -224,7 +225,8 @@ export function FloatingNavbar() {
                     item.href === '/'
                       ? pathname === '/'
                       : pathname === item.href ||
-                        (item.href === '/projects' && pathname === '/work');
+                        (item.href === '/projects' && pathname === '/work') ||
+                        (item.href === '/cv' && pathname === '/resume');
 
                   return (
                     <motion.li

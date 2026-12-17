@@ -399,11 +399,11 @@ export function Hero() {
 
               <Magnetic strength={0.22}>
                 <Link
-                  href="/resume"
+                  href="/cv"
                   className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#FF6500] bg-white px-6 py-3 font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#342923] transition-all duration-300 hover:bg-[#FFD43B] hover:border-[#FF6500] hover:-translate-y-0.5"
                 >
                   <FileText className="h-4 w-4 text-[#F12D36]" />
-                  <span>VIEW RESUME</span>
+                  <span>VIEW CV</span>
                 </Link>
               </Magnetic>
             </motion.div>

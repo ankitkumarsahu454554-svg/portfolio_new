@@ -178,12 +178,12 @@ export function TelemetryContact() {
             </div>
           </div>
 
-          {/* GitHub, LinkedIn & Resume Card */}
+          {/* GitHub, LinkedIn & CV Card */}
           <div className="rounded-3xl bg-white border-2 border-[#FFF2E8] p-7 text-[#342923] shadow-[0_20px_50px_rgba(52,41,35,0.16)] flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#F12D36] flex items-center gap-2 mb-5">
                 <Github className="w-4 h-4" />
-                Profiles &amp; Resume
+                Profiles &amp; CV
               </span>
 
               <div className="space-y-3">
@@ -230,7 +230,7 @@ export function TelemetryContact() {
                 </a>
 
                 <Link
-                  href="/resume"
+                  href="/cv"
                   className="group flex items-center justify-between rounded-2xl border border-[#FF8A00]/60 bg-[#FFD43B] p-4 hover:bg-[#FF8A00] hover:text-white transition-colors"
                   data-cursor="pointer"
                 >
@@ -238,7 +238,7 @@ export function TelemetryContact() {
                     <FileText className="h-5 w-5 text-[#F12D36] group-hover:text-white transition-colors" />
                     <div>
                       <span className="font-heading text-sm font-bold block">
-                        Resume PDF
+                        CV PDF
                       </span>
                       <span className="font-mono text-[11px] opacity-80">
                         View or download CV
