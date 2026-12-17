@@ -30,6 +30,7 @@ interface TimelineNode {
   badge: string;
   accent: 'red' | 'yellow';
   certificateUrl?: string;
+  certificateLabel?: string;
   secondaryDocUrl?: string;
   secondaryDocLabel?: string;
   bullets: string[];
@@ -44,8 +45,10 @@ const TIMELINE_DATA: TimelineNode[] = [
     institution: EXPERIENCE_DATA[0].organization,
     location: EXPERIENCE_DATA[0].location,
     period: EXPERIENCE_DATA[0].duration,
-    badge: 'Industry Internship',
+    badge: 'Industry Internship • UMID300926111651',
     accent: 'red',
+    certificateUrl: '/certificates/unified-mentor-offer-letter.pdf',
+    certificateLabel: 'Offer Letter',
     bullets: EXPERIENCE_DATA[0].highlights,
     tags: ['Python', 'Scikit-learn', 'Feature Engineering', 'EDA', 'Supervised ML'],
   },
@@ -218,7 +221,7 @@ export function TrajectorySection() {
                               data-cursor="open"
                             >
                               <FileCheck2 className="w-3 h-3" />
-                              <span>Certificate</span>
+                              <span>{node.certificateLabel || 'Certificate'}</span>
                               <ArrowUpRight className="w-3 h-3" />
                             </a>
                           </div>
