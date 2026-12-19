@@ -12,6 +12,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { EngineeringProject } from '@/lib/constants';
+import { ResearchPaperSubsection } from './ResearchPaperSubsection';
 
 interface CaseStudyModalProps {
   project: EngineeringProject | null;
@@ -201,15 +202,6 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#FF6500]/25 bg-[#FFE1D2]/70 p-5 space-y-1.5">
-              <span className="font-mono text-[11px] font-bold text-[#342923] tracking-[0.16em] uppercase block">
-                My Contributions
-              </span>
-              <p className="font-sans text-xs sm:text-sm text-[#342923] leading-relaxed">
-                {project.contribution}
-              </p>
-            </div>
-
             {project.metrics && (
               <div className="rounded-2xl border border-[#FF8A00]/50 bg-[#FFD43B]/65 p-4 font-mono text-xs text-[#342923] flex items-start gap-3">
                 <ShieldCheck className="h-5 w-5 flex-shrink-0 text-[#F12D36] mt-0.5" />
@@ -220,6 +212,15 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
                   <span className="font-normal">{project.metrics}</span>
                 </div>
               </div>
+            )}
+
+            {project.researchPaper && (
+              <ResearchPaperSubsection
+                title={project.researchPaper.title}
+                status={project.researchPaper.status}
+                variant="surface"
+                animateOnMount
+              />
             )}
 
             <div className="space-y-2 pt-1">

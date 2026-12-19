@@ -9,6 +9,7 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { PROJECTS, EngineeringProject } from '@/lib/constants';
 import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
+import { ResearchPaperSubsection } from './ResearchPaperSubsection';
 
 /**
  * Pure-white Projects showcase using alternating vibrant red-orange, warm peach, and bright yellow cards.
@@ -227,6 +228,21 @@ export function ProjectsShowcase() {
                       </div>
                     </div>
                   </div>
+
+                  {project.researchPaper && (
+                    <div
+                      className={`mt-6 pt-5 border-t ${
+                        isFeaturedWide ? 'border-white/25' : 'border-[#F0DFD3]'
+                      }`}
+                    >
+                      <ResearchPaperSubsection
+                        title={project.researchPaper.title}
+                        status={project.researchPaper.status}
+                        variant={isFeaturedWide ? 'on-gradient' : 'surface'}
+                        compact
+                      />
+                    </div>
+                  )}
                 </article>
               </motion.div>
             );

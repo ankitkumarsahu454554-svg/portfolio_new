@@ -44,9 +44,12 @@ export interface EngineeringProject {
   summary: string;
   problem: string;
   solution: string;
-  contribution: string;
   technologies: string[];
   metrics?: string;
+  researchPaper?: {
+    title: string;
+    status: string;
+  };
   githubUrl: string;
   liveUrl?: string;
   featured: boolean;
@@ -72,10 +75,13 @@ export const PROJECTS: EngineeringProject[] = [
       'Diagnosing rare genetic diseases is notoriously protracted because symptoms are heterogeneous and overlap across thousands of rare disorders, often leading to years of diagnostic delay.',
     solution:
       'Engineered an end-to-end deep learning architecture utilizing HPO ontological representations to compute semantic similarity between patient symptoms and rare disease profiles, ranking high-probability candidate diagnoses.',
-    contribution:
-      'Designed neural ranking models in PyTorch, structured HPO hierarchical embeddings, and benchmarked predictive accuracy using Top-K accuracy and Mean Reciprocal Rank (MRR).',
     technologies: ['Python', 'PyTorch', 'HPO Phenotype Ontology', 'Scikit-learn', 'NumPy', 'Pandas'],
     metrics: 'Evaluated with Top-K accuracy & Mean Reciprocal Rank (MRR) benchmarks', // TODO: Candidate to provide published benchmark %
+    researchPaper: {
+      title:
+        'Beyond Neural Ranking: An Integrated Phenotype and Genetic Evidence Framework for Rare Disease Candidate Prioritization',
+      status: 'WORKING TO BE PUBLISHED',
+    },
     githubUrl: 'https://github.com/ankitkumarsahu454554-svg',
     featured: true,
     folderPath: '/projects/rare-disease-prediction-ai/',
@@ -108,8 +114,6 @@ export const PROJECTS: EngineeringProject[] = [
       'Hospital outpatient departments face severe congestion, long registration queues, and regional language barriers that delay clinical intake and degrade triage efficiency.',
     solution:
       'Developed a full-stack automated kiosk enabling patient symptom intake, automated clinical paperwork extraction via Optical Character Recognition (OCR), and real-time priority scoring for clinical staff.',
-    contribution:
-      'Engineered multilingual voice/text ingestion pipelines, integrated OCR extraction for medical documents, developed the FastAPI backend, and designed the physician triage dashboard in React.',
     technologies: ['React', 'FastAPI', 'Python', 'PostgreSQL', 'Tesseract OCR', 'Tailwind CSS'],
     metrics: 'End-to-end automated clinical triage with priority case flagging',
     githubUrl: 'https://github.com/ankitkumarsahu454554-svg',
@@ -144,8 +148,6 @@ export const PROJECTS: EngineeringProject[] = [
       'Decommissioned enterprise storage media often retain recoverable confidential data when wiped with standard formatting, posing data leakage and non-compliance vulnerabilities.',
     solution:
       'Architected a native disk sanitization utility implementing NIST SP 800-88 Clear and Purge overwrite patterns, with multi-device concurrent wiping, cryptographic verification, and tamper-evident audit logs.',
-    contribution:
-      'Developed native device discovery and low-level block overwrite routines in Go and Rust, designed the Electron management console, and implemented cryptographic hash verification for audit records.',
     technologies: ['Go', 'Rust', 'Electron', 'TypeScript', 'NIST SP 800-88 Guidelines'],
     metrics: 'Compliant with NIST SP 800-88 sanitization verification standards',
     githubUrl: 'https://github.com/ankitkumarsahu454554-svg',

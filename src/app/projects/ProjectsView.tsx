@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Github, Filter } from 'lucide-react';
 import { PROJECTS, EngineeringProject } from '@/lib/constants';
 import { ProjectCaseStudyModal } from '@/components/sections/ProjectCaseStudyModal';
+import { ResearchPaperSubsection } from '@/components/sections/ResearchPaperSubsection';
 
 const CATEGORIES = [
   'All Categories',
@@ -161,48 +162,45 @@ export function ProjectsView() {
                       {coverImage && (
                         <div
                           onClick={() => setActiveModalProject(project)}
-                          className="lg:col-span-4 relative aspect-[16/9] rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden cursor-pointer shadow-xs"
+                          className="lg:col-span-5 relative aspect-[16/9] rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden cursor-pointer shadow-xs"
                           data-cursor="view"
                         >
                           <Image
                             src={coverImage.src}
                             alt={coverImage.alt}
                             fill
-                            sizes="(max-width: 1024px) 100vw, 400px"
+                            sizes="(max-width: 1024px) 100vw, 520px"
                             className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
                         </div>
                       )}
 
-                      <div className="lg:col-span-4 space-y-4">
-                        <div className="rounded-2xl bg-white border border-[#F0DFD3] p-4">
-                          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#F12D36] block mb-1">
-                            Real-World Problem
-                          </span>
-                          <p className="text-xs sm:text-sm text-[#74645C] leading-relaxed">
-                            {project.problem}
-                          </p>
+                      <div
+                        className={`${
+                          coverImage ? 'lg:col-span-7' : 'lg:col-span-12'
+                        } flex flex-col gap-4`}
+                      >
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="rounded-2xl bg-white border border-[#F0DFD3] p-4">
+                            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#F12D36] block mb-1">
+                              Real-World Problem
+                            </span>
+                            <p className="text-xs sm:text-sm text-[#74645C] leading-relaxed">
+                              {project.problem}
+                            </p>
+                          </div>
+
+                          <div className="rounded-2xl bg-white border border-[#F0DFD3] p-4">
+                            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FF6500] block mb-1">
+                              Solution
+                            </span>
+                            <p className="text-xs sm:text-sm text-[#74645C] leading-relaxed">
+                              {project.solution}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="rounded-2xl bg-white border border-[#F0DFD3] p-4">
-                          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FF6500] block mb-1">
-                            Solution
-                          </span>
-                          <p className="text-xs sm:text-sm text-[#74645C] leading-relaxed">
-                            {project.solution}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="lg:col-span-4 bg-white border border-[#F0DFD3] rounded-2xl p-5 space-y-3">
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#F12D36] block">
-                          My Contribution
-                        </span>
-                        <p className="text-xs text-[#74645C] leading-relaxed">
-                          {project.contribution}
-                        </p>
-
-                        <div className="pt-3 border-t border-[#F0DFD3]">
+                        <div className="bg-white border border-[#F0DFD3] rounded-2xl p-4">
                           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#74645C] block mb-2">
                             Technologies Used
                           </span>
@@ -219,6 +217,16 @@ export function ProjectsView() {
                         </div>
                       </div>
                     </div>
+
+                    {project.researchPaper && (
+                      <div className="mt-6 pt-6 border-t border-[#F0DFD3]">
+                        <ResearchPaperSubsection
+                          title={project.researchPaper.title}
+                          status={project.researchPaper.status}
+                          variant="surface"
+                        />
+                      </div>
+                    )}
                   </article>
                 </motion.div>
               );
