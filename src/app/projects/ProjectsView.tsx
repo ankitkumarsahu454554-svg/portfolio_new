@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, Filter, Maximize2, Images } from 'lucide-react';
+import { ArrowUpRight, Github, Filter, Maximize2, Images, Radio, AlertTriangle } from 'lucide-react';
 import { PROJECTS, EngineeringProject } from '@/lib/constants';
 import { ProjectCaseStudyModal } from '@/components/sections/ProjectCaseStudyModal';
 import { ResearchPaperSubsection } from '@/components/sections/ResearchPaperSubsection';
@@ -14,6 +15,7 @@ const CATEGORIES = [
   'AI / Machine Learning',
   'Data Science',
   'Systems & Security',
+  'Disaster Response & AI',
 ] as const;
 
 /**
@@ -105,12 +107,14 @@ export function ProjectsView() {
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
               const coverImage = project.images?.[0];
-              const cardTheme =
-                idx % 3 === 0
-                  ? 'bg-[#FFF9F5] border-[#F12D36]/30'
-                  : idx % 3 === 1
-                  ? 'bg-[#FFE1D2]/60 border-[#FF6500]/35'
-                  : 'bg-[#FFF2E8] border-[#FF8A00]/45';
+              const isSahyog = project.accent === 'sahyog';
+              const cardTheme = isSahyog
+                ? 'relative overflow-hidden bg-gradient-to-br from-white via-[#FFF9F5] to-[#FFE1D2]/65 border-[#FF6500]/45'
+                : idx % 3 === 0
+                ? 'bg-[#FFF9F5] border-[#F12D36]/30'
+                : idx % 3 === 1
+                ? 'bg-[#FFE1D2]/60 border-[#FF6500]/35'
+                : 'bg-[#FFF2E8] border-[#FF8A00]/45';
 
               return (
                 <motion.div
@@ -124,14 +128,28 @@ export function ProjectsView() {
                   <article
                     className={`group rounded-3xl border p-6 sm:p-8 shadow-sm transition-all duration-300 hover:border-[#F12D36] hover:-translate-y-1 ${cardTheme}`}
                   >
-                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 border-b border-[#F0DFD3] pb-6 mb-6">
+                    {isSahyog && (
+                      <svg
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-14 -top-14 h-64 w-64 text-[#FF6500]/15"
+                        viewBox="0 0 240 240"
+                        fill="none"
+                      >
+                        <circle cx="120" cy="120" r="36" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+                        <circle cx="120" cy="120" r="70" stroke="currentColor" strokeWidth="1.2" />
+                        <circle cx="120" cy="120" r="106" stroke="currentColor" strokeWidth="1" strokeDasharray="6 6" />
+                      </svg>
+                    )}
+
+                    <div className="relative z-10 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 border-b border-[#F0DFD3] pb-6 mb-6">
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-                          <span className="px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white">
-                            PROJECT {project.id}
+                          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white">
+                            {isSahyog && <Radio className="h-3 w-3" />}
+                            <span>PROJECT {project.id}</span>
                           </span>
                           <span className="px-3 py-0.5 rounded-full text-xs font-mono font-bold border border-[#FF8A00]/60 bg-[#FFD43B] text-[#342923]">
-                            {project.category}
+                            {isSahyog ? 'Disaster Response & AI' : project.category}
                           </span>
                           {project.metrics && (
                             <span className="font-mono text-xs font-semibold text-[#F12D36]">
@@ -143,50 +161,89 @@ export function ProjectsView() {
                         <h2 className="text-2xl sm:text-3xl font-heading font-bold text-[#342923] group-hover:text-[#F12D36] transition-colors">
                           {project.title}
                         </h2>
+                        {project.subtitle && (
+                          <p className="mt-1 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#FF6500]">
+                            {project.subtitle}
+                          </p>
+                        )}
                         <p className="font-sans text-sm text-[#74645C] mt-1.5 max-w-2xl">
                           {project.summary}
                         </p>
+                        {project.categories && project.categories.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {project.categories.map((cat) => (
+                              <span
+                                key={cat}
+                                className="rounded-full border border-[#FF6500]/30 bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#342923]"
+                              >
+                                {cat}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 shrink-0">
-                        <button
-                          onClick={() => setActiveModalProject(project)}
-                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white font-mono text-xs font-bold uppercase tracking-[0.14em] hover:opacity-95 transition-opacity cursor-pointer"
-                          data-cursor="view"
-                        >
-                          Case Study
-                        </button>
+                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        {project.detailHref ? (
+                          <Link
+                            href={project.detailHref}
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white font-mono text-xs font-bold uppercase tracking-[0.14em] hover:opacity-95 transition-opacity"
+                            data-cursor="view"
+                          >
+                            <span>Explore Project</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </Link>
+                        ) : (
+                          <button
+                            onClick={() => setActiveModalProject(project)}
+                            className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#F12D36] to-[#FF6500] text-white font-mono text-xs font-bold uppercase tracking-[0.14em] hover:opacity-95 transition-opacity cursor-pointer"
+                            data-cursor="view"
+                          >
+                            Case Study
+                          </button>
+                        )}
+
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={
+                              isSahyog
+                                ? 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#FF8A00] bg-[#FFD43B] hover:bg-[#FF8A00] hover:text-white text-[#342923] font-mono text-xs font-bold uppercase tracking-[0.1em] transition-colors'
+                                : 'p-2.5 rounded-full border border-[#FF8A00] bg-[#FFD43B] hover:bg-[#FF8A00] hover:text-white text-[#342923] transition-colors'
+                            }
+                            title="Open Live Project"
+                            aria-label={`Live project for ${project.title}`}
+                            data-cursor="open"
+                          >
+                            {isSahyog && <span>View Project</span>}
+                            <ArrowUpRight className="w-4 h-4" />
+                          </a>
+                        )}
 
                         {project.githubUrl && (
                           <a
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2.5 rounded-full border border-[#F0DFD3] bg-white hover:border-[#F12D36] hover:bg-[#F12D36] hover:text-white text-[#342923] transition-colors"
+                            className={
+                              isSahyog
+                                ? 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#F0DFD3] bg-white hover:border-[#F12D36] hover:bg-[#F12D36] hover:text-white text-[#342923] font-mono text-xs font-bold uppercase tracking-[0.1em] transition-colors'
+                                : 'p-2.5 rounded-full border border-[#F0DFD3] bg-white hover:border-[#F12D36] hover:bg-[#F12D36] hover:text-white text-[#342923] transition-colors'
+                            }
                             title="View GitHub Repository"
                             aria-label={`GitHub repository for ${project.title}`}
                             data-cursor="open"
                           >
                             <Github className="w-4 h-4" />
-                          </a>
-                        )}
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2.5 rounded-full border border-[#FF8A00] bg-[#FFD43B] hover:bg-[#FF8A00] hover:text-white text-[#342923] transition-colors"
-                            title="Open Live Demo"
-                            aria-label={`Live demo for ${project.title}`}
-                            data-cursor="open"
-                          >
-                            <ArrowUpRight className="w-4 h-4" />
+                            {isSahyog && <span>GitHub Repository</span>}
                           </a>
                         )}
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                       {coverImage && (
                         <button
                           type="button"
@@ -203,7 +260,9 @@ export function ProjectsView() {
                             );
                           }}
                           aria-label={`Enlarge screenshot for ${project.title}`}
-                          className="lg:col-span-5 group/shot relative aspect-[16/9] w-full rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden cursor-zoom-in shadow-xs hover:border-[#F12D36] transition-colors"
+                          className={`lg:col-span-5 group/shot relative ${
+                            isSahyog ? 'aspect-[2.15/1]' : 'aspect-[16/9]'
+                          } w-full rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden cursor-zoom-in shadow-xs hover:border-[#F12D36] transition-colors`}
                           data-cursor="view"
                         >
                           <Image
@@ -326,6 +385,13 @@ export function ProjectsView() {
                             </motion.button>
                           ))}
                         </div>
+                      </div>
+                    )}
+
+                    {project.prototypeNotice && (
+                      <div className="relative z-10 mt-5 flex items-start gap-2.5 rounded-2xl border border-[#FF8A00]/45 bg-[#FFD43B]/35 px-4 py-3 text-xs font-sans text-[#342923] leading-relaxed">
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F12D36]" />
+                        <span>{project.prototypeNotice}</span>
                       </div>
                     )}
 

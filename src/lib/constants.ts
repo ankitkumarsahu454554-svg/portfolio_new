@@ -40,12 +40,17 @@ export interface EngineeringProject {
   id: string;
   slug: string;
   title: string;
-  category: 'AI / Machine Learning' | 'Data Science' | 'Systems & Security';
+  subtitle?: string;
+  category: 'AI / Machine Learning' | 'Data Science' | 'Systems & Security' | 'Disaster Response & AI';
+  categories?: string[];
   summary: string;
   problem: string;
   solution: string;
   technologies: string[];
   metrics?: string;
+  prototypeNotice?: string;
+  detailHref?: string;
+  accent?: 'sahyog';
   researchPaper?: {
     title: string;
     status: string;
@@ -190,6 +195,59 @@ export const PROJECTS: EngineeringProject[] = [
         src: '/projects/securewipe-enterprise/audit-certificate.svg',
         alt: 'Tamper-Evident Audit Certificate',
         caption: 'Cryptographically signed audit certificate log for compliance.',
+      },
+    ],
+  },
+  {
+    id: '04',
+    slug: 'sahyog-ai',
+    title: 'SahyogAI',
+    subtitle: 'AI-Assisted Disaster Response & Emergency Coordination',
+    category: 'Disaster Response & AI',
+    categories: [
+      'Artificial Intelligence',
+      'Disaster Management',
+      'Emergency Response',
+      'Full-Stack Development',
+    ],
+    summary:
+      'A bilingual, offline-first emergency assistance platform designed for disaster-response scenarios in Visakhapatnam.',
+    problem:
+      'During coastal cyclones, storm surges, and flash floods in Visakhapatnam, affected citizens often face language barriers, congested emergency intake, unclear proximity to hospitals, and intermittent cellular connectivity.',
+    solution:
+      'Built a bilingual (Telugu and English), offline-first Progressive Web App integrating voice-assisted triage with rule-based fallback, GPS-based Haversine hospital discovery on Leaflet maps, IndexedDB offline queuing, SMS fallback, and disaster survival guides.',
+    technologies: [
+      'HTML5',
+      'Tailwind CSS',
+      'JavaScript',
+      'Node.js',
+      'Express.js',
+      'MongoDB / Mongoose',
+      'Python',
+      'Gemini API',
+      'Hugging Face Whisper',
+      'Leaflet',
+      'Chart.js',
+      'IndexedDB',
+      'Progressive Web App',
+      'Service Workers',
+      'Web Audio API',
+      'Web Speech API',
+    ],
+    prototypeNotice:
+      'Prototype built for Visakhapatnam disaster-response scenarios. Not officially endorsed or deployed by government authorities — always dial 112 or 108 in life-threatening emergencies.',
+    detailHref: '/projects/sahyog-ai',
+    accent: 'sahyog',
+    githubUrl: 'https://github.com/ankitkumarsahu454554-svg/Sahyog_vizag',
+    liveUrl: 'https://sahyog-vizag.vercel.app/',
+    featured: true,
+    folderPath: '/projects/sahyog-ai/',
+    images: [
+      {
+        src: '/images/projects/sahyog-ai/sahyog-vizag-portal.jpg',
+        alt: 'SahyogAI Vizag bilingual disaster response and emergency coordination interface',
+        caption:
+          'SahyogAI Vizag main portal with emergency speed-dial strip, Telugu/English toggle, Voice SOS, emergency form, and GPS hospital locator.',
       },
     ],
   },
