@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Github, Filter } from 'lucide-react';
+import { ArrowUpRight, Github, Filter, Maximize2, Images } from 'lucide-react';
 import { PROJECTS, EngineeringProject } from '@/lib/constants';
 import { ProjectCaseStudyModal } from '@/components/sections/ProjectCaseStudyModal';
 import { ResearchPaperSubsection } from '@/components/sections/ResearchPaperSubsection';
+import { Lightbox, LightboxItem } from '@/components/ui/Lightbox';
 
 const CATEGORIES = [
   'All Categories',
@@ -22,6 +23,33 @@ export function ProjectsView() {
   const [activeCategory, setActiveCategory] = useState<string>('All Categories');
   const [activeModalProject, setActiveModalProject] =
     useState<EngineeringProject | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    items: LightboxItem[];
+    index: number;
+  } | null>(null);
+
+  const openGalleryLightbox = (
+    project: EngineeringProject,
+    index: number,
+    preferScreenshots = false
+  ) => {
+    const source =
+      preferScreenshots && project.screenshots?.length
+        ? project.screenshots
+        : project.screenshots?.length
+        ? project.screenshots
+        : project.images;
+    if (!source || source.length === 0) return;
+    setLightboxState({
+      items: source.map((item) => ({
+        src: item.src,
+        alt: item.alt,
+        title: project.title,
+        caption: item.caption,
+      })),
+      index,
+    });
+  };
 
   const filteredProjects =
     activeCategory === 'All Categories'
@@ -160,19 +188,37 @@ export function ProjectsView() {
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                       {coverImage && (
-                        <div
-                          onClick={() => setActiveModalProject(project)}
-                          className="lg:col-span-5 relative aspect-[16/9] rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden cursor-pointer shadow-xs"
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const source = project.screenshots?.length
+                              ? project.screenshots
+                              : project.images;
+                            const matched = source.findIndex(
+                              (item) => item.src === coverImage.src
+                            );
+                            openGalleryLightbox(
+                              project,
+                              matched >= 0 ? matched : 0
+                            );
+                          }}
+                          aria-label={`Enlarge screenshot for ${project.title}`}
+                          className="lg:col-span-5 group/shot relative aspect-[16/9] w-full rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden cursor-zoom-in shadow-xs hover:border-[#F12D36] transition-colors"
                           data-cursor="view"
                         >
                           <Image
                             src={coverImage.src}
                             alt={coverImage.alt}
                             fill
+                            quality={90}
                             sizes="(max-width: 1024px) 100vw, 520px"
-                            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                            className="object-contain transition-transform duration-500 group-hover/shot:scale-[1.03]"
                           />
-                        </div>
+                          <span className="pointer-events-none hidden sm:inline-flex absolute right-2.5 bottom-2.5 items-center gap-1 rounded-full border border-[#F0DFD3] bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923] shadow-sm opacity-0 group-hover/shot:opacity-100 transition-opacity duration-200">
+                            <Maximize2 className="h-3 w-3 text-[#F12D36]" />
+                            <span>Expand</span>
+                          </span>
+                        </button>
                       )}
 
                       <div
@@ -218,6 +264,71 @@ export function ProjectsView() {
                       </div>
                     </div>
 
+                    {project.screenshots && project.screenshots.length > 0 && (
+                      <div className="mt-6 pt-6 border-t border-[#F0DFD3] space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#F12D36] to-[#FF6500] text-white">
+                              <Images className="h-3.5 w-3.5" />
+                            </span>
+                            <h3 className="font-heading text-lg font-bold text-[#342923]">
+                              Project Screenshots
+                            </h3>
+                          </div>
+                          <span className="rounded-full border border-[#FF8A00]/50 bg-[#FFD43B]/60 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923]">
+                            {String(project.screenshots.length).padStart(2, '0')} Screens
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          {project.screenshots.map((shot, shotIdx) => (
+                            <motion.button
+                              key={shot.src}
+                              type="button"
+                              initial={{ opacity: 0, y: 12 }}
+                              whileInView={{ opacity: 1, y: 0 }}
+                              viewport={{ once: true, margin: '-40px' }}
+                              transition={{
+                                duration: 0.4,
+                                delay: shotIdx * 0.06,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              onClick={() =>
+                                openGalleryLightbox(project, shotIdx, true)
+                              }
+                              aria-label={`View screenshot ${shotIdx + 1}: ${shot.caption}`}
+                              data-cursor="view"
+                              className="group/tile flex flex-col overflow-hidden rounded-2xl border border-[#F0DFD3] bg-white text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#F12D36] hover:shadow-[0_12px_28px_rgba(241,45,54,0.12)] cursor-zoom-in"
+                            >
+                              <div className="relative aspect-[2/1] w-full overflow-hidden bg-white border-b border-[#F0DFD3]">
+                                <Image
+                                  src={shot.src}
+                                  alt={shot.alt}
+                                  fill
+                                  quality={90}
+                                  sizes="(max-width: 640px) 100vw, 400px"
+                                  className="object-contain transition-transform duration-500 ease-out group-hover/tile:scale-[1.03]"
+                                />
+                                <span className="pointer-events-none hidden sm:inline-flex absolute right-2 bottom-2 items-center gap-1 rounded-full border border-[#F0DFD3] bg-white/95 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923] shadow-sm opacity-0 group-hover/tile:opacity-100 transition-opacity duration-200">
+                                  <Maximize2 className="h-2.5 w-2.5 text-[#F12D36]" />
+                                  <span>View</span>
+                                </span>
+                              </div>
+                              <div className="flex items-start gap-2.5 p-3">
+                                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#FFE1D2] font-mono text-[10px] font-bold text-[#F12D36]">
+                                  {shotIdx + 1}
+                                </span>
+                                <span className="flex-1 font-sans text-xs font-medium text-[#342923] leading-snug">
+                                  {shot.caption}
+                                </span>
+                                <Maximize2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F12D36]/70 sm:hidden" aria-hidden="true" />
+                              </div>
+                            </motion.button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {project.researchPaper && (
                       <div className="mt-6 pt-6 border-t border-[#F0DFD3]">
                         <ResearchPaperSubsection
@@ -238,6 +349,13 @@ export function ProjectsView() {
       <ProjectCaseStudyModal
         project={activeModalProject}
         onClose={() => setActiveModalProject(null)}
+      />
+
+      <Lightbox
+        items={lightboxState?.items ?? []}
+        initialIndex={lightboxState?.index ?? 0}
+        isOpen={lightboxState !== null}
+        onClose={() => setLightboxState(null)}
       />
     </main>
   );

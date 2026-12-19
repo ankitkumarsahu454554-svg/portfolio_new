@@ -4,9 +4,10 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Github, Maximize2 } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { Lightbox, LightboxItem } from '@/components/ui/Lightbox';
 import { PROJECTS, EngineeringProject } from '@/lib/constants';
 import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
 import { ResearchPaperSubsection } from './ResearchPaperSubsection';
@@ -16,6 +17,30 @@ import { ResearchPaperSubsection } from './ResearchPaperSubsection';
  */
 export function ProjectsShowcase() {
   const [selectedProject, setSelectedProject] = useState<EngineeringProject | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    items: LightboxItem[];
+    index: number;
+  } | null>(null);
+
+  const openProjectLightbox = (
+    e: React.MouseEvent | React.KeyboardEvent,
+    project: EngineeringProject
+  ) => {
+    e.stopPropagation();
+    const gallery = project.screenshots?.length ? project.screenshots : project.images;
+    if (!gallery || gallery.length === 0) return;
+    const coverSrc = project.images?.[0]?.src;
+    const matchedIdx = gallery.findIndex((item) => item.src === coverSrc);
+    setLightboxState({
+      items: gallery.map((item) => ({
+        src: item.src,
+        alt: item.alt,
+        title: project.title,
+        caption: item.caption,
+      })),
+      index: matchedIdx >= 0 ? matchedIdx : 0,
+    });
+  };
 
   return (
     <section
@@ -80,21 +105,37 @@ export function ProjectsShowcase() {
                     {/* Preview Image framed in crisp pure white */}
                     {coverImage && (
                       <div
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Expand screenshot for ${project.title}`}
+                        onClick={(e) => openProjectLightbox(e, project)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openProjectLightbox(e, project);
+                          }
+                        }}
+                        data-cursor="view"
                         className={`${
                           isFeaturedWide ? 'lg:col-span-6' : ''
-                        } relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#F0DFD3] bg-white shadow-sm`}
+                        } group/shot relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#F0DFD3] bg-white shadow-sm cursor-zoom-in transition-all duration-300 hover:border-[#F12D36]`}
                       >
                         <Image
                           src={coverImage.src}
                           alt={coverImage.alt}
                           fill
+                          quality={90}
                           sizes={
                             isFeaturedWide
                               ? '(max-width: 1024px) 100vw, 680px'
                               : '(max-width: 1024px) 100vw, 560px'
                           }
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                          className="object-contain transition-transform duration-700 ease-out group-hover/shot:scale-[1.03]"
                         />
+                        <span className="pointer-events-none hidden sm:inline-flex absolute right-2.5 bottom-2.5 items-center gap-1 rounded-full border border-[#F0DFD3] bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923] shadow-sm opacity-0 group-hover/shot:opacity-100 transition-opacity duration-200">
+                          <Maximize2 className="h-3 w-3 text-[#F12D36]" />
+                          <span>Expand</span>
+                        </span>
                       </div>
                     )}
 
@@ -266,6 +307,13 @@ export function ProjectsShowcase() {
         <ProjectCaseStudyModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
+        />
+
+        <Lightbox
+          items={lightboxState?.items ?? []}
+          initialIndex={lightboxState?.index ?? 0}
+          isOpen={lightboxState !== null}
+          onClose={() => setLightboxState(null)}
         />
       </Container>
     </section>

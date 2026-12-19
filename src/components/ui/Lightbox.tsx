@@ -24,11 +24,17 @@ interface LightboxProps {
  */
 export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+  const [prevInitial, setPrevInitial] = useState(initialIndex);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  useEffect(() => {
-    setCurrentIndex(initialIndex);
-  }, [initialIndex, isOpen]);
+  if (isOpen !== prevOpen || initialIndex !== prevInitial) {
+    setPrevOpen(isOpen);
+    setPrevInitial(initialIndex);
+    if (isOpen) {
+      setCurrentIndex(initialIndex);
+    }
+  }
 
   const handleNext = useCallback(() => {
     if (items.length <= 1) return;
@@ -50,11 +56,12 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
     };
 
     window.addEventListener('keydown', handleKeyDown);
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = prevOverflow;
     };
   }, [isOpen, onClose, handleNext, handlePrev]);
 
@@ -100,7 +107,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-5xl flex flex-col items-center"
+          className="relative z-10 w-full max-w-6xl flex flex-col items-center"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -125,7 +132,7 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
             </button>
           </div>
 
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[72vh] rounded-3xl border border-[#F0DFD3] bg-white overflow-hidden shadow-[0_24px_60px_rgba(241,45,54,0.12)] flex items-center justify-center">
+          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[78vh] rounded-3xl border border-[#F0DFD3] bg-white overflow-hidden shadow-[0_24px_60px_rgba(241,45,54,0.12)] flex items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -140,8 +147,9 @@ export function Lightbox({ items, initialIndex = 0, isOpen, onClose }: LightboxP
                   alt={currentItem.alt}
                   fill
                   sizes="(max-width: 1200px) 100vw, 1200px"
+                  quality={90}
                   priority
-                  className="object-contain p-2 sm:p-4"
+                  className="object-contain p-1 sm:p-2"
                 />
               </motion.div>
             </AnimatePresence>

@@ -10,8 +10,11 @@ import {
   ShieldCheck,
   ChevronLeft,
   ChevronRight,
+  Maximize2,
+  Images,
 } from 'lucide-react';
 import { EngineeringProject } from '@/lib/constants';
+import { Lightbox, LightboxItem } from '@/components/ui/Lightbox';
 import { ResearchPaperSubsection } from './ResearchPaperSubsection';
 
 interface CaseStudyModalProps {
@@ -24,13 +27,19 @@ interface CaseStudyModalProps {
  */
 export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [lightboxState, setLightboxState] = useState<{
+    items: LightboxItem[];
+    index: number;
+  } | null>(null);
 
   useEffect(() => {
     setActiveImageIdx(0);
+    setLightboxState(null);
   }, [project]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (lightboxState) return;
       if (e.key === 'Escape') onClose();
       if (!project || !project.images || project.images.length <= 1) return;
       if (e.key === 'ArrowRight') {
@@ -50,7 +59,7 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'unset';
     };
-  }, [project, onClose]);
+  }, [project, onClose, lightboxState]);
 
   if (!project) return null;
 
@@ -61,13 +70,14 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
   };
 
   return (
-    <AnimatePresence>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={project.title}
-        className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-6 md:p-8"
-      >
+    <>
+      <AnimatePresence>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={project.title}
+          className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-6 md:p-8"
+        >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -107,7 +117,38 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
 
           {project.images && project.images.length > 0 && (
             <div className="space-y-2.5">
-              <div className="relative aspect-[16/9] w-full rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden flex items-center justify-center">
+              <div
+                role="button"
+                tabIndex={0}
+                aria-label={`Enlarge ${currentImage.alt}`}
+                onClick={() =>
+                  setLightboxState({
+                    items: project.images.map((item) => ({
+                      src: item.src,
+                      alt: item.alt,
+                      title: project.title,
+                      caption: item.caption,
+                    })),
+                    index: activeImageIdx,
+                  })
+                }
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setLightboxState({
+                      items: project.images.map((item) => ({
+                        src: item.src,
+                        alt: item.alt,
+                        title: project.title,
+                        caption: item.caption,
+                      })),
+                      index: activeImageIdx,
+                    });
+                  }
+                }}
+                data-cursor="view"
+                className="group/hero relative aspect-[16/9] w-full rounded-2xl border border-[#F0DFD3] bg-white overflow-hidden flex items-center justify-center cursor-zoom-in hover:border-[#F12D36] transition-colors"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeImageIdx}
@@ -121,34 +162,44 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
                       src={currentImage.src}
                       alt={currentImage.alt}
                       fill
+                      quality={90}
                       sizes="(max-width: 900px) 100vw, 900px"
                       priority
-                      className="object-contain p-2"
+                      className="object-contain p-1 sm:p-2 transition-transform duration-500 group-hover/hero:scale-[1.015]"
                     />
                   </motion.div>
                 </AnimatePresence>
 
+                <span className="pointer-events-none hidden sm:inline-flex absolute right-3 top-3 items-center gap-1 rounded-full border border-[#F0DFD3] bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923] shadow-sm opacity-0 group-hover/hero:opacity-100 transition-opacity duration-200">
+                  <Maximize2 className="h-3 w-3 text-[#F12D36]" />
+                  <span>Expand</span>
+                </span>
+
                 {project.images.length > 1 && (
                   <>
                     <button
-                      onClick={() =>
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setActiveImageIdx(
                           (prev) =>
                             (prev - 1 + project.images.length) %
                             project.images.length
-                        )
-                      }
+                        );
+                      }}
                       className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#F0DFD3] bg-white/95 text-[#342923] hover:border-[#F12D36] hover:text-[#F12D36] transition-colors cursor-pointer shadow-sm"
                       aria-label="Previous Project Asset"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={() =>
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setActiveImageIdx(
                           (prev) => (prev + 1) % project.images.length
-                        )
-                      }
+                        );
+                      }}
                       className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#F0DFD3] bg-white/95 text-[#342923] hover:border-[#F12D36] hover:text-[#F12D36] transition-colors cursor-pointer shadow-sm"
                       aria-label="Next Project Asset"
                     >
@@ -214,6 +265,78 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
               </div>
             )}
 
+            {project.screenshots && project.screenshots.length > 0 && (
+              <div className="rounded-2xl border border-[#F0DFD3] bg-white p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#F12D36] to-[#FF6500] text-white">
+                      <Images className="h-3.5 w-3.5" />
+                    </span>
+                    <h3 className="font-heading text-lg font-bold text-[#342923]">
+                      Project Screenshots
+                    </h3>
+                  </div>
+                  <span className="rounded-full border border-[#FF8A00]/50 bg-[#FFD43B]/60 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923]">
+                    Click to Expand
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {project.screenshots.map((shot, shotIdx) => (
+                    <motion.button
+                      key={shot.src}
+                      type="button"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.35,
+                        delay: shotIdx * 0.06,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      onClick={() =>
+                        setLightboxState({
+                          items: project.screenshots!.map((item) => ({
+                            src: item.src,
+                            alt: item.alt,
+                            title: project.title,
+                            caption: item.caption,
+                          })),
+                          index: shotIdx,
+                        })
+                      }
+                      aria-label={`Open screenshot ${shotIdx + 1}: ${shot.caption}`}
+                      data-cursor="view"
+                      className="group/tile flex flex-col overflow-hidden rounded-2xl border border-[#F0DFD3] bg-[#FFF9F5] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#F12D36] hover:shadow-[0_12px_28px_rgba(241,45,54,0.12)] cursor-zoom-in"
+                    >
+                      <div className="relative aspect-[2/1] w-full overflow-hidden bg-white border-b border-[#F0DFD3]">
+                        <Image
+                          src={shot.src}
+                          alt={shot.alt}
+                          fill
+                          quality={90}
+                          sizes="(max-width: 640px) 100vw, 320px"
+                          className="object-contain transition-transform duration-500 ease-out group-hover/tile:scale-[1.03]"
+                        />
+                        <span className="pointer-events-none hidden sm:inline-flex absolute right-2 bottom-2 items-center gap-1 rounded-full border border-[#F0DFD3] bg-white/95 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#342923] shadow-sm opacity-0 group-hover/tile:opacity-100 transition-opacity duration-200">
+                          <Maximize2 className="h-2.5 w-2.5 text-[#F12D36]" />
+                          <span>View</span>
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2.5 p-3">
+                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#FFE1D2] font-mono text-[10px] font-bold text-[#F12D36]">
+                          {shotIdx + 1}
+                        </span>
+                        <span className="flex-1 font-sans text-xs font-medium text-[#342923] leading-snug">
+                          {shot.caption}
+                        </span>
+                        <Maximize2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F12D36]/70 sm:hidden" aria-hidden="true" />
+                      </div>
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {project.researchPaper && (
               <ResearchPaperSubsection
                 title={project.researchPaper.title}
@@ -268,6 +391,14 @@ export function ProjectCaseStudyModal({ project, onClose }: CaseStudyModalProps)
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
+      </AnimatePresence>
+
+      <Lightbox
+        items={lightboxState?.items ?? []}
+        initialIndex={lightboxState?.index ?? 0}
+        isOpen={lightboxState !== null}
+        onClose={() => setLightboxState(null)}
+      />
+    </>
   );
 }

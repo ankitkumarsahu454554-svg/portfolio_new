@@ -59,6 +59,11 @@ export interface EngineeringProject {
     alt: string;
     caption: string;
   }[];
+  screenshots?: {
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
 }
 
 export type Project = EngineeringProject;
@@ -87,9 +92,9 @@ export const PROJECTS: EngineeringProject[] = [
     folderPath: '/projects/rare-disease-prediction-ai/',
     images: [
       {
-        src: '/projects/rare-disease-prediction-ai/hero.svg',
-        alt: 'Rare Disease Prediction AI System Schematic',
-        caption: 'Neural phenotype ranking architecture and HPO ontology embedding pipeline.',
+        src: '/images/projects/rare-disease-ai/rare-disease-prediction-interface.jpg',
+        alt: 'Rare Disease Prediction interface for entering clinical phenotypes (HPO IDs)',
+        caption: 'Rare Disease Prediction interface for entering clinical phenotypes (HPO IDs) and ranking candidate diseases.',
       },
       {
         src: '/projects/rare-disease-prediction-ai/architecture.svg',
@@ -121,19 +126,36 @@ export const PROJECTS: EngineeringProject[] = [
     folderPath: '/projects/medikiosk-patient-case-taking/',
     images: [
       {
-        src: '/projects/medikiosk-patient-case-taking/hero.svg',
-        alt: 'MediKiosk Intake Dashboard',
-        caption: 'Patient symptom collection and voice intake interface.',
+        src: '/images/projects/medikiosk/doctor-dashboard-queue.png',
+        alt: 'MediKiosk doctor dashboard and patient queue interface',
+        caption: 'Doctor dashboard and patient queue.',
       },
       {
-        src: '/projects/medikiosk-patient-case-taking/doctor-dashboard.svg',
-        alt: 'Physician Triage Dashboard',
-        caption: 'Real-time patient history and clinical priority triage queue.',
+        src: '/images/projects/medikiosk/patient-opd-token.png',
+        alt: 'MediKiosk patient OPD completion and token confirmation interface',
+        caption: 'Patient OPD completion and token confirmation.',
       },
       {
-        src: '/projects/medikiosk-patient-case-taking/ocr-intake.svg',
-        alt: 'Medical Document OCR Pipeline',
-        caption: 'Automated prescription extraction and entity categorization.',
+        src: '/images/projects/medikiosk/clinical-portal-login.jpg',
+        alt: 'MediKiosk clinical portal login interface',
+        caption: 'Clinical portal login.',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/images/projects/medikiosk/patient-opd-token.png',
+        alt: 'MediKiosk patient OPD completion and token confirmation interface',
+        caption: 'Patient OPD completion and token confirmation.',
+      },
+      {
+        src: '/images/projects/medikiosk/clinical-portal-login.jpg',
+        alt: 'MediKiosk clinical portal login interface',
+        caption: 'Clinical portal login.',
+      },
+      {
+        src: '/images/projects/medikiosk/doctor-dashboard-queue.png',
+        alt: 'MediKiosk doctor dashboard and patient queue interface',
+        caption: 'Doctor dashboard and patient queue.',
       },
     ],
   },
