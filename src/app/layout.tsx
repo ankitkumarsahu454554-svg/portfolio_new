@@ -4,6 +4,7 @@ import './globals.css';
 import { FloatingNavbar } from '@/components/layout/FloatingNavbar';
 import { Footer } from '@/components/layout/Footer';
 import { CustomCursor } from '@/components/ui/CustomCursor';
+import { ClickEffect } from '@/components/ui/ClickEffect';
 import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider';
 import { ThemeProvider } from '@/components/layout/ThemeContext';
 import { ToastProvider } from '@/components/ui/Toast';
@@ -127,6 +128,9 @@ export default function RootLayout({
 
               {/* Desktop Interactive Cursor */}
               <CustomCursor />
+
+              {/* Global Click / Tap Ripple Effect */}
+              <ClickEffect />
 
               {/* Translucent Warm-White Header & Full-Screen Menu */}
               <FloatingNavbar />
