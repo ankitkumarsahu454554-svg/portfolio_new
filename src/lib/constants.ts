@@ -411,6 +411,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     organization: 'NIST University',
     description:
       'Consistently maintained top academic ranking in Computer Science & Engineering (Data Science).',
+    certificateUrl: '/certificates/nist-academic-results.pdf',
   },
   {
     title: 'Data Analytics using Python with Power BI and Tableau',
