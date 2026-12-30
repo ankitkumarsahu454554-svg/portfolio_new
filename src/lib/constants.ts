@@ -342,6 +342,12 @@ export interface AchievementItem {
   description: string;
   certificateUrl?: string;
   badgeImageUrl?: string;
+  certificatePreviewUrl?: string;
+  badgeLabel?: string;
+  institution?: string;
+  ambassadorId?: string;
+  appointmentDate?: string;
+  featured?: boolean;
 }
 
 export const ACHIEVEMENTS: AchievementItem[] = [
@@ -350,6 +356,19 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     organization: 'Google Developer Groups Vizag & Ratan Tata Innovation Hub',
     description:
       'Ranked 1st in the team product competition developing working software prototypes from prompts using Google AI tools.',
+  },
+  {
+    title: 'Official CampusCrew Ambassador',
+    organization: 'CampusCrew',
+    institution: 'NIST University',
+    ambassadorId: '111863',
+    appointmentDate: 'December 2026',
+    badgeLabel: 'Official Ambassador',
+    description:
+      'Officially appointed as a CampusCrew Ambassador representing NIST University under the CampusCrew Ambassador Program.',
+    certificateUrl: '/certificates/campuscrew-ambassador.jpg',
+    certificatePreviewUrl: '/certificates/campuscrew-ambassador.jpg',
+    featured: true,
   },
   {
     title: 'Prompt Wars: Bengaluru (AI Hackathon) — Finalist',

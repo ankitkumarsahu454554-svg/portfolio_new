@@ -208,7 +208,7 @@ export function PinnedAboutSection() {
               Honors &amp; Certs
             </span>
             <div className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white">
-              <Counter value={ACHIEVEMENTS.length} prefix="0" />
+              <Counter value={ACHIEVEMENTS.length} prefix={ACHIEVEMENTS.length < 10 ? '0' : ''} />
             </div>
             <span className="font-mono text-[11px] text-white/85 block mt-1.5">
               Verified Credentials
